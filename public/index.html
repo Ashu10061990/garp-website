@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G A R P & Associates — Chartered Accountants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Soft, professional palette — slate blue + warm sage + champagne */
+    --primary:    #2c3e50;      /* deep slate blue */
+    --primary-mid:#3d5166;      /* mid slate */
+    --primary-lt: #546e84;      /* light slate */
+    --accent:     #7c9a8a;      /* sage green */
+    --accent-lt:  #9db5a7;      /* light sage */
+    --gold:       #c8a96e;      /* warm champagne */
+    --gold-lt:    #dfc08e;      /* light champagne */
+    --cream:      #f7f5f1;      /* warm off-white */
+    --surface:    #ffffff;
+    --surface2:   #f0ede8;      /* light warm grey */
+    --text-dk:    #1e2d3a;
+    --text-md:    #3d5166;
+    --text-lt:    #7a8fa0;
+    --border:     rgba(124,154,138,0.18);
+    --border-gold:rgba(200,169,110,0.22);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family:'DM Sans',sans-serif;
+    background:var(--cream);
+    color:var(--text-dk);
+    overflow-x:hidden;
+  }
+
+  /* ═══════════════════ NAV ═══════════════════ */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 5%; height:68px;
+    background:rgba(44,62,80,0.98);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(200,169,110,0.18);
+  }
+  .nav-logo {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.2rem; font-weight:500;
+    color:#fff; letter-spacing:0.06em; text-decoration:none;
+  }
+  .nav-logo span { color:var(--gold-lt); }
+  .nav-links { display:flex; gap:2.2rem; list-style:none; }
+  .nav-links a {
+    font-size:0.75rem; font-weight:400;
+    letter-spacing:0.13em; text-transform:uppercase;
+    color:rgba(255,255,255,0.65); text-decoration:none;
+    transition:color .25s;
+  }
+  .nav-links a:hover { color:var(--gold-lt); }
+  .nav-cta {
+    font-size:0.75rem; font-weight:500;
+    letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--gold-lt); text-decoration:none;
+    border:1px solid rgba(200,169,110,0.5);
+    padding:0.48rem 1.3rem; transition:all .25s;
+  }
+  .nav-cta:hover { background:var(--gold); color:var(--primary); border-color:var(--gold); }
+
+  /* ═══════════════════ HERO ═══════════════════ */
+  .hero {
+    min-height:100vh;
+    background:linear-gradient(135deg, var(--primary) 0%, #1e3448 60%, #263545 100%);
+    display:flex; align-items:center;
+    position:relative; overflow:hidden;
+    padding:68px 5% 0;
+  }
+  .hero::before {
+    content:''; position:absolute;
+    top:-15%; right:-8%;
+    width:65vw; height:115vh;
+    background:radial-gradient(ellipse, rgba(124,154,138,0.09) 0%, transparent 68%);
+    pointer-events:none;
+  }
+  .hero::after {
+    content:''; position:absolute;
+    bottom:-10%; left:-5%;
+    width:50vw; height:80vh;
+    background:radial-gradient(ellipse, rgba(200,169,110,0.05) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:4rem; align-items:center;
+    max-width:1300px; margin:0 auto; width:100%;
+    position:relative; z-index:1;
+  }
+  .hero-eyebrow {
+    font-size:0.7rem; font-weight:500;
+    letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--accent-lt);
+    display:flex; align-items:center; gap:0.8rem;
+    margin-bottom:1.4rem;
+  }
+  .hero-eyebrow::before {
+    content:''; display:block;
+    width:36px; height:1px; background:var(--accent);
+  }
+  .hero h1 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2.6rem,5vw,4rem);
+    font-weight:300; line-height:1.15;
+    color:#fff; margin-bottom:1.6rem;
+  }
+  .hero h1 em { font-style:italic; color:var(--gold-lt); }
+  .hero-desc {
+    font-size:0.97rem; font-weight:300;
+    line-height:1.85; color:rgba(255,255,255,0.55);
+    max-width:470px; margin-bottom:2.4rem;
+  }
+  .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+
+  .btn-primary {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background:var(--gold); color:var(--primary);
+    font-size:0.8rem; font-weight:500;
+    letter-spacing:0.1em; text-transform:uppercase;
+    text-decoration:none; padding:0.88rem 1.9rem;
+    transition:all .25s;
+  }
+  .btn-primary:hover { background:var(--gold-lt); transform:translateY(-2px); }
+  .btn-ghost {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    border:1px solid rgba(255,255,255,0.2);
+    color:rgba(255,255,255,0.75);
+    font-size:0.8rem; font-weight:400;
+    letter-spacing:0.1em; text-transform:uppercase;
+    text-decoration:none; padding:0.88rem 1.9rem;
+    transition:all .25s;
+  }
+  .btn-ghost:hover { border-color:var(--gold); color:var(--gold-lt); }
+
+  .hero-right { display:flex; flex-direction:column; gap:1rem; }
+  .hero-stat-card {
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(200,169,110,0.14);
+    padding:1.3rem 1.7rem;
+    display:flex; align-items:center; gap:1.4rem;
+    transition:border-color .3s,background .3s;
+    animation:fadeSlide .8s ease forwards;
+    opacity:0; transform:translateX(28px);
+  }
+  .hero-stat-card:nth-child(1){animation-delay:.3s}
+  .hero-stat-card:nth-child(2){animation-delay:.5s}
+  .hero-stat-card:nth-child(3){animation-delay:.7s}
+  .hero-stat-card:nth-child(4){animation-delay:.9s}
+  @keyframes fadeSlide { to { opacity:1; transform:translateX(0); } }
+  .hero-stat-card:hover {
+    background:rgba(124,154,138,0.07);
+    border-color:rgba(124,154,138,0.35);
+  }
+  .stat-num {
+    font-family:'Cormorant Garamond',serif;
+    font-size:2rem; font-weight:500;
+    color:var(--gold-lt); line-height:1; min-width:78px;
+  }
+  .stat-label {
+    font-size:0.78rem; font-weight:300;
+    color:rgba(255,255,255,0.52); line-height:1.55;
+  }
+
+  /* ═══════════════════ CRED BAR ═══════════════════ */
+  .cred-bar {
+    background:var(--accent);
+    padding:0.9rem 5%;
+    display:flex; align-items:center;
+    justify-content:center; gap:2.5rem; flex-wrap:wrap;
+  }
+  .cred-item {
+    font-size:0.72rem; font-weight:500;
+    letter-spacing:0.16em; text-transform:uppercase;
+    color:#fff; display:flex; align-items:center; gap:0.55rem;
+  }
+  .cred-item::before { content:'◆'; font-size:0.45rem; opacity:0.6; }
+  .cred-item:first-child::before { display:none; }
+
+  /* ═══════════════════ SECTIONS ═══════════════════ */
+  section { padding:6.5rem 5%; }
+
+  .section-label {
+    font-size:0.7rem; font-weight:500;
+    letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--accent); display:flex;
+    align-items:center; gap:0.75rem; margin-bottom:0.9rem;
+  }
+  .section-label::before {
+    content:''; display:block;
+    width:28px; height:1px; background:var(--accent);
+  }
+  .section-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.9rem,3.2vw,2.8rem);
+    font-weight:400; line-height:1.2;
+    color:var(--primary); margin-bottom:0.9rem;
+  }
+  .section-sub {
+    font-size:0.93rem; font-weight:300;
+    line-height:1.85; color:var(--text-lt); max-width:540px;
+  }
+  .gold-rule {
+    width:52px; height:2px;
+    background:linear-gradient(90deg,var(--gold) 0%,transparent 100%);
+    margin:1.4rem 0;
+  }
+
+  /* ═══════════════════ ABOUT ═══════════════════ */
+  #about { background:var(--surface); }
+  .about-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:5rem; align-items:start;
+    max-width:1300px; margin:0 auto;
+  }
+  .about-text p {
+    font-size:0.96rem; font-weight:300;
+    line-height:1.9; color:var(--text-md); margin-bottom:1.1rem;
+  }
+  .vmv-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:1rem; margin-top:2.2rem;
+  }
+  .vmv-card {
+    border:1px solid var(--border);
+    padding:1.3rem 1.4rem; background:var(--cream);
+  }
+  .vmv-card.full { grid-column:1/-1; }
+  .vmv-card h4 {
+    font-size:0.67rem; font-weight:500;
+    letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:0.45rem;
+  }
+  .vmv-card p {
+    font-size:0.86rem; font-weight:300;
+    color:var(--text-md); line-height:1.6; margin:0!important;
+  }
+
+  .cert-list {
+    background:var(--primary);
+    padding:2rem 2rem;
+  }
+  .cert-list h3 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.15rem; font-weight:400;
+    color:#fff; margin-bottom:1.1rem;
+    padding-bottom:0.7rem;
+    border-bottom:1px solid rgba(200,169,110,0.2);
+  }
+  .cert-list ul { list-style:none; }
+  .cert-list li {
+    font-size:0.82rem; font-weight:300;
+    color:rgba(255,255,255,0.6);
+    padding:0.45rem 0 0.45rem 1rem;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    position:relative; line-height:1.5;
+  }
+  .cert-list li::before { content:'›'; position:absolute; left:0; color:var(--gold); }
+
+  .presence-box {
+    margin-top:1.4rem; border:1px solid var(--border);
+    padding:1.8rem;
+  }
+  .presence-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem;
+  }
+  .p-city-label {
+    font-size:0.65rem; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:0.25rem; display:block;
+  }
+  .p-city-name {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.05rem; color:var(--primary);
+  }
+
+  /* ═══════════════════ WHY ═══════════════════ */
+  #why { background:var(--surface2); }
+  .pillars-wrap { max-width:1300px; margin:0 auto; }
+  .pillars-grid {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:1.5px; margin-top:3.5rem;
+    background:var(--border);
+  }
+  .pillar-card {
+    background:var(--surface);
+    padding:2.3rem 1.9rem;
+    transition:background .3s; position:relative; overflow:hidden;
+  }
+  .pillar-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:var(--accent);
+    transform:scaleX(0); transform-origin:left; transition:transform .4s;
+  }
+  .pillar-card:hover::before { transform:scaleX(1); }
+  .pillar-card:hover { background:#fcfaf8; }
+  .pillar-icon { font-size:1.7rem; margin-bottom:1.1rem; display:block; }
+  .pillar-card h3 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.25rem; font-weight:500; color:var(--primary); margin-bottom:0.25rem;
+  }
+  .pillar-sub {
+    font-size:0.68rem; font-weight:500; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--accent);
+    display:block; margin-bottom:0.9rem;
+  }
+  .pillar-card p {
+    font-size:0.85rem; font-weight:300; color:var(--text-lt); line-height:1.7; margin-bottom:0.9rem;
+  }
+  .pillar-pts { list-style:none; }
+  .pillar-pts li {
+    font-size:0.8rem; color:var(--text-md);
+    padding:0.25rem 0 0.25rem 1rem;
+    position:relative; line-height:1.5;
+  }
+  .pillar-pts li::before { content:'›'; position:absolute; left:0; color:var(--gold); }
+
+  /* ═══════════════════ SERVICES ═══════════════════ */
+  #services { background:var(--primary); }
+  #services .section-title { color:#fff; }
+  #services .section-label { color:var(--gold-lt); }
+  #services .section-label::before { background:var(--gold-lt); }
+  #services .section-sub { color:rgba(255,255,255,0.48); }
+
+  .services-tabs {
+    display:flex; gap:0.45rem; flex-wrap:wrap; margin:2.8rem 0 2rem;
+  }
+  .tab-btn {
+    font-size:0.75rem; font-weight:400;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:0.55rem 1.2rem;
+    border:1px solid rgba(255,255,255,0.14);
+    background:transparent; color:rgba(255,255,255,0.48);
+    cursor:pointer; transition:all .25s;
+  }
+  .tab-btn.active,.tab-btn:hover {
+    border-color:var(--accent); color:var(--accent-lt);
+    background:rgba(124,154,138,0.1);
+  }
+  .service-panel { display:none; }
+  .service-panel.active {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:1px; background:rgba(255,255,255,0.05);
+  }
+  .svc-card {
+    background:rgba(44,62,80,0.9);
+    padding:1.9rem; border-top:1px solid rgba(124,154,138,0.1);
+    transition:background .3s;
+  }
+  .svc-card:hover { background:rgba(124,154,138,0.08); }
+  .svc-card h4 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.05rem; font-weight:500; color:#fff;
+    margin-bottom:0.9rem; padding-bottom:0.7rem;
+    border-bottom:1px solid rgba(200,169,110,0.15);
+  }
+  .svc-card ul { list-style:none; }
+  .svc-card li {
+    font-size:0.79rem; color:rgba(255,255,255,0.48);
+    padding:0.27rem 0 0.27rem 1rem;
+    position:relative; line-height:1.5;
+  }
+  .svc-card li::before { content:'›'; position:absolute; left:0; color:var(--gold); }
+
+  /* ═══════════════════ INDUSTRIES ═══════════════════ */
+  #industries { background:var(--surface); }
+  .industries-grid {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1rem; margin-top:3.5rem;
+    max-width:1300px; margin:3.5rem auto 0;
+  }
+  .industry-card {
+    border:1px solid var(--border);
+    padding:1.7rem 1.4rem; text-align:center;
+    transition:all .3s; cursor:default; background:var(--cream);
+  }
+  .industry-card:hover {
+    border-color:var(--accent); background:var(--surface);
+    transform:translateY(-4px);
+    box-shadow:0 10px 28px rgba(124,154,138,0.1);
+  }
+  .ind-icon { font-size:1.9rem; display:block; margin-bottom:0.7rem; }
+  .industry-card h4 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:0.98rem; font-weight:500; color:var(--primary); margin-bottom:0.35rem;
+  }
+  .industry-card p { font-size:0.76rem; color:var(--text-lt); line-height:1.5; }
+
+  /* ═══════════════════ TEAM ═══════════════════ */
+  #team { background:var(--surface2); }
+  .team-intro {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:3rem; align-items:end; margin-bottom:3.5rem;
+    max-width:1300px; margin:0 auto 3.5rem;
+  }
+
+  /* Partners row */
+  .partners-label {
+    font-size:0.7rem; font-weight:500; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--primary);
+    display:flex; align-items:center; gap:0.7rem;
+    margin-bottom:1.6rem; padding-bottom:0.8rem;
+    border-bottom:2px solid var(--accent);
+  }
+  .partners-grid {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:1.2rem; max-width:1300px; margin:0 auto 3.5rem;
+  }
+
+  /* Team members row */
+  .team-members-label {
+    font-size:0.7rem; font-weight:500; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--primary);
+    display:flex; align-items:center; gap:0.7rem;
+    margin-bottom:1.6rem; padding-bottom:0.8rem;
+    border-bottom:2px solid var(--gold);
+    max-width:1300px; margin:0 auto 1.6rem;
+  }
+  .members-grid {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1.2rem; max-width:1300px; margin:0 auto;
+  }
+
+  /* shared card */
+  .person-card {
+    background:var(--surface); text-align:center;
+    transition:transform .3s, box-shadow .3s;
+    overflow:hidden;
+  }
+  .person-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 14px 32px rgba(44,62,80,0.1);
+  }
+  .partner-photo-wrap {
+    position:relative;
+    width:100%;
+    aspect-ratio:1;
+    overflow:hidden;
+    background:var(--surface2);
+  }
+  img.person-photo {
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center top;
+    background:var(--surface2);
+    display:block;
+  }
+  div.person-photo {
+    width:100%; height:100%;
+    background:linear-gradient(140deg,var(--primary) 0%,var(--primary-mid) 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:2rem; font-weight:300; color:var(--gold-lt);
+    position:relative;
+  }
+  /* bottom accent line */
+  .partner-photo-wrap::after {
+    content:''; position:absolute;
+    bottom:0; left:0; right:0; height:3px;
+    background:var(--accent);
+    z-index:1;
+  }
+  .photo-badge {
+    position:absolute; top:0.5rem; right:0.5rem;
+    background:var(--accent); color:#fff;
+    font-size:0.55rem; font-weight:500;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:0.2rem 0.45rem;
+  }
+
+  .person-info { padding:1.1rem 1rem 1.3rem; }
+  .person-exp {
+    font-size:0.65rem; font-weight:500; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:0.25rem; display:block;
+  }
+  .person-card h4 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1rem; font-weight:500; color:var(--primary); margin-bottom:0.3rem;
+  }
+  .person-card .person-role {
+    font-size:0.7rem; font-weight:500; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:0.45rem; display:block;
+  }
+  .person-card p {
+    font-size:0.77rem; color:var(--text-lt); line-height:1.55;
+  }
+
+  /* partner card has extra styling */
+  .partner-card .person-photo { font-size:2.2rem; }
+
+  /* ═══════════════════ CONTACT ═══════════════════ */
+  #contact { background:var(--primary); }
+  #contact .section-title { color:#fff; }
+  #contact .section-label { color:var(--gold-lt); }
+  #contact .section-label::before { background:var(--gold-lt); }
+
+  .contact-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:5rem; align-items:start;
+    max-width:1300px; margin:3rem auto 0;
+  }
+  .offices-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem;
+  }
+  .office-card {
+    border:1px solid rgba(200,169,110,0.14); padding:1.4rem;
+  }
+  .office-card.head {
+    grid-column:1/-1;
+    border-color:rgba(124,154,138,0.35);
+    background:rgba(124,154,138,0.06);
+  }
+  .office-label {
+    font-size:0.64rem; font-weight:500; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:0.4rem; display:block;
+  }
+  .office-city {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.25rem; font-weight:400; color:#fff; margin-bottom:0.4rem;
+  }
+  .office-addr { font-size:0.8rem; color:rgba(255,255,255,0.43); line-height:1.65; }
+
+  .contact-info { margin-top:2rem; display:flex; flex-direction:column; gap:0.9rem; }
+  .contact-link {
+    display:flex; align-items:center; gap:0.9rem;
+    text-decoration:none; color:rgba(255,255,255,0.58);
+    font-size:0.87rem; font-weight:300; transition:color .25s;
+  }
+  .contact-link:hover { color:var(--gold-lt); }
+  .contact-link-icon {
+    width:36px; height:36px;
+    border:1px solid rgba(200,169,110,0.22);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.95rem; flex-shrink:0;
+  }
+
+  .contact-form h3 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.55rem; font-weight:400; color:#fff; margin-bottom:1.4rem;
+  }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; }
+  .form-group { margin-bottom:0.9rem; }
+  .form-group label {
+    font-size:0.67rem; font-weight:500; letter-spacing:0.13em;
+    text-transform:uppercase; color:rgba(255,255,255,0.38); display:block; margin-bottom:0.45rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width:100%;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+    color:#fff; font-family:'DM Sans',sans-serif;
+    font-size:0.87rem; font-weight:300;
+    padding:0.78rem 0.95rem; outline:none; transition:border-color .25s;
+    -webkit-appearance:none;
+  }
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus {
+    border-color:var(--accent);
+  }
+  .form-group textarea { resize:vertical; min-height:105px; }
+  .form-group select option { background:var(--primary-mid); }
+
+  /* ═══════════════════ FOOTER ═══════════════════ */
+  footer {
+    background:#192433;
+    padding:1.8rem 5%;
+    display:flex; align-items:center; justify-content:space-between;
+    border-top:1px solid rgba(124,154,138,0.15); flex-wrap:wrap; gap:1rem;
+  }
+  .footer-brand {
+    font-family:'Cormorant Garamond',serif;
+    font-size:0.95rem; color:rgba(255,255,255,0.38); letter-spacing:0.06em;
+  }
+  .footer-copy { font-size:0.72rem; color:rgba(255,255,255,0.22); letter-spacing:0.04em; }
+
+  /* ═══════════════════ HERO ANIM ═══════════════════ */
+  .hero-text-wrap { animation:fadeUp 1s ease forwards; opacity:0; transform:translateY(18px); }
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+  /* ═══════════════════ RESPONSIVE ═══════════════════ */
+  @media(max-width:1100px){
+    .pillars-grid{grid-template-columns:repeat(2,1fr)}
+    .partners-grid{grid-template-columns:repeat(3,1fr)}
+    .members-grid{grid-template-columns:repeat(3,1fr)}
+    .industries-grid{grid-template-columns:repeat(2,1fr)}
+    .service-panel.active{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:768px){
+    nav{padding:0 4%}
+    .nav-links{display:none}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-right{display:none}
+    .about-grid,.contact-grid{grid-template-columns:1fr}
+    .pillars-grid{grid-template-columns:1fr}
+    .partners-grid{grid-template-columns:repeat(2,1fr)}
+    .members-grid{grid-template-columns:repeat(2,1fr)}
+    .industries-grid{grid-template-columns:1fr 1fr}
+    .team-intro{grid-template-columns:1fr}
+    .service-panel.active{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    footer{flex-direction:column;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#" class="nav-logo">G A R P <span>&</span> Associates</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text-wrap">
+      <div class="hero-eyebrow">Established 2013 · Category–I ICAI Firm</div>
+      <h1>Financial clarity.<br><em>Strategic</em><br>confidence.</h1>
+      <p class="hero-desc">A full-spectrum chartered accountancy practice serving MNCs, large corporations, and growth-stage businesses across India — with partner-led expertise on every engagement.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Explore Services →</a>
+        <a href="#contact" class="btn-ghost">Schedule a Consultation</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years of uninterrupted practice<br>across four office locations</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Qualified professionals guided<br>by 6 experienced partners</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">C&AG</div>
+        <div class="stat-label">Empanelled with the Comptroller<br>& Auditor General of India</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">Cat–I</div>
+        <div class="stat-label">Highest ICAI MEF classification<br>for multi-disciplinary practice</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CREDENTIALS BAR ═══ -->
+<div class="cred-bar">
+  <div class="cred-item">Category–I ICAI MEF Firm</div>
+  <div class="cred-item">C&AG Empanelled</div>
+  <div class="cred-item">Partner-Led Engagements</div>
+  <div class="cred-item">Greater Noida · Delhi · Pune · Agra</div>
+  <div class="cred-item">office@garp.co.in · +91-8954841762 / 7000291850</div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">About the Firm</div>
+      <h2 class="section-title">Built on trust.<br>Driven by expertise.</h2>
+      <div class="gold-rule"></div>
+      <p>G A R P & Associates was founded in 2013 with a singular conviction — that professional services should be delivered with both technical rigour and genuine client partnership. Today, we operate from five offices across India, serving a wide spectrum of organisations from multinationals to owner-managed businesses.</p>
+      <p>As a Category–I firm under the ICAI MEF framework and formally empanelled with the C&AG of India, our credentials reflect the scale, independence, and multi-disciplinary depth that our clients rely on. Every engagement is partner-led, ensuring senior accountability from inception to sign-off.</p>
+      <p>Our team of 50+ professionals holds post-qualification certifications across forensic accounting, IFRS, information systems, and international finance — bringing specialised depth to every mandate.</p>
+      <div class="vmv-grid">
+        <div class="vmv-card">
+          <h4>Vision</h4>
+          <p>To be the most respected professional firm for all stakeholders.</p>
+        </div>
+        <div class="vmv-card">
+          <h4>Mission</h4>
+          <p>Sounding board for sound solutions. Nurturing gen-next leaders.</p>
+        </div>
+        <div class="vmv-card full">
+          <h4>Values</h4>
+          <p>Simple · Humble · Independent · Versatile · Joyous · Innovative</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cert-list">
+        <h3>Post-Qualification Certifications of Team</h3>
+        <ul>
+          <li>Forensic Accounting & Fraud Detection (ICAI)</li>
+          <li>Diploma in IFRS (ICAI)</li>
+          <li>Diploma in Information System Audit (ICAI)</li>
+          <li>Certificate in Concurrent Audit of Banks (ICAI)</li>
+          <li>Certificate in Forex & Treasury Management (ICAI)</li>
+          <li>Certificate in Public Finance & Government Accounting (ICAI)</li>
+          <li>Certificate in Anti-Money Laundering (ICAI)</li>
+        </ul>
+      </div>
+      <div class="presence-box">
+        <div class="section-label" style="margin-bottom:0.9rem;">Our Presence</div>
+        <div class="presence-grid">
+          <div>
+            <span class="p-city-label">Head Office</span>
+            <div class="p-city-name">Greater Noida</div>
+          </div>
+          <div>
+            <span class="p-city-label">Branch</span>
+            <div class="p-city-name">New Delhi</div>
+          </div>
+          <div>
+            <span class="p-city-label">Branch</span>
+            <div class="p-city-name">Pune</div>
+          </div>
+          <div>
+            <span class="p-city-label">Branch</span>
+            <div class="p-city-name">Agra</div>
+          </div>
+          <div>
+            <span class="p-city-label">Branch</span>
+            <div class="p-city-name">Indore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE ═══ -->
+<section id="why">
+  <div class="pillars-wrap">
+    <div class="section-label">Why G A R P & Associates</div>
+    <h2 class="section-title">Six pillars of distinction.</h2>
+    <p class="section-sub">Not every CA firm is built alike. Here is what sets our practice apart.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <span class="pillar-icon">🏆</span>
+        <h3>Category–I Firm</h3>
+        <span class="pillar-sub">Under ICAI MEF</span>
+        <p>The highest classification under the ICAI Multi-disciplinary Empanelment Form — recognising our scale, depth and capability.</p>
+        <ul class="pillar-pts">
+          <li>Meets ICAI's stringent manpower & qualification thresholds</li>
+          <li>Eligible for large corporate, bank & government audits</li>
+          <li>Reflects 50+ professionals across 4 locations</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">🏛️</span>
+        <h3>C&AG Empanelled</h3>
+        <span class="pillar-sub">Government Recognised</span>
+        <p>Formally empanelled with the Office of the Comptroller & Auditor General of India — credentials accepted at every level of government.</p>
+        <ul class="pillar-pts">
+          <li>Statutory audit of PSUs, banks & public entities</li>
+          <li>Eligible for RBI audit assignments</li>
+          <li>Credibility, independence & regulatory standing</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">👤</span>
+        <h3>Partner-Led Model</h3>
+        <span class="pillar-sub">Senior Expertise on Every Engagement</span>
+        <p>Every mandate is owned and led directly by a Partner. No delegation to junior staff on client-facing deliverables.</p>
+        <ul class="pillar-pts">
+          <li>Partners with 12–37 years of experience</li>
+          <li>Senior judgement from scoping to sign-off</li>
+          <li>Direct accountability ensures quality & consistency</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">⚖️</span>
+        <h3>Litigation Excellence</h3>
+        <span class="pillar-sub">Proven Track Record</span>
+        <p>Strong track record across income tax, GST and corporate litigation forums — proactive strategy, not just reactive representation.</p>
+        <ul class="pillar-pts">
+          <li>Representation before CIT(A), ITAT, GST Appellate & High Court</li>
+          <li>NCLT filings & insolvency matters</li>
+          <li>Assessment, scrutiny & demand proceedings</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">💻</span>
+        <h3>Tech-Enabled Practice</h3>
+        <span class="pillar-sub">Automation & Compliance Tracking</span>
+        <p>Technology-first approach to compliance, reporting and client service. ERP integration across Tally, SAP, Zoho, QuickBooks & Oracle.</p>
+        <ul class="pillar-pts">
+          <li>Automated MIS dashboards — live financial intelligence</li>
+          <li>Zero missed deadlines across GST, IT & ROC</li>
+          <li>Digital workflow for document management & e-sign</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">📊</span>
+        <h3>Data-Driven Advisory</h3>
+        <span class="pillar-sub">Tax Reconciliation & Analytics</span>
+        <p>Advisory grounded in analysis, benchmarking and financial intelligence — not opinion alone.</p>
+        <ul class="pillar-pts">
+          <li>Cost benchmarking against industry & global peers</li>
+          <li>GSTR-2A/2B, Form 26AS & TDS reconciliation</li>
+          <li>Profitability, segment & customer-level analytics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-label">Our Practice Areas</div>
+    <h2 class="section-title" style="color:#fff;">End-to-end financial services.</h2>
+    <p class="section-sub">From audit and assurance to strategic advisory — a complete practice under one roof.</p>
+    <div class="services-tabs">
+      <button class="tab-btn active" onclick="switchTab('audit',this)">Audit & Assurance</button>
+      <button class="tab-btn" onclick="switchTab('tax',this)">Tax & Compliance</button>
+      <button class="tab-btn" onclick="switchTab('cfo',this)">CFO Services</button>
+      <button class="tab-btn" onclick="switchTab('mis',this)">Financial Reporting</button>
+      <button class="tab-btn" onclick="switchTab('funding',this)">Funding & Finance</button>
+      <button class="tab-btn" onclick="switchTab('accounting',this)">Outsourced Accounting</button>
+      <button class="tab-btn" onclick="switchTab('legal',this)">Corporate & Legal</button>
+    </div>
+    <div id="tab-audit" class="service-panel active">
+      <div class="svc-card"><h4>Statutory Audit</h4><ul><li>Verification of financial statements under Companies Act</li><li>Assessment of internal controls & going-concern status</li><li>Compliance with Ind AS / IGAAP standards</li><li>Reporting to shareholders, regulators & stakeholders</li><li>Tax audit under the Income Tax Act, 2025</li></ul></div>
+      <div class="svc-card"><h4>Internal Audit</h4><ul><li>Evaluation of governance & risk management frameworks</li><li>Review of operational effectiveness & efficiency</li><li>Fraud prevention & detection procedures</li><li>Financial reporting reliability assessments</li><li>Actionable recommendations for process improvements</li></ul></div>
+      <div class="svc-card"><h4>Operational Audit</h4><ul><li>End-to-end review of business processes & systems</li><li>Resource utilisation & cost-efficiency analysis</li><li>Identification of bottlenecks & operational waste</li><li>Policy & procedure compliance verification</li><li>Improvement roadmap with priority action items</li></ul></div>
+      <div class="svc-card"><h4>Compliance Audit</h4><ul><li>Adherence to statutory laws & regulatory frameworks</li><li>Review of internal policies & standard procedures</li><li>IT systems & financial records compliance check</li><li>Sector-specific regulatory requirement mapping</li><li>Gap reports with corrective action plans</li></ul></div>
+      <div class="svc-card"><h4>Forensic Audit</h4><ul><li>Investigation of financial fraud & irregularities</li><li>Asset tracing & fund flow reconstruction</li><li>Transaction trail analysis & evidence gathering</li><li>Expert reports & testimony for legal proceedings</li><li>Fraud risk assessment & prevention strategies</li></ul></div>
+      <div class="svc-card"><h4>Tax Audit & Due Diligence</h4><ul><li>Tax audit under Income Tax Act, 2025</li><li>Pre-acquisition financial & tax due diligence</li><li>Identification of contingent tax liabilities</li><li>Review of transfer pricing documentation</li><li>M&A and restructuring transaction support</li></ul></div>
+    </div>
+    <div id="tab-tax" class="service-panel">
+      <div class="svc-card"><h4>Income Tax Compliance</h4><ul><li>Preparation & filing of tax returns (all ITR forms)</li><li>Advance tax computation & Tax Year 2026-27 planning</li><li>Tax audit under Income Tax Act, 2025</li><li>Representation in assessments, scrutiny & appeals</li><li>Rectification petitions & revision applications</li></ul></div>
+      <div class="svc-card"><h4>GST Compliance & Support</h4><ul><li>Monthly / quarterly GSTR-1, 3B, 9 & 9C filing</li><li>GST registration, amendments & cancellation</li><li>Input tax credit reconciliation (GSTR-2A / 2B)</li><li>Departmental audit & assessment representation</li><li>Handling notices, demands & GST litigation</li></ul></div>
+      <div class="svc-card"><h4>Transfer Pricing</h4><ul><li>Transfer pricing policy design & documentation</li><li>Benchmarking analysis for related-party transactions</li><li>Form 3CEB preparation & filing</li><li>Compliance with OECD & Indian TP regulations</li><li>Representation before TPO & dispute resolution</li></ul></div>
+      <div class="svc-card"><h4>International Tax Advisory</h4><ul><li>DTAA interpretation & treaty benefit analysis</li><li>Withholding tax advisory on cross-border payments</li><li>FEMA / RBI compliance for remittances</li><li>Permanent Establishment (PE) risk assessment</li><li>BEPS & OECD Pillar Two impact advisory</li></ul></div>
+      <div class="svc-card"><h4>TDS / TCS Compliance</h4><ul><li>TDS deduction & deposit under Sec 392 & 393 (IT Act 2025)</li><li>Quarterly returns — Form 138, 140 & 141</li><li>Nil-deduction declarations via unified Form 121</li><li>TDS on salary, rent, professional fees & property</li><li>Reconciliation & correction of TDS defaults</li></ul></div>
+      <div class="svc-card"><h4>Tax Advisory Services</h4><ul><li>Strategic income tax planning to minimise liability</li><li>GST implications & transaction structuring advisory</li><li>Tax due diligence for M&A transactions</li><li>Advice on deductions, exemptions & incentives</li><li>Advance ruling applications & tax opinions</li></ul></div>
+    </div>
+    <div id="tab-cfo" class="service-panel">
+      <div class="svc-card"><h4>Strategic Financial Planning</h4><ul><li>Long-term financial goal-setting & roadmap creation</li><li>Business plan preparation with financial projections</li><li>Scenario modelling — best case, base case, downside</li><li>Board & investor-ready financial presentations</li></ul></div>
+      <div class="svc-card"><h4>Cash Flow Management</h4><ul><li>Rolling 13-week cash flow forecast & monitoring</li><li>Working capital cycle optimisation (DSO, DPO, DIO)</li><li>Surplus deployment strategy & liquidity management</li><li>Inter-company fund flow planning & treasury advisory</li></ul></div>
+      <div class="svc-card"><h4>Financial Reporting & MIS</h4><ul><li>Monthly / quarterly management accounts preparation</li><li>Variance analysis — budget vs actuals with commentary</li><li>Automated KPI dashboards & real-time MIS design</li><li>Ind AS / IFRS compliant financial statement preparation</li></ul></div>
+      <div class="svc-card"><h4>Fundraising & Banking Relations</h4><ul><li>Preparation of CMA data & project reports for banks</li><li>Working capital & term loan limit enhancement support</li><li>Credit rating improvement strategies (CIBIL / CRA)</li><li>Equity / debt fundraising documentation & due diligence</li></ul></div>
+      <div class="svc-card"><h4>Cost Optimisation</h4><ul><li>Review of financial & operational cost structures</li><li>Spend benchmarking against industry peers</li><li>Identification of process inefficiencies & cost leakages</li><li>Vendor renegotiation & procurement strategy support</li></ul></div>
+      <div class="svc-card"><h4>Business Planning & Growth Advisory</h4><ul><li>Annual budgeting, forecasting & target-setting</li><li>Merger, acquisition & restructuring financial advisory</li><li>Make-or-buy analysis & capital expenditure appraisal</li><li>ERP selection support & finance function transformation</li></ul></div>
+    </div>
+    <div id="tab-mis" class="service-panel">
+      <div class="svc-card"><h4>Executive Performance Dashboard</h4><ul><li>Consolidated revenue, EBITDA & net margin — single view</li><li>MoM and YoY variance with RAG status</li><li>Top KPIs mapped to strategic goals</li><li>Drilldown by business unit, geography or product line</li></ul></div>
+      <div class="svc-card"><h4>P&L Variance & Forecasting</h4><ul><li>Actuals vs budget vs prior year — line-by-line reconciliation</li><li>Fixed, variable & semi-variable cost classification</li><li>Contribution margin and gross profit waterfall analysis</li><li>Root-cause commentary on material variances</li></ul></div>
+      <div class="svc-card"><h4>Cash Flow & Treasury Intelligence</h4><ul><li>Actual vs projected cash flow — weekly and monthly</li><li>Working capital cycle tracking: DSO, DPO, DIO metrics</li><li>Consolidated bank position across all accounts</li><li>Cash gap forecasting with early-warning alerts</li></ul></div>
+      <div class="svc-card"><h4>Working Capital & Exposure Report</h4><ul><li>Debtor ageing with risk-tiered collection priority matrix</li><li>Creditor ageing & payment cycle optimisation</li><li>Inventory composition — fast, slow & non-moving stock</li><li>Concentration risk — top customer & vendor exposure</li></ul></div>
+      <div class="svc-card"><h4>Profitability & Segment Intelligence</h4><ul><li>Product, project & customer-level margin dissection</li><li>Overhead allocation and true cost-to-serve analysis</li><li>Break-even, margin-of-safety and sensitivity modelling</li><li>Loss-making segments isolated with actionable root causes</li></ul></div>
+      <div class="svc-card"><h4>Automated Alerts & Advisory Insights</h4><ul><li>Rule-based alerts: cash below floor, debtor breach, cost spike</li><li>Anomaly detection in expense patterns vs historical norms</li><li>Liquidity, leverage, efficiency & return ratios — automated</li><li>Management commentary drafted with each report cycle</li></ul></div>
+    </div>
+    <div id="tab-funding" class="service-panel">
+      <div class="svc-card"><h4>Debt Funding & Credit Facilitation</h4><ul><li>Working capital loans — CC, OD & bill discounting</li><li>Term loan structuring for capex & expansion</li><li>MSME loans — PSB, NBFC & government schemes</li><li>Preparation of CMA data, project reports & TEV studies</li><li>Liaison with banks, financial institutions & NBFCs</li></ul></div>
+      <div class="svc-card"><h4>Surety Bond Advisory</h4><ul><li>Bid bonds (tender guarantee) for government contracts</li><li>Performance bonds for construction & EPC projects</li><li>Advance payment & retention money bonds</li><li>Customs & court bonds for regulatory compliance</li></ul></div>
+      <div class="svc-card"><h4>Invoice Factoring & Trade Finance</h4><ul><li>Domestic & export invoice factoring advisory</li><li>Supply chain financing & reverse factoring setup</li><li>Bill discounting & receivables monetisation</li><li>TReDS platform registration & onboarding support</li></ul></div>
+      <div class="svc-card"><h4>Credit Rating Advisory</h4><ul><li>First-time credit rating from CRISIL, CARE, ICRA, SMERA</li><li>Rating upgrade strategy — financial & operational</li><li>CIBIL / credit bureau score improvement plans</li><li>Ongoing rating surveillance & communication support</li></ul></div>
+      <div class="svc-card"><h4>Bank Guarantee & LC Advisory</h4><ul><li>Bank guarantee structuring — financial & performance BGs</li><li>Letter of credit (LC) advisory for import & export</li><li>SBLC (standby LC) for project financing requirements</li><li>BG / LC limit sanctioning & enhancement support</li></ul></div>
+      <div class="svc-card"><h4>Equity & Growth Capital Advisory</h4><ul><li>Investor pitch deck & information memorandum preparation</li><li>Valuation reports for equity & funding rounds</li><li>PE / VC / angel investor outreach & introductions</li><li>ESOP scheme design & equity dilution planning</li></ul></div>
+    </div>
+    <div id="tab-accounting" class="service-panel">
+      <div class="svc-card"><h4>Bookkeeping & Accounting</h4><ul><li>Day-to-day recording of all financial transactions</li><li>Maintenance of ledgers, journals & sub-ledgers</li><li>Bank & cash book reconciliation (daily / weekly)</li><li>Tally, Zoho Books, QuickBooks & SAP support</li></ul></div>
+      <div class="svc-card"><h4>Payroll Processing</h4><ul><li>Monthly payroll computation with CTC breakup</li><li>PF, ESIC, PT & LWF deduction & remittance</li><li>Payslip generation & salary register maintenance</li><li>Full & final settlement calculations</li></ul></div>
+      <div class="svc-card"><h4>Accounts Payable & Receivable</h4><ul><li>Vendor invoice processing & 3-way matching</li><li>Payment scheduling & vendor ledger management</li><li>Customer invoicing & collections follow-up</li><li>Ageing analysis & debtor / creditor dashboards</li></ul></div>
+      <div class="svc-card"><h4>Financial Statement Preparation</h4><ul><li>Monthly / quarterly P&L, Balance Sheet & Cash Flow</li><li>Ind AS / IGAAP compliant statement preparation</li><li>Consolidation of group entity financials</li><li>Year-end closing & audit-ready trial balance</li></ul></div>
+      <div class="svc-card"><h4>Bank & Account Reconciliation</h4><ul><li>Monthly bank reconciliation statements (BRS)</li><li>GST reconciliation — books vs GSTR-2A / 2B</li><li>TDS reconciliation — Form 26AS vs books</li><li>Suspense & transit account clearance</li></ul></div>
+      <div class="svc-card"><h4>Controller & MIS Reporting</h4><ul><li>Monthly management accounts with commentary</li><li>Budget vs actual variance analysis & dashboards</li><li>Cost-centre & project-wise profitability reports</li><li>Liaison with statutory auditors & tax consultants</li></ul></div>
+    </div>
+    <div id="tab-legal" class="service-panel">
+      <div class="svc-card"><h4>Company Law & ROC Compliance</h4><ul><li>Incorporation of companies, LLPs & partnerships</li><li>Annual ROC filings — AOC-4, MGT-7, DIR-3 KYC</li><li>Board meetings, AGM & EGM documentation</li><li>Change in directors, registered office & share capital</li></ul></div>
+      <div class="svc-card"><h4>Secretarial & Governance</h4><ul><li>Secretarial due diligence & compliance audit</li><li>Maintenance of statutory registers & minutes books</li><li>Listed entity compliance — SEBI LODR requirements</li><li>Secretarial audit (Form MR-3) under Companies Act</li></ul></div>
+      <div class="svc-card"><h4>Intellectual Property Rights</h4><ul><li>Trademark registration, renewal & monitoring</li><li>Copyright registration for creative works</li><li>Patent filing support & IP portfolio management</li><li>IPR due diligence for M&A transactions</li></ul></div>
+      <div class="svc-card"><h4>Contracts & Legal Drafting</h4><ul><li>Drafting of shareholder, JV & partnership agreements</li><li>Vendor, supplier & service contract drafting</li><li>Non-disclosure & non-compete agreements</li><li>Employment contracts & HR policy documentation</li></ul></div>
+      <div class="svc-card"><h4>MSME & Government Schemes</h4><ul><li>Udyam registration & MSME certification</li><li>Navigation of government subsidy frameworks</li><li>CGTMSE, PMEGP & MUDRA scheme applications</li><li>MSME dispute resolution — SAMADHAAN portal</li></ul></div>
+      <div class="svc-card"><h4>Corporate Restructuring & M&A</h4><ul><li>Mergers, demergers & amalgamations under Companies Act</li><li>Scheme of arrangement preparation & NCLT filing</li><li>Share purchase, asset purchase & slump sale advisory</li><li>Due diligence — legal, financial & operational</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INDUSTRIES ═══ -->
+<section id="industries">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-label">Sectors We Serve</div>
+    <h2 class="section-title">Across industries.<br>Across India.</h2>
+    <p class="section-sub">Our professionals bring sector-specific knowledge to each engagement, ensuring advice that is contextual and commercially grounded.</p>
+    <div class="industries-grid">
+      <div class="industry-card"><span class="ind-icon">🏭</span><h4>Manufacturing</h4><p>EPC, construction, aluminium formwork, automotive components</p></div>
+      <div class="industry-card"><span class="ind-icon">📡</span><h4>Media & Technology</h4><p>Television channels, digital media, HVAC technology services</p></div>
+      <div class="industry-card"><span class="ind-icon">⚡</span><h4>Energy & Infrastructure</h4><p>Power transmission, government infrastructure undertakings</p></div>
+      <div class="industry-card"><span class="ind-icon">🚗</span><h4>Mobility & EV</h4><p>Electric vehicle manufacturers, logistics and fleet mobility</p></div>
+      <div class="industry-card"><span class="ind-icon">🏥</span><h4>Healthcare & Life Sciences</h4><p>Healthcare companies, pharmaceutical and biotech sectors</p></div>
+      <div class="industry-card"><span class="ind-icon">🏗️</span><h4>Real Estate & Construction</h4><p>Builders, construction companies, project developers</p></div>
+      <div class="industry-card"><span class="ind-icon">🍷</span><h4>FMCG & Retail</h4><p>Wineries, exporters, distributors, marketing companies</p></div>
+      <div class="industry-card"><span class="ind-icon">🏦</span><h4>Banking & Public Sector</h4><p>PSU audits, bank concurrent audits, government entities</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEAM ═══ -->
+<section id="team">
+  <div class="team-intro">
+    <div>
+      <div class="section-label">Our People</div>
+      <h2 class="section-title">Led by experience.<br>Guided by integrity.</h2>
+    </div>
+    <p class="section-sub">Every client engagement is personally led by one of our six partners, supported by a highly qualified team of professionals across practice areas.</p>
+  </div>
+
+  <!-- PARTNERS -->
+  <div class="partners-label" style="max-width:1300px;margin:0 auto 1.6rem;">
+    Partners
+  </div>
+  <div class="partners-grid">
+
+    <div class="person-card partner-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_rajesh-garg.png" alt="CA Rajesh Garg">
+        <span class="photo-badge">Partner</span>
+      </div>
+      <div class="person-info">
+        <span class="person-exp">37 Years</span>
+        <h4>CA Rajesh Garg</h4>
+        <span class="person-role">Senior Partner</span>
+        <p>Accounts, Finance, MIS, Costing, Taxation, Supply Chain & Commercial Operations. Former CFO, Sikkim Power Transmission Ltd.</p>
+      </div>
+    </div>
+
+    <div class="person-card partner-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_mukul-singhal.png" alt="CA Mukul Singhal">
+        <span class="photo-badge">Partner</span>
+      </div>
+      <div class="person-info">
+        <span class="person-exp">13 Years</span>
+        <h4>CA Mukul Singhal</h4>
+        <span class="person-role">Partner — Tax & Advisory</span>
+        <p>Taxation, auditing, financial advisory & compliance management for individuals, SMEs and large corporations.</p>
+      </div>
+    </div>
+
+    <div class="person-card partner-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_gaurav-khandelwal.png" alt="CA Gaurav Khandelwal">
+        <span class="photo-badge">Partner</span>
+      </div>
+      <div class="person-info">
+        <span class="person-exp">13 Years</span>
+        <h4>CA Gaurav Khandelwal</h4>
+        <span class="person-role">Partner — Finance & Credit</span>
+        <p>Strategic planning, credit rating upgradation, finance cost reduction & financial product structuring for large business houses.</p>
+      </div>
+    </div>
+
+    <div class="person-card partner-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_ashutosh-verma.png" alt="CA Ashutosh Verma">
+        <span class="photo-badge">Partner</span>
+      </div>
+      <div class="person-info">
+        <span class="person-exp">12 Years</span>
+        <h4>CA Ashutosh Verma</h4>
+        <span class="person-role">Partner — Audit & ERP</span>
+        <p>Statutory audit, internal audit, management consultancy, ERP implementation & Ind AS implementation.</p>
+      </div>
+    </div>
+
+    <div class="person-card partner-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_pravin-bhise.png" alt="CA Pravin Bhise">
+        <span class="photo-badge">Partner</span>
+      </div>
+      <div class="person-info">
+        <span class="person-exp">13 Years</span>
+        <h4>CA Pravin Bhise</h4>
+        <span class="person-role">Partner — Assurance & Law</span>
+        <p>Statutory & internal audit for large business houses, PSUs and banks. Specialisation in assurance & company law.</p>
+      </div>
+    </div>
+
+    <div class="person-card partner-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_shlok-jain.jpeg" alt="CA Shlok Jain">
+        <span class="photo-badge">Partner</span>
+      </div>
+      <div class="person-info">
+        <span class="person-exp">3 Years</span>
+        <h4>CA Shlok Jain</h4>
+        <span class="person-role">Partner — PSU Audits & GST</span>
+        <p>Specialisation in PSU audits, GST compliance, statutory audit support, financial reporting and internal control review for government and corporate assignments.</p>
+      </div>
+    </div>
+
+  </div><!-- /partners-grid -->
+
+  <!-- TEAM MEMBERS -->
+  <div class="team-members-label">
+    Qualified Team Members
+  </div>
+  <div class="members-grid">
+
+    <div class="person-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_poorva-jain.png" alt="CA Poorva Jain">
+      </div>
+      <div class="person-info">
+        <span class="person-exp">13 Years</span>
+        <h4>CA Poorva Jain</h4>
+        <span class="person-role">Senior Manager</span>
+        <p>TDS returns, corporate taxation, forex & treasury management, bank and PSU audits.</p>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_ankur-gupta.png" alt="CA Ankur Gupta">
+      </div>
+      <div class="person-info">
+        <span class="person-exp">8 Years</span>
+        <h4>CA Ankur Gupta</h4>
+        <span class="person-role">Manager — Direct & Indirect Tax</span>
+        <p>Direct and indirect taxation. Representing clients before appellate authorities and tailored tax strategy development.</p>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_annpurna.png" alt="CA Annpurna">
+      </div>
+      <div class="person-info">
+        <span class="person-exp">8 Years</span>
+        <h4>CA Annpurna</h4>
+        <span class="person-role">Manager — International Tax</span>
+        <p>Corporate and international tax. Tax-efficient strategies aligned with global standards; GST appeal representation.</p>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_ravit-budhiraja.png" alt="CA Ravit Budhiraja">
+      </div>
+      <div class="person-info">
+        <span class="person-exp">3 Years</span>
+        <h4>CA Ravit Budhiraja</h4>
+        <span class="person-role">Assistant Manager</span>
+        <p>Auditing, financial advisory & compliance management for individuals, SMEs and large corporations.</p>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_ms-sridhar.png" alt="M. S. Sridhar">
+      </div>
+      <div class="person-info">
+        <span class="person-exp">30 Years</span>
+        <h4>M. S. Sridhar</h4>
+        <span class="person-role">Senior Advisor — FEMA & International Business</span>
+        <p>FEMA consulting, Market Research, International Business, Joint Ventures & Acquisitions across automotive, pharma, real estate and IT sectors.</p>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_anu-luthra.png" alt="PCS Anu Luthra">
+      </div>
+      <div class="person-info">
+        <span class="person-exp">13 Years</span>
+        <h4>PCS Anu Luthra</h4>
+        <span class="person-role">Company Secretary</span>
+        <p>Corporate law, IPR, secretarial due diligence, drafting of agreements, compliance under Companies Act & FEMA.</p>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_mohit-sharma.png" alt="Adv. Mohit Sharma">
+      </div>
+      <div class="person-info">
+        <span class="person-exp">11 Years</span>
+        <h4>Adv. Mohit Sharma</h4>
+        <span class="person-role">Advocate — Litigation & MSME</span>
+        <p>Resolving financial disputes, MSME subsidy framework navigation, debtor recovery mechanisms & legal proceedings.</p>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="partner-photo-wrap">
+        <img class="person-photo" src="photos/photos_rohaan-singh.jpeg" alt="Rohaan Singh">
+      </div>
+      <div class="person-info">
+        <span class="person-exp">15+ Years</span>
+        <h4>Rohaan Singh</h4>
+        <span class="person-role">Head Advisory</span>
+        <p>Banking, corporate finance, debt syndication & credit rating advisory. Structuring funding solutions, project finance and working capital facilities, leveraging experience with leading financial institutions to help businesses secure capital and achieve sustainable growth.</p>
+      </div>
+    </div>
+
+  </div><!-- /members-grid -->
+
+
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title" style="color:#fff;">Let's discuss<br>your requirements.</h2>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="offices-grid">
+        <div class="office-card head">
+          <span class="office-label">Head Office</span>
+          <div class="office-city">Greater Noida</div>
+          <div class="office-addr">320/TF, C-1, Alpha-1 Krishna Apra Plaza,<br>HDFC Bank, Greater Noida,<br>Gautam Budh Nagar – 201308</div>
+        </div>
+        <div class="office-card">
+          <span class="office-label">Branch Office</span>
+          <div class="office-city">Pune</div>
+          <div class="office-addr">Office No. 211, J.M. Road,<br>Pune, Maharashtra<br>📞 7000291850</div>
+        </div>
+        <div class="office-card">
+          <span class="office-label">Branch Office</span>
+          <div class="office-city">New Delhi</div>
+          <div class="office-addr">17A/44, W.E.A. Off Gurudwara Road,<br>Karol Bagh, New Delhi – 110005</div>
+        </div>
+        <div class="office-card">
+          <span class="office-label">Branch Office</span>
+          <div class="office-city">Agra</div>
+          <div class="office-addr">520, 5th Floor, Corporate Park, Sanjay Palace, Civil Lines, Agra – 282003</div>
+        </div>
+        <div class="office-card">
+          <span class="office-label">Branch Office</span>
+          <div class="office-city">Indore</div>
+          <div class="office-addr">30, Kalindi Mid Town (Shivalik), By Pass Road, Opposite Sahara City, Indore – 452001</div>
+        </div>
+      </div>
+      <div class="contact-info">
+        <a href="tel:+918954841762" class="contact-link">
+          <div class="contact-link-icon">📞</div>
+          +91-8954841762 / 7000291850
+        </a>
+        <a href="mailto:office@garp.co.in" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          office@garp.co.in
+        </a>
+        <a href="https://www.garp.co.in" target="_blank" class="contact-link">
+          <div class="contact-link-icon">🌐</div>
+          www.garp.co.in
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send us a message</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-group"><label>Organisation</label><input type="text" placeholder="Company name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service area</option>
+          <option>Audit & Assurance</option>
+          <option>Tax Compliance & Advisory</option>
+          <option>CFO Services on Demand</option>
+          <option>Financial Intelligence & MIS</option>
+          <option>Funding & Financial Solutions</option>
+          <option>Outsourced Accounting</option>
+          <option>Corporate & Legal Advisory</option>
+          <option>Other / Multiple Services</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Briefly describe your requirement or query…"></textarea></div>
+      <button onclick="handleSubmit()" class="btn-primary" style="width:100%;justify-content:center;cursor:pointer;border:none;">Submit Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-brand">G A R P & Associates · Chartered Accountants</div>
+  <div class="footer-copy">© 2025 G A R P & Associates. All rights reserved. | Greater Noida · Delhi · Pune · Agra</div>
+</footer>
+
+<script>
+  function switchTab(name, btn) {
+    document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function handleSubmit() {
+    alert('Thank you for your enquiry. We will respond within one business day.\n\nAlternatively, reach us at:\noffice@garp.co.in\n+91-8954841762 / 7000291850');
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 90) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold-lt)' : 'rgba(255,255,255,0.65)';
+    });
+  });
+</script>
+</body>
+</html>
