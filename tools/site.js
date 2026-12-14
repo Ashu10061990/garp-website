@@ -42,7 +42,7 @@
       if (en.target.matches('.fact')) count(en.target.querySelector('b'));
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .framed, .srow, .panel, .gcard, .pa, .peer').forEach(function (el) {
+  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .framed, .srow, .panel, .gcard, .pa, .peer, .lgroup').forEach(function (el) {
     var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
     el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms'; io.observe(el);
   });

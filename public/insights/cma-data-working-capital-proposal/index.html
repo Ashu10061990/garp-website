@@ -489,6 +489,21 @@ h2 { letter-spacing: -.01em; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .hdr-ca { display: block; height: 42px; width: auto; background: #fff; padding: 2px; border-radius: 3px; flex: none; }
 @media (max-width: 640px) { .hdr-ca { height: 36px; } .brand { gap: 10px; } }
+
+/* Useful links (2026-12-14): official government and regulator sites, grouped (content/useful-links.md) */
+.lgroups { display: grid; gap: 22px; margin-top: 26px; }
+.lgroup { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; scroll-margin-top: 90px; }
+.lgroup h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 1.25rem; }
+.lgroup .gico { width: 38px; height: 38px; }
+.llist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+.llist li { padding: 11px 0; border-top: 1px solid var(--line); }
+.llist a { display: block; font-weight: 600; color: var(--navy); text-decoration: none; }
+.llist a:hover { text-decoration: underline; }
+.llist .lname::after { content: " ↗"; color: var(--gold); font-weight: 400; }
+.llist .lhost { display: block; font-weight: 400; font-size: .78rem; color: var(--mute); }
+.llist > li > span { display: block; margin-top: 3px; font-size: .88rem; color: var(--ink2); }
+.lnote { margin-top: 22px; color: var(--mute); }
+@media (max-width: 860px) { .llist { grid-template-columns: 1fr; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CMA data: what a bank reads in a working capital proposal", "description": "The statements that make up CMA data, how banks use them to assess working capital limits, and the points on which proposals are most often questioned.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "G A R P & Associates"}, "publisher": {"@type": "Organization", "name": "G A R P & Associates"}, "mainEntityOfPage": "https://www.garp.co.in/insights/cma-data-working-capital-proposal/"}</script>
 </head>
@@ -555,7 +570,7 @@ h2 { letter-spacing: -.01em; }
     <div><p class="fh">Services</p><ul class="flist"><li><a href="/services/audit/">Audit &amp; Assurance</a></li><li><a href="/services/tax/">Direct &amp; Indirect Tax</a></li><li><a href="/services/cfo/">CFO Services</a></li><li><a href="/services/mis/">MIS &amp; Financial Reporting</a></li><li><a href="/services/funding/">Funding &amp; Credit Documentation</a></li><li><a href="/services/accounting/">Outsourced Accounting &amp; Payroll</a></li><li><a href="/services/corporate/">Corporate Law &amp; Secretarial</a></li></ul></div>
     <div><p class="fh">The firm</p><ul class="flist"><li><a href="/about/">About</a></li><li><a href="/sectors/">Sectors</a></li>
       <li><a href="/people/">People</a></li><li><a href="/insights/">Insights</a></li><li><a href="/compliance-calendar/">Compliance calendar</a></li>
-      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
+      <li><a href="/useful-links/">Useful links</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
       <li><a href="/privacy.html">Privacy notice</a></li><li><a href="/privacy.html#disclaimer">Disclaimer</a></li></ul></div>
     <div><p class="fh">Regulator</p>
       <!-- ICAI's CA India logo exactly as ICAI issues it (public/ca-india.svg, from its own file): white background,
@@ -620,7 +635,7 @@ h2 { letter-spacing: -.01em; }
       if (en.target.matches('.fact')) count(en.target.querySelector('b'));
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .framed, .srow, .panel, .gcard, .pa, .peer').forEach(function (el) {
+  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .framed, .srow, .panel, .gcard, .pa, .peer, .lgroup').forEach(function (el) {
     var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
     el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms'; io.observe(el);
   });
