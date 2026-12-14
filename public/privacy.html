@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy notice and disclaimer · G A R P &amp; Associates</title>
+<meta name="description" content="How G A R P &amp; Associates uses what you send through its website, and the terms of use of the website.">
+<link rel="canonical" href="https://www.garp.co.in/privacy.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #16202c; --ink2: #3f4b5a; --mute: #667384; --line: #dde3ea;
+  --navy: #12355b; --navy2: #0c2541; --tint: #f3f6f9; --white: #fff; --ok: #1f6f43; --err: #a1301f;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font: 400 16px/1.65 var(--sans); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+body.gated { overflow: hidden; }
+a { color: var(--navy); }
+img { max-width: 100%; display: block; }
+.wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--navy); color: #fff; padding: 8px 14px; z-index: 100; }
+.skip:focus { left: 8px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--navy2); line-height: 1.2; margin: 0 0 .6em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+h3 { font-size: 1.15rem; }
+h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
+.eyebrow { font: 600 .75rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin: 0 0 14px; }
+.small { font-size: .88rem; color: var(--mute); }
+:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+
+/* header: the firm's name in plain type (ICAI: no logo, no decorative name) */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 20px; }
+.firm { font: 600 1.05rem/1.2 var(--sans); color: var(--ink); text-decoration: none; }
+.firm span { display: block; font-weight: 400; font-size: .78rem; color: var(--mute); }
+.top ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; align-items: center; }
+.top li a { display: block; padding: 8px 12px; font-size: .92rem; color: var(--ink2); text-decoration: none; border-radius: 6px; }
+.top li a:hover { background: var(--tint); color: var(--navy); }
+.top li a.cta { background: var(--navy); color: #fff; margin-left: 6px; }
+.top li a.cta:hover { background: var(--navy2); }
+.navt, .burger { display: none; }
+
+/* buttons */
+.btn { display: inline-block; font: 500 .95rem/1 var(--sans); padding: 14px 22px; border-radius: 6px; border: 1px solid var(--navy); background: var(--navy); color: #fff; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--navy2); }
+.btn.ghost { background: transparent; color: var(--navy); }
+.btn.ghost:hover { background: var(--tint); }
+.btn[disabled] { opacity: .6; cursor: wait; }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+/* opening */
+.hero { background: linear-gradient(180deg, var(--tint), #fff); border-bottom: 1px solid var(--line); padding: 84px 0 0; }
+/* the firm's name: plain body type, one colour (ICAI counts a decorative name as a logo) */
+.hero h1 { font: 600 clamp(2rem, 4.8vw, 3.2rem)/1.15 var(--sans); color: var(--ink); margin-bottom: .45em; letter-spacing: 0; }
+.lede { font-size: clamp(1.02rem, 1.6vw, 1.18rem); color: var(--ink2); max-width: 760px; margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 64px; border-top: 1px solid var(--line); }
+.fact { padding: 26px 20px 30px 0; }
+.fact + .fact { padding-left: 24px; border-left: 1px solid var(--line); }
+.fact b { display: block; font: 600 2rem/1 var(--serif); color: var(--navy); }
+.fact span { display: block; margin-top: 8px; font-size: .86rem; color: var(--mute); }
+
+/* sections */
+.sec { padding: 88px 0; }
+.sec.alt { background: var(--tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.two { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+.two p { color: var(--ink2); }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px; }
+.sec.alt .panel { box-shadow: 0 1px 2px rgba(18,53,91,.04); }
+.ticks { list-style: none; margin: 0; padding: 0; }
+.ticks li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--line); position: relative; font-size: .94rem; color: var(--ink2); }
+.ticks li:last-child { border-bottom: 0; }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 10px; height: 6px; border-left: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(-45deg); }
+.intro { color: var(--mute); margin: -6px 0 28px; }
+.h2b { margin-top: 64px; }
+
+/* practice areas: <details>, so they work without JavaScript */
+.practices { border-top: 1px solid var(--line); }
+.practice { border-bottom: 1px solid var(--line); background: transparent; }
+.practice summary { list-style: none; display: flex; gap: 22px; align-items: center; padding: 22px 4px; cursor: pointer; }
+.practice summary::-webkit-details-marker { display: none; }
+.pn { font: 600 .85rem/1 var(--sans); color: var(--mute); width: 26px; flex: none; }
+.pt { flex: 1; }
+.pt strong { display: block; font: 600 1.2rem/1.3 var(--serif); color: var(--navy2); }
+.pt em { display: block; font-style: normal; color: var(--mute); font-size: .93rem; margin-top: 2px; }
+.chev { width: 12px; height: 12px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .2s; flex: none; margin-right: 8px; }
+.practice[open] .chev { transform: rotate(-135deg); }
+.practice summary:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.svcs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 0 30px 48px; }
+.svc { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+.svc ul { margin: 0; padding-left: 18px; color: var(--ink2); font-size: .9rem; }
+.svc li { margin: 4px 0; }
+
+/* sectors */
+.sectors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.sector { border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.sector svg { color: var(--navy); margin-bottom: 14px; }
+.sector p { margin: 0; font-size: .9rem; color: var(--mute); }
+
+/* people: passport-style photographs on a plain tile */
+.people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.person { display: grid; grid-template-columns: 110px 1fr; gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.ph { background: #e9eef3; border-radius: 6px; overflow: hidden; aspect-ratio: 6 / 7; align-self: start; }
+.ph img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.pi .role { margin: 0; color: var(--navy); font-size: .88rem; font-weight: 500; }
+.pi .yrs { margin: 2px 0 8px; color: var(--mute); font-size: .82rem; }
+.pi .areas { margin: 0; color: var(--ink2); font-size: .88rem; line-height: 1.55; }
+
+/* offices */
+.offices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.office { border-top: 3px solid var(--navy); padding-top: 16px; font-size: .9rem; color: var(--ink2); }
+.office h4 { font: 600 1.15rem/1.2 var(--serif); color: var(--navy2); }
+.otype { margin: 0 0 6px; font: 600 .7rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+
+/* contact form */
+.contact-form { background: var(--tint); border: 1px solid var(--line); border-radius: 10px; padding: 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: .82rem; font-weight: 500; color: var(--ink2); margin-bottom: 6px; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; font: 400 .95rem/1.4 var(--sans); color: var(--ink); background: #fff; border: 1px solid #c8d1db; border-radius: 6px; padding: 11px 12px; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+.form-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-consent { display: flex; gap: 10px; align-items: flex-start; font-size: .84rem; color: var(--ink2); margin: 4px 0 12px; cursor: pointer; }
+.form-consent input { margin-top: 4px; accent-color: var(--navy); }
+.form-status { min-height: 1.3em; font-size: .9rem; margin: 0 0 12px; color: var(--ok); }
+.form-status.err { color: var(--err); }
+
+/* footer */
+.foot { background: var(--navy2); color: #c9d4e0; padding: 56px 0 28px; font-size: .9rem; }
+.foot a { color: #fff; }
+.fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.ffirm { font: 600 1.05rem/1.3 var(--sans); color: #fff; margin-top: 0; }
+.fh { font: 600 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #8fa3ba; margin-top: 0; }
+.fnote { border-top: 1px solid rgba(255,255,255,.14); margin-top: 32px; padding-top: 20px; font-size: .8rem; color: #8fa3ba; }
+
+/* privacy page */
+.prose { max-width: 760px; }
+.prose p, .prose li { color: var(--ink2); }
+.prose h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.prose h3 { margin-top: 1.8em; }
+
+/* notice on first visit */
+.gate { position: fixed; inset: 0; z-index: 50; background: rgba(12,37,65,.72); display: grid; place-items: center; padding: 20px; }
+.gate[hidden] { display: none; }
+.gbox { background: #fff; border-radius: 12px; max-width: 600px; width: 100%; padding: 32px; max-height: 90vh; overflow: auto; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.gbox p, .gbox li { color: var(--ink2); font-size: .95rem; }
+.gbox ul { padding-left: 20px; }
+.gbtns { display: flex; gap: 12px; margin: 22px 0 0; flex-wrap: wrap; }
+
+@media (max-width: 1000px) {
+  .svcs { grid-template-columns: 1fr 1fr; }
+  .sectors { grid-template-columns: 1fr 1fr; }
+  .people { grid-template-columns: 1fr 1fr; }
+  .offices { grid-template-columns: repeat(3, 1fr); }
+  .two { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 860px) {
+  .burger { display: block; width: 40px; height: 40px; cursor: pointer; position: relative; }
+  .burger span, .burger span::before, .burger span::after { position: absolute; left: 9px; width: 22px; height: 2px; background: var(--ink); content: ""; }
+  .burger span { top: 19px; } .burger span::before { top: -7px; left: 0; } .burger span::after { top: 7px; left: 0; }
+  .top ul { display: none; position: absolute; left: 0; right: 0; top: 66px; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 8px 20px 16px; }
+  .navt:checked ~ ul { display: flex; }
+  .top li a.cta { margin: 8px 0 0; text-align: center; }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 56px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .sec { padding: 64px 0; }
+  .svcs { grid-template-columns: 1fr; padding-left: 0; }
+  .sectors, .people { grid-template-columns: 1fr; }
+  .offices { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .fgrid { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chev { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="firm" href="/">G A R P &amp; Associates<span>Chartered Accountants</span></a>
+    <nav aria-label="Main">
+      <input type="checkbox" id="navt" class="navt" aria-label="Menu"><label for="navt" class="burger" aria-hidden="true"><span></span></label>
+      <ul>
+        <li><a href="/#about">About</a></li><li><a href="/#services">Services</a></li><li><a href="/#sectors">Sectors</a></li>
+        <li><a href="/#people">People</a></li><li><a href="/#offices">Offices</a></li><li><a href="/#careers">Careers</a></li>
+        <li><a class="cta" href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="sec">
+  <div class="wrap prose">
+    <p class="eyebrow">This website</p>
+    <h1>Privacy notice</h1>
+    <p>Last updated: 14 December 2026.</p>
+    <h3>Who is responsible</h3>
+    <p>G A R P &amp; Associates, Chartered Accountants, 320/TF, C-1, Alpha-1 Krishna Apra Plaza, HDFC Bank, Greater Noida, Gautam Budh Nagar – 201308 (“the firm”), is responsible for personal data collected through www.garp.co.in, under the Digital Personal Data Protection Act, 2023.</p>
+    <h3>What is collected, and why</h3>
+    <p>Only what you type into the enquiry form: your name, organisation, e-mail address, phone number, the subject and your message. The firm uses it to reply to your enquiry and, if you become a client, to keep a record of how the engagement began. It is not used for marketing and is not sold or shared, except as required by law.</p>
+    <p>The website sets no cookies and uses no analytics or advertising tools. Your browser remembers that you accepted the notice shown on your first visit; that stays on your device.</p>
+    <h3>Where it is processed</h3>
+    <p>The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts.</p>
+    <h3>How long it is kept</h3>
+    <p>Enquiries that do not lead to an engagement are deleted within three years. Records of engagements are kept for as long as the law and the professional rules of the Institute of Chartered Accountants of India require.</p>
+    <h3>Your rights</h3>
+    <p>You may ask for a summary of your data, its correction or its erasure, withdraw your consent, or raise a grievance, by writing to <a href="mailto:office@garp.co.in">office@garp.co.in</a>. If the reply does not satisfy you, you may complain to the Data Protection Board of India.</p>
+
+    <h1 id="disclaimer" class="h2b">Disclaimer</h1>
+    <p>The rules of the Institute of Chartered Accountants of India do not permit Chartered Accountants to advertise or solicit work. This website gives information about the firm to those who seek it; it is not an advertisement, solicitation or invitation.</p>
+    <p>Nothing on this website is professional advice. Do not act on it without advice on your own facts. The firm accepts no liability for any loss arising from reliance on it. Writing to the firm through this website does not by itself create a professional relationship.</p>
+    <p>Links to other websites are given for convenience; the firm is not responsible for their content.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><p class="ffirm">G A R P &amp; Associates</p><p>Chartered Accountants · established 2013</p>
+      <p>Greater Noida (head office) · New Delhi · Pune · Agra · Indore</p>
+      <p><a href="tel:+918954841762">+91 89548 41762</a> · <a href="tel:+917000291850">+91 70002 91850</a> · <a href="mailto:office@garp.co.in">office@garp.co.in</a></p></div>
+    <div><p class="fh">This site</p><p><a href="/#services">Services</a><br><a href="/#people">People</a><br><a href="/#careers">Careers</a><br><a href="/privacy.html">Privacy notice</a><br><a href="/privacy.html#disclaimer">Disclaimer</a></p></div>
+    <div><p class="fh">Regulator</p><p><a href="https://www.icai.org" rel="noopener" target="_blank">The Institute of Chartered Accountants of India</a></p></div>
+  </div>
+  <div class="wrap fnote">© 2026 G A R P &amp; Associates. The content of this website is for information only and is not an advertisement, solicitation or professional advice.</div>
+</footer>
+
+</body>
+</html>
