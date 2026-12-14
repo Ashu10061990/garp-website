@@ -5,6 +5,7 @@ Edit the content here, then run `python3 tools/build.py` and commit both the scr
 ICAI rules for what the site may say are in docs/ICAI_RULES_AND_BRAND.md: read them before adding a claim.
 The firm's name is always set in plain type (a decorative name counts as a logo under ICAI's rules).
 """
+import datetime
 import html, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -14,6 +15,25 @@ YEAR = 2026
 e = html.escape
 
 FACTS = [("2013", "Year of establishment"), ("6", "Partners"), ("50+", "Professionals"), ("5", "Offices")]
+
+# Registration details, shown under the opening and in the footer (ICAI allows the firm registration number and a
+# current peer review certificate). Source: the firm's profile (2026-12-14). FRN: the firm has not given it yet;
+# leave "" until it does. The peer review line disappears by itself in a build after the certificate expires.
+FRN = ""
+PEER = {"cert": "026135", "period": "2022–2025", "effective": "15 May 2026", "valid_until": "2029-05-31"}
+
+
+def registration():
+    parts = []
+    if FRN:
+        parts.append(f"ICAI Firm Registration No. {e(FRN)}")
+    until = datetime.date.fromisoformat(PEER["valid_until"])
+    if PEER["cert"] and datetime.date.today() <= until:
+        parts.append(f'Peer reviewed by the Peer Review Board of ICAI, certificate No. {e(PEER["cert"])} '
+                     f'(review period {e(PEER["period"])}), valid until {until.day} {until:%B %Y}')
+    elif PEER["cert"]:
+        print("warning: the peer review certificate expired on", until, "- left off the site; update PEER")
+    return " · ".join(parts)
 
 CERTS = [
     "Forensic Accounting & Fraud Detection (ICAI)", "Diploma in IFRS (ICAI)",
@@ -238,9 +258,12 @@ NAV = f'''<a class="skip" href="#main">Skip to content</a>
 </header>
 '''
 
+REG = registration()
+
 FOOT = f'''<footer class="foot">
   <div class="wrap fgrid">
     <div><p class="ffirm">{FIRM}</p><p>Chartered Accountants · established 2013</p>
+      {f'<p>{REG}</p>' if REG else ''}
       <p>Greater Noida (head office) · New Delhi · Pune · Agra · Indore</p>
       <p><a href="tel:+918954841762">+91 89548 41762</a> · <a href="tel:+917000291850">+91 70002 91850</a> · <a href="mailto:office@garp.co.in">office@garp.co.in</a></p></div>
     <div><p class="fh">This site</p><p><a href="/#services">Services</a><br><a href="/#people">People</a><br><a href="/#careers">Careers</a><br><a href="/privacy.html">Privacy notice</a><br><a href="/privacy.html#disclaimer">Disclaimer</a></p></div>
@@ -282,6 +305,7 @@ def index():
     <p class="btns"><a class="btn" href="#services">Services</a><a class="btn ghost" href="#contact">Contact the firm</a></p>
   </div>
   <div class="wrap facts">{facts}</div>
+  {f'<p class="wrap reg">{REG}</p>' if REG else ''}
 </section>
 
 <section id="about" class="sec">

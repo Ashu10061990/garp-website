@@ -49,6 +49,7 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 64px; border-top: 1px solid var(--line); }
 .fact { padding: 26px 20px 30px 0; }
 .fact + .fact { padding-left: 24px; border-left: 1px solid var(--line); }
+.reg { margin-top: 18px; font-size: .86rem; color: var(--mute); }
 .fact b { display: block; font: 600 2rem/1 var(--serif); color: var(--navy); }
 .fact span { display: block; margin-top: 8px; font-size: .86rem; color: var(--mute); }
 
