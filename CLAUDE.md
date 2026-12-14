@@ -70,9 +70,14 @@ www; S3 bucket `garp-site-425812050722` (ap-south-1); CloudFront distribution `E
 ## Gotchas
 - CloudFront certificates must be in `us-east-1`; the bucket is in `ap-south-1`.
 - webhostbox's DNS cannot point the bare domain at CloudFront (no ALIAS), so the zone moves to Route 53.
-- `mail`, `webmail`, `cpanel`, `whm`, `webdisk`, `cpcalendars`, `cpcontacts`, `ftp` and the TXT records
-  `default._domainkey`, `_cpanel-dcv-test-record`, `_acme-challenge` belong to webhostbox. They are not used for mail
-  (Google is); delete them from Route 53 when the webhostbox plan ends.
+- The zone holds only what the site and mail need (since 2026-12-14): the apex and www aliases to CloudFront (A and
+  AAAA), MX `1 smtp.google.com.`, the SPF TXT, NS / SOA, and the two `acm-validations.aws` CNAMEs. Keep those two:
+  ACM renews the certificate through them. webhostbox's records (`mail`, `webmail`, `cpanel`, `whm`, `webdisk`,
+  `cpcalendars`, `cpcontacts`, `ftp`, the TXT `default._domainkey`, `_cpanel-dcv-test-record`, `_acme-challenge`)
+  were deleted that day; a JSON copy of the zone before the deletion is outside the repo
+  (`~/Documents/GARP-Associates/garp.co.in-route53-before-cleanup-2026-12-14.json`).
+- The webhostbox hosting plan is still paid (the CA chose to leave it, 2026-12-14). webhostbox.net no longer exists;
+  the server 199.79.62.225 is PDR's, so the plan is cancelled through the reseller named on its invoice.
 
 ## Change log
 
@@ -80,6 +85,7 @@ Newest first. Columns: date · change · files · what users notice · pull requ
 
 | Date | Change | Files | What users notice | PR |
 |---|---|---|---|---|
+| 2026-12-14 | chore(dns): webhostbox's records removed from the Route 53 zone | `CLAUDE.md`, `docs/MOVE_TO_AWS.md` (the zone itself is not in the repo) | Nothing: `mail`, `webmail`, `cpanel`, `ftp` and the other cPanel names no longer resolve; the site, the certificate and mail (Google) unchanged | PR #4 |
 | 2026-12-14 | feat(site): the contact form sends enquiries to office@garp.co.in | `public/index.html` (the form, its styles and script; `handleSubmit` gone), `CLAUDE.md` | "Submit Enquiry" sends the enquiry (it only showed an alert); the visitor sees "Thank you", the office gets a mail to reply to; if sending fails, an e-mail link with the message filled in. Needs keiritech PR #204 (the `garp` kind of `/api/enquiries`) live first | PR #3 |
 | 2026-12-14 | docs: the move to AWS is done | `CLAUDE.md`, `docs/MOVE_TO_AWS.md` | garp.co.in is served from AWS since 2026-12-14 ~15:00 IST; garp.co.in redirects to www; mail unchanged | PR #2 |
 | 2026-12-14 | fix(infra): the publish role trusts the id-based subject GitHub sends for this repo | `infra/aws/iam/publish-trust.json`, `docs/MOVE_TO_AWS.md` | Nothing; without it every publish would have been refused by AWS | PR #1 |
