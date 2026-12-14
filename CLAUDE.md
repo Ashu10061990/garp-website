@@ -23,8 +23,13 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
   `sitemap.xml` there). The bare domain redirects to it at the edge.
 - A missing file shows the home page with status 404 (CloudFront custom error responses).
 - Cache: `.html` `no-cache`, photos 30 days (to change a photo, give it a new file name), anything else 1 hour.
-- The contact form does not send anything: "Submit Enquiry" only shows an alert with the e-mail and phone.
-  This is how the site worked on webhostbox; sending enquiries would need a server feature (an owner request).
+- The contact form (`<form id="enquiry">`, since 2026-12-14) posts JSON to `https://keiritech.com/api/enquiries` with
+  `kind: 'garp'` (Keiri Tech's data API, repo `Ashu10061990/keiritech`, `api/src/routes/enquiries.mjs`). That route
+  checks the fields, keeps the enquiry, and mails `office@garp.co.in` through Amazon SES (sender
+  `noreply@keiritech.com`, shown as "garp.co.in website", the visitor as Reply-To). Required: name, a valid e-mail,
+  the message and the consent box; a hidden field `hp` catches bots. If the answer is not 200 (or after 15 s), the
+  page says so and offers a `mailto:office@garp.co.in` link with the message filled in, and the phone number.
+  The API allows this site's origins (`https://www.garp.co.in`, `https://garp.co.in`) on that one route only.
 
 ## Rules and limits
 - Only committed files on `main` go live; never upload to S3 or invalidate CloudFront from a Mac.
@@ -36,7 +41,9 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 - Team photos and names are real people: change them only when the firm asks.
 
 ## Data it reads and writes
-None. No forms are sent, no cookies, no analytics.
+The contact form's fields (name, organisation, e-mail, phone, service, message) are sent to Keiri Tech's data API,
+stored there (DynamoDB, `COL#siteEnquiries`, `kind: garp`) and mailed to office@garp.co.in. No cookies, no
+analytics.
 
 ## How to test
 - `bash -n infra/aws/site.sh`
@@ -44,6 +51,9 @@ None. No forms are sent, no cookies, no analytics.
   services tabs and the team section; check the phone width.
 - After a publish: `curl -sI https://www.garp.co.in/` (200, `server: AmazonS3`, `x-cache` from CloudFront) and
   `curl -sI https://garp.co.in/` (301 to www).
+- The form: the route's tests are in keiritech (`cd api && node --test test/enquiries.test.mjs`). Locally the page
+  posts to the live API, which refuses `localhost` (no CORS): you see the fallback e-mail link. On the live site,
+  send one enquiry and check it reaches office@garp.co.in.
 
 ## How it goes live
 Open a pull request into `main`; when the owner merges it the "Publish website" action uploads `public/` to S3
@@ -70,6 +80,7 @@ Newest first. Columns: date · change · files · what users notice · pull requ
 
 | Date | Change | Files | What users notice | PR |
 |---|---|---|---|---|
+| 2026-12-14 | feat(site): the contact form sends enquiries to office@garp.co.in | `public/index.html` (the form, its styles and script; `handleSubmit` gone), `CLAUDE.md` | "Submit Enquiry" sends the enquiry (it only showed an alert); the visitor sees "Thank you", the office gets a mail to reply to; if sending fails, an e-mail link with the message filled in. Needs keiritech PR (the `garp` kind of `/api/enquiries`) live first | PR #3 |
 | 2026-12-14 | docs: the move to AWS is done | `CLAUDE.md`, `docs/MOVE_TO_AWS.md` | garp.co.in is served from AWS since 2026-12-14 ~15:00 IST; garp.co.in redirects to www; mail unchanged | PR #2 |
 | 2026-12-14 | fix(infra): the publish role trusts the id-based subject GitHub sends for this repo | `infra/aws/iam/publish-trust.json`, `docs/MOVE_TO_AWS.md` | Nothing; without it every publish would have been refused by AWS | PR #1 |
 | 2026-12-14 | chore(ci): the repo is public; "Publish website" runs on GitHub's machines with a `check` job on pull requests | `.github/workflows/publish-site.yml`, `docs/MOVE_TO_AWS.md`, `CLAUDE.md` | Nothing: no runner on the owner's Mac is needed for this site | PR #1 |
