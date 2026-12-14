@@ -165,8 +165,22 @@ PY
     echo "distribution $d created"
   else
     local e; e="$(aws cloudfront get-distribution-config --id "$d" --query ETag --output text)"
-    python3 - "$TMP/dist.json" "$(aws cloudfront get-distribution-config --id "$d" --query DistributionConfig.CallerReference --output text)" <<'PY'
-import json,sys; p=sys.argv[1]; c=json.load(open(p)); c["CallerReference"]=sys.argv[2]; json.dump(c,open(p,"w"))
+    # UpdateDistribution needs the whole config, every optional field included (CloudFront refused updates with
+    # "Logging is missing", then "WebACLId is missing", 2026-12-14). So start from the live config and lay this
+    # script's settings over it: fields it does not set keep their live values, the CallerReference included.
+    aws cloudfront get-distribution-config --id "$d" --query DistributionConfig > "$TMP/live.json"
+    python3 - "$TMP/dist.json" "$TMP/live.json" <<'PY'
+import json,sys
+def over(base,new):
+    if isinstance(base,dict) and isinstance(new,dict):
+        out=dict(base)
+        for k,v in new.items(): out[k]=over(base.get(k),v)
+        return out
+    if isinstance(base,list) and isinstance(new,list) and len(base)==len(new) and all(isinstance(x,dict) for x in base+new):
+        return [over(x,y) for x,y in zip(base,new)]
+    return new
+p,l=sys.argv[1:]; c=json.load(open(p)); live=json.load(open(l))
+c.pop("CallerReference",None); json.dump(over(live,c),open(p,"w"))
 PY
     aws cloudfront update-distribution --id "$d" --if-match "$e" --distribution-config "file://$TMP/dist.json" >/dev/null
     echo "distribution $d updated"
