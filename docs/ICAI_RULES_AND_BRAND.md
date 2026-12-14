@@ -25,7 +25,15 @@ Sources:
   the text, and has no favicon mark built from the name.
 - The **CA India logo** (the letters "CA" with the tick, ICAI's design) may be used by members and firms, on a
   website on a **white background** (2026 FAQs ch. 7 Q13, ch. 8 Q34). It must be ICAI's own artwork, unchanged;
-  it is not on the site yet (to add it, take the file from ICAI).
+  On the site since 2026-12-14: `public/ca-india.svg`, made from ICAI's own file (the logo PDF on "LOGO for CA's",
+  https://www.icai.org/post/2167, `https://resource.cdn.icai.org/77408prc62226-caindialogo-2.pdf`). The PDF's
+  vector paths were copied one for one into SVG; its three CMYK fills are written as the screen colours ICAI's 2023
+  guidelines publish for them (#145886, #F37920, #55B848); the page's empty margin was trimmed and a white
+  background added. ICAI's guidelines (2023, effective 24 November 2023, `77406prc62226-caindialogo.pdf`): members
+  are encouraged to use it on websites; do not change the design, colours or white background; do not rotate,
+  tilt, crop, shrink out of proportion or distort it. It sits in the footer's "Regulator" column on its own white
+  tile, apart from the firm's name, so the two never read as one firm logo. Never recolour it to match the site,
+  put it on navy, or place it next to the firm's name in the header.
 - A registered trademark of a device mark for the firm would collide with the logo ban; no ICAI text on
   trademarks of firm names was found (to confirm).
 
