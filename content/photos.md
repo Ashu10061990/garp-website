@@ -18,7 +18,7 @@ Photographs on this website are from [Unsplash](https://unsplash.com), used unde
 | insights | https://unsplash.com/photos/photo-of-library-with-turned-on-lights-sfL_QOnmy00 |
 | calendar | https://unsplash.com/photos/open-monthly-planner-on-wooden-desk-FoKO4DpXamQ |
 | contact | https://unsplash.com/photos/modern-lobby-with-marble-reception-desk-and-plants-pt0nGH-NvoA |
-| services | https://unsplash.com/photos/modern-glass-office-building-corner-nBRHY7YZ3M0 |
+| services-office | https://unsplash.com/photos/chairs-beside-table-zCQsBI7ZltQ |
 | sectors | https://unsplash.com/photos/aerial-view-of-city-buildings-during-daytime-LLK0mYl-lu0 |
 | svc-audit | https://unsplash.com/photos/a-close-up-of-a-stack-of-papers-3CLPBgNuX40 |
 | svc-tax | https://unsplash.com/photos/a-calculator-and-a-pen-sitting-on-top-of-a-piece-of-paper-Vs6ip7fsld8 |

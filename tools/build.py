@@ -530,7 +530,7 @@ def home():
   <div class="offices">{"".join(office_card(o) for o in OFFICES)}</div>
 </div></section>
 
-<section class="sec band photo" style="--img:url('{img("services", "home")}')"><div class="wrap bandgrid">
+<section class="sec band photo" style="--img:url('{img("services-office", "home")}')"><div class="wrap bandgrid">
   <div>{icon("cal", 28)}<h2>Compliance calendar</h2><p>Monthly, quarterly and annual due dates under income tax, GST, labour laws and company law, month by month, to add to your own calendar.</p>
     <p><a class="btn gold" href="/compliance-calendar/">Open the calendar</a></p></div>
   <div>{icon("building", 28)}<h2>Careers and articleship</h2><p>{careers} in the firm's offices.</p>
@@ -613,7 +613,7 @@ def services_index():
   <div><h2><a href="/services/{s["slug"]}/">{e(s["title"])}</a></h2><p>{e(s["summary"])}</p>
   <ul class="chips">{"".join(f'<li><a href="/services/{s["slug"]}/#{slugify(h)}">{e(h)}</a></li>' for h, _ in sections(s["body"])[1] if h.lower() not in SPECIAL)}</ul></div></section>'''
                    for s in SERVICES)
-    body = phero("Services", "Practice areas", f"The firm's work falls into {len(SERVICES)} practice areas. Each page lists the services within it, how the work is done, who it is for and the partners responsible.", photo=img("services", "services")) + f'''
+    body = phero("Services", "Practice areas", f"The firm's work falls into {len(SERVICES)} practice areas. Each page lists the services within it, how the work is done, who it is for and the partners responsible.", photo=img("services-office", "services")) + f'''
 <section class="sec"><div class="wrap srows">{rows}</div></section>'''
     return page("/services/", "Services", f"Practice areas of {FIRM_TEXT}: " + ", ".join(s["title"] for s in SERVICES) + ".",
                 body, active="/services/", trail=[("Services", None)])
@@ -853,7 +853,7 @@ def useful_links():
     cards = "".join(f'''<section class="lgroup" id="{slugify(h)}"><h2><span class="gico">{icon(LINK_ICONS.get(h.lower(), "arrow"), 22)}</span>{e(h)}</h2>
   <ul class="llist">{"".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener noreferrer"><span class="lname">{e(n)}</span><span class="lhost">{e(u.split("/")[2].removeprefix("www."))}</span></a><span>{e(w[:1].upper() + w[1:])}.</span></li>' for n, u, w in items)}</ul></section>'''
                     for h, items in groups)
-    body = phero("Tools", e(LINKS["title"]), e(LINKS["summary"]), photo=img("services", "useful-links")) + f'''
+    body = phero("Tools", e(LINKS["title"]), e(LINKS["summary"]), photo=img("services-office", "useful-links")) + f'''
 <section class="sec"><div class="wrap withside">
   <div><div class="prose lead">{md(sections(LINKS["body"])[0])}</div><div class="lgroups">{cards}</div>
     <p class="small lnote">These are the official websites of government departments, regulators and professional bodies. {FIRM} has no connection with them and is not responsible for their content. Addresses checked on {nice(date_of(LINKS, "checked"))}.</p></div>
