@@ -49,6 +49,10 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 - E-mail for `@garp.co.in` is Google Workspace (MX `1 smtp.google.com.`, SPF `v=spf1 include:_spf.google.com ~all`).
   Any DNS change must keep those records; `site.sh zone` refuses an export without an MX.
 - Team photos and names are real people: change them only when the firm asks.
+- Registration details live in `FRN` and `PEER` at the top of `tools/build.py` and show under the opening and in
+  the footer. The FRN is not on the site yet (the firm has to give it). The peer review line (certificate 026135,
+  review period 2022–2025, valid until 2029-05-31, from the firm's profile) is left out by any build after its
+  expiry date, but the live page changes only when someone builds and merges: renew `PEER` before 31 May 2029.
 - The only logo on the site is ICAI's CA India logo, in the footer on white: never recolour, crop, rotate or stretch
   it, never put it on a dark background or beside the firm's name.
 - ICAI's rules (`docs/ICAI_RULES_AND_BRAND.md`): no logo or monogram, no "why choose us", superlatives or
@@ -101,6 +105,7 @@ Newest first. Columns: date · change · files · what users notice · pull requ
 
 | Date | Change | Files | What users notice | PR |
 |---|---|---|---|---|
+| 2026-12-14 | feat(site): peer review status under the opening and in the footer | `tools/build.py` (`FRN`, `PEER`, `registration()`), `tools/site.css`, `public/index.html`, `public/privacy.html`, `CLAUDE.md` | Under the facts and in the footer: "Peer reviewed by the Peer Review Board of ICAI, certificate No. 026135 (review period 2022–2025), valid until 31 May 2029" | PR #7 |
 | 2026-12-14 | feat(site): ICAI's CA India logo in the footer | `public/ca-india.svg` (new, from ICAI's logo PDF), `tools/build.py`, `tools/site.css`, `public/index.html`, `public/privacy.html`, `docs/ICAI_RULES_AND_BRAND.md`, `CLAUDE.md` | The footer's Regulator column shows the CA India logo on a white tile, linking to icai.org, above "Members of The Institute of Chartered Accountants of India" | PR #6 |
 | 2026-12-14 | feat(site): the site rebuilt within ICAI's rules — plain-type name, no logo, the notice on entry, privacy page | `tools/build.py`, `tools/site.css`, `tools/form.js` (new), `public/index.html`, `public/privacy.html` (new), `docs/ICAI_RULES_AND_BRAND.md` (new), `CLAUDE.md` | A cleaner page (one navy colour, plain type, seven practice areas that open, sectors, partners and team, five offices, careers, the enquiry form); a notice on the first visit; a privacy notice and disclaimer. Removed: Category–I and C&AG empanelment claims, "Why G A R P", vision / mission / values and catchwords; the funding services reworded as analysis and documents | PR #5 |
 | 2026-12-14 | chore(dns): webhostbox's records removed from the Route 53 zone | `CLAUDE.md`, `docs/MOVE_TO_AWS.md` (the zone itself is not in the repo) | Nothing: `mail`, `webmail`, `cpanel`, `ftp` and the other cPanel names no longer resolve; the site, the certificate and mail (Google) unchanged | PR #4 |
