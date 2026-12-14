@@ -3,10 +3,10 @@ title: Corporate Law & Secretarial
 summary: Company and LLP law, secretarial compliance, agreements, MSME matters and restructuring.
 order: 7
 icon: corporate
-contacts: pravin-bhise, anu-luthra, mohit-sharma
+contacts: pravin-bhise, mohit-sharma
 sectors: manufacturing, media-technology, real-estate, healthcare
 ---
-Company law compliance is a calendar of meetings, registers and filings that rarely changes from year to year, and a set of transactions (a new director, a share issue, a merger) that each have their own procedure. The firm's Chartered Accountants, Company Secretary and Advocate handle both.
+Company law compliance is a calendar of meetings, registers and filings that rarely changes from year to year, and a set of transactions (a new director, a share issue, a merger) that each have their own procedure. The firm's Chartered Accountants and Advocate handle both.
 
 ## Company and LLP Law
 
@@ -18,7 +18,7 @@ Company law compliance is a calendar of meetings, registers and filings that rar
 ## Secretarial Compliance
 
 - Statutory registers and records
-- Secretarial audit and compliance audits
+- Compliance audits
 - Listing obligations for listed entities
 - Return of deposits (DPT-3) and of dues to micro and small enterprises (MSME-1)
 

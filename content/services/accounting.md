@@ -3,7 +3,7 @@ title: Outsourced Accounting & Payroll
 summary: Bookkeeping, payroll, payables and receivables, reconciliations and financial statements, month after month.
 order: 6
 icon: accounting
-contacts: mukul-singhal, poorva-jain
+contacts: mukul-singhal
 sectors: fmcg-retail, media-technology, healthcare, mobility-ev
 ---
 For a business without its own accounts team, or whose team is stretched, the firm keeps the books and runs payroll each month, in the client's own system, with the reconciliations and statutory filings that go with them.
