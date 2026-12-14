@@ -14,7 +14,7 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 | `infra/aws/edge-function.js` | CloudFront viewer-request function: `garp.co.in` → `https://www.garp.co.in` (301), a folder address gets `index.html` |
 | `infra/aws/zonefile-to-route53.py` | Turns the zone file exported from webhostbox into Route 53 records (from keiritech's copy) |
 | `infra/aws/iam/` | Trust and permissions of the publish role (`__ACCOUNT__` / `__DISTRIBUTION__` filled by `site.sh role`) |
-| `.github/workflows/publish-site.yml` | "Publish website": on a push to `main` that changes `public/`, `infra/aws/` or itself, runs `site.sh upload` and checks the home page answers 200 |
+| `.github/workflows/publish-site.yml` | "Publish website" on GitHub's machines: `check` (scripts, policies, photos referenced exist) on every pull request and push; `publish` on a push to `main` that changes `public/`, `infra/aws/` or itself — runs `site.sh upload` and checks the home page answers 200 |
 | `docs/MOVE_TO_AWS.md` | The one-time move from webhostbox, step by step, with who does each step |
 
 ## How it works
@@ -28,6 +28,8 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 
 ## Rules and limits
 - Only committed files on `main` go live; never upload to S3 or invalidate CloudFront from a Mac.
+- **The repo is public** (since 2026-12-14): never commit a secret, a client's file, a zone export or anything
+  that is not already on the website.
 - `infra/` and `.github/workflows/` change only with the owner's written approval in the pull request.
 - E-mail for `@garp.co.in` is Google Workspace (MX `1 smtp.google.com.`, SPF `v=spf1 include:_spf.google.com ~all`).
   Any DNS change must keep those records; `site.sh zone` refuses an export without an MX.
@@ -45,8 +47,8 @@ None. No forms are sent, no cookies, no analytics.
 
 ## How it goes live
 Open a pull request into `main`; when the owner merges it the "Publish website" action uploads `public/` to S3
-and refreshes CloudFront. The action runs on a self-hosted runner `garp-site-mac` on the owner's Mac (a runner
-serves one repo) and signs in through OIDC as `garp-site-publish`. Until the move in `docs/MOVE_TO_AWS.md` is
+and refreshes CloudFront. The action runs on GitHub's own machines (`ubuntu-24.04`, free because the repo is
+public) and signs in through OIDC as `garp-site-publish`. Until the move in `docs/MOVE_TO_AWS.md` is
 done, the site is still served by webhostbox and edits there are lost at the switch.
 
 ## Gotchas
@@ -61,4 +63,5 @@ Newest first. Columns: date · change · files · what users notice · pull requ
 
 | Date | Change | Files | What users notice | PR |
 |---|---|---|---|---|
+| 2026-12-14 | chore(ci): the repo is public; "Publish website" runs on GitHub's machines with a `check` job on pull requests | `.github/workflows/publish-site.yml`, `docs/MOVE_TO_AWS.md`, `CLAUDE.md` | Nothing: no runner on the owner's Mac is needed for this site | PR #1 |
 | 2026-12-14 | feat(site): garp.co.in into GitHub with its AWS publishing (S3 + CloudFront + Route 53) | `public/` (from the live site), `infra/aws/`, `.github/workflows/publish-site.yml`, `docs/MOVE_TO_AWS.md`, `CLAUDE.md`, `README.md` | Nothing yet: the site stays on webhostbox until the owner runs the move; then the same page is served from AWS, and garp.co.in redirects to www.garp.co.in | PR #1 |

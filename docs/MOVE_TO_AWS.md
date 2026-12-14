@@ -14,7 +14,7 @@ account 425812050722, from a clean, up-to-date `main` of this repo. Visitors not
 | 2 | Route 53 zone with the same records: `./infra/aws/site.sh zone ~/garp.co.in.zone`. Check the printed list has the apex A, www, the MX and the SPF TXT (and any DKIM / Google verification TXT) | owner | Mac |
 | 3 | At the registrar of garp.co.in (whoever renews the domain; likely webhostbox / its reseller) replace the nameservers with the 4 Route 53 ones printed. Wait until `dig +short NS garp.co.in` shows them; send a test mail to office@garp.co.in | owner | registrar |
 | 4 | `./infra/aws/site.sh cert` (waits until ACM has validated), then `./infra/aws/site.sh infra`, then `./infra/aws/site.sh role` | owner | Mac |
-| 5 | Register a self-hosted runner for this repo labelled `garp-site-mac` (GitHub → repo Settings → Actions → Runners → New, into `~/actions-runner-garp-site`, `./svc.sh install && ./svc.sh start`), then run "Publish website" once from the Actions tab (or `./infra/aws/site.sh upload`) | owner | GitHub, Mac |
+| 5 | Run "Publish website" once from the repo's Actions tab (Run workflow on `main`); it runs on GitHub's machines | owner | GitHub |
 | 6 | Test on the CloudFront address (`site.sh infra` prints the curl), then `./infra/aws/site.sh cutover` | owner | Mac |
 | 7 | Check https://www.garp.co.in and https://garp.co.in (301 to www) on a phone and a laptop; mail still arrives | CA / Claude | browser |
 | 8 | After a week with no problem: end the webhostbox hosting plan (keep the domain registration), and delete `mail`, `webmail`, `cpanel` from the Route 53 zone | owner | webhostbox, Mac |
@@ -27,6 +27,6 @@ Notes
   `repo:Ashu10061990/garp-website:ref:refs/heads/main`. keiritech's role uses a customised subject with ids; if the
   account customises the OIDC subject for new repos too, check `gh api repos/Ashu10061990/garp-website/actions/oidc/customization/sub`
   and use the same form.
-- If the owner prefers not to run a third runner, making this repo public would let the action run on GitHub's
-  free machines (`runs-on: ubuntu-24.04`); the site's files are public anyway. That is the owner's decision.
+- The repo is public (2026-12-14), so the action runs free on GitHub's machines; no runner on the Mac. Never put a
+  secret, a client file or a zone export in it.
 - Cost: S3 and CloudFront for one page are a few rupees a month; a Route 53 zone is USD 0.50 a month.
