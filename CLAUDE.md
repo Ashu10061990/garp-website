@@ -48,14 +48,21 @@ None. No forms are sent, no cookies, no analytics.
 ## How it goes live
 Open a pull request into `main`; when the owner merges it the "Publish website" action uploads `public/` to S3
 and refreshes CloudFront. The action runs on GitHub's own machines (`ubuntu-24.04`, free because the repo is
-public) and signs in through OIDC as `garp-site-publish`. Until the move in `docs/MOVE_TO_AWS.md` is
-done, the site is still served by webhostbox and edits there are lost at the switch.
+public) and signs in through OIDC as `garp-site-publish`. Since 2026-12-14 the site is served from AWS (the move in
+`docs/MOVE_TO_AWS.md`); webhostbox no longer serves it, and its cPanel is not where the site is edited.
+
+Live resources (2026-12-14): Route 53 zone `Z03202501VT67S2I1HWON`; ACM certificate (us-east-1) for garp.co.in and
+www; S3 bucket `garp-site-425812050722` (ap-south-1); CloudFront distribution `E1KVYAOU8S9EUA`
+(`d3m0eiqwqsl73c.cloudfront.net`); edge function `garp-edge`; IAM role `garp-site-publish`. Nameservers at GoDaddy
+(registrar; the account that holds garp.co.in, not the keiritech.com one): `ns-1022.awsdns-63.net`,
+`ns-258.awsdns-32.com`, `ns-2010.awsdns-59.co.uk`, `ns-1283.awsdns-32.org`.
 
 ## Gotchas
 - CloudFront certificates must be in `us-east-1`; the bucket is in `ap-south-1`.
 - webhostbox's DNS cannot point the bare domain at CloudFront (no ALIAS), so the zone moves to Route 53.
-- `mail.`, `webmail.` and `cpanel.garp.co.in` point at webhostbox. They are not used for mail (Google is), and
-  stop working when the webhostbox plan ends; delete them from Route 53 then.
+- `mail`, `webmail`, `cpanel`, `whm`, `webdisk`, `cpcalendars`, `cpcontacts`, `ftp` and the TXT records
+  `default._domainkey`, `_cpanel-dcv-test-record`, `_acme-challenge` belong to webhostbox. They are not used for mail
+  (Google is); delete them from Route 53 when the webhostbox plan ends.
 
 ## Change log
 
@@ -63,6 +70,7 @@ Newest first. Columns: date · change · files · what users notice · pull requ
 
 | Date | Change | Files | What users notice | PR |
 |---|---|---|---|---|
+| 2026-12-14 | docs: the move to AWS is done | `CLAUDE.md`, `docs/MOVE_TO_AWS.md` | garp.co.in is served from AWS since 2026-12-14 ~15:00 IST; garp.co.in redirects to www; mail unchanged | PR #2 |
 | 2026-12-14 | fix(infra): the publish role trusts the id-based subject GitHub sends for this repo | `infra/aws/iam/publish-trust.json`, `docs/MOVE_TO_AWS.md` | Nothing; without it every publish would have been refused by AWS | PR #1 |
 | 2026-12-14 | chore(ci): the repo is public; "Publish website" runs on GitHub's machines with a `check` job on pull requests | `.github/workflows/publish-site.yml`, `docs/MOVE_TO_AWS.md`, `CLAUDE.md` | Nothing: no runner on the owner's Mac is needed for this site | PR #1 |
 | 2026-12-14 | feat(site): garp.co.in into GitHub with its AWS publishing (S3 + CloudFront + Route 53) | `public/` (from the live site), `infra/aws/`, `.github/workflows/publish-site.yml`, `docs/MOVE_TO_AWS.md`, `CLAUDE.md`, `README.md` | Nothing yet: the site stays on webhostbox until the owner runs the move; then the same page is served from AWS, and garp.co.in redirects to www.garp.co.in | PR #1 |

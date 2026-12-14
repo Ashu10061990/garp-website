@@ -1,5 +1,11 @@
 # Moving garp.co.in from webhostbox to AWS
 
+**Status 2026-12-14: steps 0–7 done.** Zone created 14:20 IST (15 records, all matching webhostbox's answers);
+nameservers changed at GoDaddy and live at the .in registry at 14:37; certificate issued; CloudFront
+`E1KVYAOU8S9EUA` deployed; first publish (15 files, run 49251259551) by the role; cutover done: garp.co.in and www
+answer from CloudFront, garp.co.in → https://www.garp.co.in (301), MX still `1 smtp.google.com.`.
+**Left: step 8** (end the webhostbox hosting plan after a quiet week, then remove its records).
+
 Today (checked 2026-12-14): `garp.co.in` and `www` → 199.79.62.225 (Apache, webhostbox shared hosting);
 nameservers `ns1/ns2.bh-41.webhostbox.net`; mail on Google Workspace (MX `1 smtp.google.com.`, SPF TXT).
 `app.garp.co.in` has no record (Keiri360's CORS list names it, but it is not live).
