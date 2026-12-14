@@ -43,11 +43,11 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
 /* header: the firm's name in plain type (ICAI: no logo, no decorative name) */
 .top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 20px; }
-.firm { font: 600 1.05rem/1.2 var(--sans); color: var(--ink); text-decoration: none; }
+.firm { font: 600 1.05rem/1.2 var(--sans); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .firm span { display: block; font-weight: 400; font-size: .78rem; color: var(--mute); }
 .mainnav { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; align-items: center; }
 .mainnav > li { position: relative; }
-.mainnav > li > a { display: block; padding: 8px 12px; font-size: .92rem; color: var(--ink2); text-decoration: none; border-radius: 6px; }
+.mainnav > li > a { display: block; white-space: nowrap; padding: 8px 12px; font-size: .92rem; color: var(--ink2); text-decoration: none; border-radius: 6px; }
 .mainnav > li > a:hover, .mainnav > li > a[aria-current] { background: var(--tint); color: var(--navy); }
 .mainnav > li > a[aria-current] { font-weight: 600; }
 .mainnav a.cta { background: var(--navy); color: #fff; margin-left: 6px; }
@@ -180,7 +180,8 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
   .offices { grid-template-columns: repeat(3, 1fr); }
   .two { grid-template-columns: 1fr; gap: 32px; }
 }
-@media (max-width: 860px) {
+/* the phone menu from 1000 px down: below that the eight links, the search and Contact no longer fit on one line */
+@media (max-width: 1000px) {
   .burger { display: block; width: 40px; height: 40px; cursor: pointer; position: relative; }
   .burger span, .burger span::before, .burger span::after { position: absolute; left: 9px; width: 22px; height: 2px; background: var(--ink); content: ""; }
   .burger span { top: 19px; } .burger span::before { top: -7px; left: 0; } .burger span::after { top: 7px; left: 0; }
@@ -514,7 +515,7 @@ h2 { letter-spacing: -.01em; }
     <div class="brand"><img class="hdr-ca" src="/ca-india.svg" width="128" height="100" alt="CA India, the logo of the Institute of Chartered Accountants of India">
       <a class="firm" href="/">G A R P &amp; Associates<span>Chartered Accountants</span></a></div>
     <input type="checkbox" id="navt" class="navt" aria-label="Menu"><label for="navt" class="burger" aria-hidden="true"><span></span></label>
-    <nav aria-label="Main"><ul class="mainnav"><li><a href="/about/">About</a></li><li class="has-menu"><a href="/services/">Services</a><ul class="menu"><li><a href="/services/audit/">Audit &amp; Assurance</a></li><li><a href="/services/tax/">Direct &amp; Indirect Tax</a></li><li><a href="/services/cfo/">CFO Services</a></li><li><a href="/services/mis/">MIS &amp; Financial Reporting</a></li><li><a href="/services/funding/">Funding &amp; Credit Documentation</a></li><li><a href="/services/accounting/">Outsourced Accounting &amp; Payroll</a></li><li><a href="/services/corporate/">Corporate Law &amp; Secretarial</a></li><li class="menu-all"><a href="/services/">All services</a></li></ul></li><li><a href="/sectors/">Sectors</a></li><li><a href="/insights/">Insights</a></li><li><a href="/people/">People</a></li><li><a href="/careers/">Careers</a></li>
+    <nav aria-label="Main"><ul class="mainnav"><li><a href="/about/">About</a></li><li class="has-menu"><a href="/services/">Services</a><ul class="menu"><li><a href="/services/audit/">Audit &amp; Assurance</a></li><li><a href="/services/tax/">Direct &amp; Indirect Tax</a></li><li><a href="/services/cfo/">CFO Services</a></li><li><a href="/services/mis/">MIS &amp; Financial Reporting</a></li><li><a href="/services/funding/">Funding &amp; Credit Documentation</a></li><li><a href="/services/accounting/">Outsourced Accounting &amp; Payroll</a></li><li><a href="/services/corporate/">Corporate Law &amp; Secretarial</a></li><li class="menu-all"><a href="/services/">All services</a></li></ul></li><li><a href="/sectors/">Sectors</a></li><li><a href="/insights/">Insights</a></li><li><a href="/people/">People</a></li><li><a href="/careers/">Careers</a></li><li><a href="/useful-links/">Useful links</a></li>
       <li><a class="navsearch" href="/search/" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a></li>
       <li><a class="cta" href="/contact/">Contact</a></li></ul></nav>
   </div>
