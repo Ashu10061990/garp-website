@@ -23,10 +23,12 @@ Rollback after step 6: `./infra/aws/site.sh rollback` points apex and www back a
 the webhostbox plan is still paid).
 
 Notes
-- The OIDC trust (`infra/aws/iam/publish-trust.json`) uses GitHub's standard subject
-  `repo:Ashu10061990/garp-website:ref:refs/heads/main`. keiritech's role uses a customised subject with ids; if the
-  account customises the OIDC subject for new repos too, check `gh api repos/Ashu10061990/garp-website/actions/oidc/customization/sub`
-  and use the same form.
+- The OIDC trust (`infra/aws/iam/publish-trust.json`) uses the subject GitHub sends for this repo, with the owner's
+  and the repo's ids: `repo:Ashu10061990@135077643/garp-website@1496005018:ref:refs/heads/main` (checked with
+  `gh api repos/Ashu10061990/garp-website/actions/oidc/customization/sub`, 2026-12-14; keiritech's is the same form).
+- The zone file: webhostbox refused a zone transfer, so on 2026-12-14 the records were rebuilt from the
+  nameservers' answers (about 70 usual names asked; no wildcard): 15 record sets, all matching the live answers.
+  Google DKIM (`google._domainkey`) is not set up, so there is none to copy. Keep the file outside this repo.
 - The repo is public (2026-12-14), so the action runs free on GitHub's machines; no runner on the Mac. Never put a
   secret, a client file or a zone export in it.
 - Cost: S3 and CloudFront for one page are a few rupees a month; a Route 53 zone is USD 0.50 a month.

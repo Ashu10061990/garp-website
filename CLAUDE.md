@@ -63,5 +63,6 @@ Newest first. Columns: date · change · files · what users notice · pull requ
 
 | Date | Change | Files | What users notice | PR |
 |---|---|---|---|---|
+| 2026-12-14 | fix(infra): the publish role trusts the id-based subject GitHub sends for this repo | `infra/aws/iam/publish-trust.json`, `docs/MOVE_TO_AWS.md` | Nothing; without it every publish would have been refused by AWS | PR #1 |
 | 2026-12-14 | chore(ci): the repo is public; "Publish website" runs on GitHub's machines with a `check` job on pull requests | `.github/workflows/publish-site.yml`, `docs/MOVE_TO_AWS.md`, `CLAUDE.md` | Nothing: no runner on the owner's Mac is needed for this site | PR #1 |
 | 2026-12-14 | feat(site): garp.co.in into GitHub with its AWS publishing (S3 + CloudFront + Route 53) | `public/` (from the live site), `infra/aws/`, `.github/workflows/publish-site.yml`, `docs/MOVE_TO_AWS.md`, `CLAUDE.md`, `README.md` | Nothing yet: the site stays on webhostbox until the owner runs the move; then the same page is served from AWS, and garp.co.in redirects to www.garp.co.in | PR #1 |

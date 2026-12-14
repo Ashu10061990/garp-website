@@ -10,7 +10,7 @@
             "Condition": {
                 "StringEquals": {
                     "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-                    "token.actions.githubusercontent.com:sub": "repo:Ashu10061990/garp-website:ref:refs/heads/main"
+                    "token.actions.githubusercontent.com:sub": "repo:Ashu10061990@135077643/garp-website@1496005018:ref:refs/heads/main"
                 }
             }
         }
