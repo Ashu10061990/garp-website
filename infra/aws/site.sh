@@ -149,10 +149,11 @@ print(json.dumps({
    "AllowedMethods":{"Quantity":2,"Items":["GET","HEAD"],"CachedMethods":{"Quantity":2,"Items":["GET","HEAD"]}},
    "CachePolicyId":cache,"ResponseHeadersPolicyId":headers,
    "FunctionAssociations":{"Quantity":1,"Items":[{"EventType":"viewer-request","FunctionARN":fn}]}},
- # a missing file (S3 answers 403 to CloudFront without ListBucket) shows the home page with a 404 status
+ # a missing file (S3 answers 403 to CloudFront without ListBucket) shows the "page not found" page with a 404
+ # status (public/404.html, built by tools/build.py; the home page until 2026-12-14)
  "CustomErrorResponses":{"Quantity":2,"Items":[
-   {"ErrorCode":403,"ResponsePagePath":"/index.html","ResponseCode":"404","ErrorCachingMinTTL":60},
-   {"ErrorCode":404,"ResponsePagePath":"/index.html","ResponseCode":"404","ErrorCachingMinTTL":60}]},
+   {"ErrorCode":403,"ResponsePagePath":"/404.html","ResponseCode":"404","ErrorCachingMinTTL":60},
+   {"ErrorCode":404,"ResponsePagePath":"/404.html","ResponseCode":"404","ErrorCachingMinTTL":60}]},
  "PriceClass":"PriceClass_200","HttpVersion":"http2and3","IsIPV6Enabled":True,
  "ViewerCertificate":{"ACMCertificateArn":cert,"SSLSupportMethod":"sni-only","MinimumProtocolVersion":"TLSv1.2_2021"}}))
 PY

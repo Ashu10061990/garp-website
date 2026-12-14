@@ -83,5 +83,8 @@ A paragraph. **Bold**, *italic*, [a link](https://www.gst.gov.in).
 
 ## Things that change only when someone builds
 
-The site is rebuilt only when a pull request is merged. An insight dated in the future, an opening past its closing
-date and the peer review line after 31 May 2029 change on the next build after that date, not by themselves.
+The site changes only when a pull request is merged. An insight dated in the future, an opening past its closing
+date and the peer review line after 31 May 2029 depend on the date: the "Scheduled rebuild" action builds the site
+every morning at 06:00 IST and, when the date has changed a page, opens a pull request labelled
+`scheduled-rebuild`. Merge it and the change goes live. So an insight can be merged days ahead with a future
+`date:`; it appears after the morning's pull request for that day is merged.
