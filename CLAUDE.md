@@ -9,7 +9,7 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 ## Files
 | Path | What it is |
 |---|---|
-| `public/` | Exactly what is published: `index.html` (one page: about, services, sectors, people, offices, careers, contact), `privacy.html` (privacy notice and disclaimer) and `photos/` (the 14 team photos). Both pages are **generated**: do not edit them by hand |
+| `public/` | Exactly what is published: `index.html` (one page: about, services, sectors, people, offices, careers, contact), `privacy.html` (privacy notice and disclaimer) `photos/` (the 14 team photos) and `ca-india.svg` (ICAI's CA India logo, made from ICAI's own file; see the ICAI notes before touching it). Both pages are **generated**: do not edit them by hand |
 | `tools/build.py` | Builds `public/index.html` and `public/privacy.html`: all the content (facts, practice areas, sectors, partners, team, offices) is the data at its top. Edit it, run `python3 tools/build.py`, commit both |
 | `tools/site.css`, `tools/form.js` | The stylesheet and the contact-form script, put inline into both pages by `build.py` |
 | `docs/ICAI_RULES_AND_BRAND.md` | What ICAI allows on the website, why the firm has no logo, the options for a brand name, and the 20 firm sites surveyed. **Read it before adding a claim, a logo or a new section** |
@@ -49,6 +49,8 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 - E-mail for `@garp.co.in` is Google Workspace (MX `1 smtp.google.com.`, SPF `v=spf1 include:_spf.google.com ~all`).
   Any DNS change must keep those records; `site.sh zone` refuses an export without an MX.
 - Team photos and names are real people: change them only when the firm asks.
+- The only logo on the site is ICAI's CA India logo, in the footer on white: never recolour, crop, rotate or stretch
+  it, never put it on a dark background or beside the firm's name.
 - ICAI's rules (`docs/ICAI_RULES_AND_BRAND.md`): no logo or monogram, no "why choose us", superlatives or
   catchwords, no ranking, grading or empanelment claims, no client names without their written permission, no
   testimonials or fees, no vision / mission. Describe funding work as analysis and documents, never as arranging
@@ -99,6 +101,7 @@ Newest first. Columns: date · change · files · what users notice · pull requ
 
 | Date | Change | Files | What users notice | PR |
 |---|---|---|---|---|
+| 2026-12-14 | feat(site): ICAI's CA India logo in the footer | `public/ca-india.svg` (new, from ICAI's logo PDF), `tools/build.py`, `tools/site.css`, `public/index.html`, `public/privacy.html`, `docs/ICAI_RULES_AND_BRAND.md`, `CLAUDE.md` | The footer's Regulator column shows the CA India logo on a white tile, linking to icai.org, above "Members of The Institute of Chartered Accountants of India" | PR #6 |
 | 2026-12-14 | feat(site): the site rebuilt within ICAI's rules — plain-type name, no logo, the notice on entry, privacy page | `tools/build.py`, `tools/site.css`, `tools/form.js` (new), `public/index.html`, `public/privacy.html` (new), `docs/ICAI_RULES_AND_BRAND.md` (new), `CLAUDE.md` | A cleaner page (one navy colour, plain type, seven practice areas that open, sectors, partners and team, five offices, careers, the enquiry form); a notice on the first visit; a privacy notice and disclaimer. Removed: Category–I and C&AG empanelment claims, "Why G A R P", vision / mission / values and catchwords; the funding services reworded as analysis and documents | PR #5 |
 | 2026-12-14 | chore(dns): webhostbox's records removed from the Route 53 zone | `CLAUDE.md`, `docs/MOVE_TO_AWS.md` (the zone itself is not in the repo) | Nothing: `mail`, `webmail`, `cpanel`, `ftp` and the other cPanel names no longer resolve; the site, the certificate and mail (Google) unchanged | PR #4 |
 | 2026-12-14 | feat(site): the contact form sends enquiries to office@garp.co.in | `public/index.html` (the form, its styles and script; `handleSubmit` gone), `CLAUDE.md` | "Submit Enquiry" sends the enquiry (it only showed an alert); the visitor sees "Thank you", the office gets a mail to reply to; if sending fails, an e-mail link with the message filled in. Needs keiritech PR #204 (the `garp` kind of `/api/enquiries`) live first | PR #3 |

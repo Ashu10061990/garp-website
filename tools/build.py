@@ -244,7 +244,11 @@ FOOT = f'''<footer class="foot">
       <p>Greater Noida (head office) · New Delhi · Pune · Agra · Indore</p>
       <p><a href="tel:+918954841762">+91 89548 41762</a> · <a href="tel:+917000291850">+91 70002 91850</a> · <a href="mailto:office@garp.co.in">office@garp.co.in</a></p></div>
     <div><p class="fh">This site</p><p><a href="/#services">Services</a><br><a href="/#people">People</a><br><a href="/#careers">Careers</a><br><a href="/privacy.html">Privacy notice</a><br><a href="/privacy.html#disclaimer">Disclaimer</a></p></div>
-    <div><p class="fh">Regulator</p><p><a href="https://www.icai.org" rel="noopener" target="_blank">The Institute of Chartered Accountants of India</a></p></div>
+    <div><p class="fh">Regulator</p>
+      <!-- ICAI's CA India logo exactly as ICAI issues it (public/ca-india.svg, from its own file): white background,
+           colours, proportions and orientation unchanged; kept apart from the firm's name (firms may not have logos) -->
+      <a class="ca-logo" href="https://www.icai.org" rel="noopener" target="_blank"><img src="/ca-india.svg" width="128" height="100" alt="CA India, the logo of the Institute of Chartered Accountants of India"></a>
+      <p>Members of <a href="https://www.icai.org" rel="noopener" target="_blank">The Institute of Chartered Accountants of India</a></p></div>
   </div>
   <div class="wrap fnote">© {YEAR} {FIRM}. The content of this website is for information only and is not an advertisement, solicitation or professional advice.</div>
 </footer>

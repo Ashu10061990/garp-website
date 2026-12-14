@@ -123,6 +123,9 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
 .fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
 .ffirm { font: 600 1.05rem/1.3 var(--sans); color: #fff; margin-top: 0; }
 .fh { font: 600 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #8fa3ba; margin-top: 0; }
+/* ICAI's CA India logo: always on white, never recoloured, rotated, cropped or stretched */
+.ca-logo { display: inline-block; background: #fff; padding: 6px; border-radius: 4px; line-height: 0; margin-bottom: 12px; }
+.ca-logo img { display: block; width: 128px; height: auto; }
 .fnote { border-top: 1px solid rgba(255,255,255,.14); margin-top: 32px; padding-top: 20px; font-size: .8rem; color: #8fa3ba; }
 
 /* privacy page */
