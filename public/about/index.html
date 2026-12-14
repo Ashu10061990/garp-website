@@ -478,13 +478,25 @@ h2 { letter-spacing: -.01em; }
 .peer dd { margin: 4px 0 0; color: #fff; font: 600 1.15rem/1.2 var(--serif); white-space: nowrap; }
 @media (max-width: 1000px) { .gcards { grid-template-columns: 1fr 1fr; } .pas { grid-template-columns: 1fr 1fr; } .peer { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .gcards, .pas { grid-template-columns: 1fr; } .peer dl { grid-template-columns: 1fr 1fr; } }
+
+/* Justified paragraphs (2026-12-14, the CA's request), with hyphenation so the gaps stay even; short labels,
+   buttons and headings are left as they are */
+.prose p, .prose li, .lede, .sub p, .sub li, .block p, .gcard p, .pa p, .scard p, .icard p, .person-bio p, .srow p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.gintro { margin: 10px 0 0; max-width: 860px; }
+
+/* ICAI's CA India logo before the firm's name (2026-12-14, the CA's request): ICAI's own artwork, unchanged, on its
+   own white background (also over the home photograph), never recoloured; a separate image, not part of the name */
+.brand { display: flex; align-items: center; gap: 12px; }
+.hdr-ca { display: block; height: 42px; width: auto; background: #fff; padding: 2px; border-radius: 3px; flex: none; }
+@media (max-width: 640px) { .hdr-ca { height: 36px; } .brand { gap: 10px; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="firm" href="/">G A R P &amp; Associates<span>Chartered Accountants</span></a>
+    <div class="brand"><img class="hdr-ca" src="/ca-india.svg" width="128" height="100" alt="CA India, the logo of the Institute of Chartered Accountants of India">
+      <a class="firm" href="/">G A R P &amp; Associates<span>Chartered Accountants</span></a></div>
     <input type="checkbox" id="navt" class="navt" aria-label="Menu"><label for="navt" class="burger" aria-hidden="true"><span></span></label>
     <nav aria-label="Main"><ul class="mainnav"><li><a href="/about/" aria-current="page">About</a></li><li class="has-menu"><a href="/services/">Services</a><ul class="menu"><li><a href="/services/audit/">Audit &amp; Assurance</a></li><li><a href="/services/tax/">Direct &amp; Indirect Tax</a></li><li><a href="/services/cfo/">CFO Services</a></li><li><a href="/services/mis/">MIS &amp; Financial Reporting</a></li><li><a href="/services/funding/">Funding &amp; Credit Documentation</a></li><li><a href="/services/accounting/">Outsourced Accounting &amp; Payroll</a></li><li><a href="/services/corporate/">Corporate Law &amp; Secretarial</a></li><li class="menu-all"><a href="/services/">All services</a></li></ul></li><li><a href="/sectors/">Sectors</a></li><li><a href="/insights/">Insights</a></li><li><a href="/people/">People</a></li><li><a href="/careers/">Careers</a></li>
       <li><a class="navsearch" href="/search/" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a></li>
@@ -496,13 +508,9 @@ h2 { letter-spacing: -.01em; }
 <section class="phero photo" style="--img:url('/images/about.jpg')"><div class="wrap">
   <p class="eyebrow">About the firm</p><h1>A partner-led practice since 2013</h1><p class="lede">A firm of Chartered Accountants with six partners and more than fifty professionals, providing audit and assurance, taxation, CFO and MIS services, funding and credit documentation, outsourced accounting and corporate services from offices in Greater Noida, New Delhi, Pune, Agra and Indore.</p>
 </div></section>
-<section class="sec"><div class="wrap withside">
-  <div class="prose lead"><p>G A R P &amp; Associates was established in 2013. The firm serves companies, public sector undertakings, banks, firms and individuals, from subsidiaries of multinational groups to owner-managed businesses.</p>
-<p>Each engagement is led by one of the six partners, who remains responsible for it from planning to sign-off, with a team drawn from audit, tax, finance, company law and advisory.</p></div>
-  <aside class="side"><div class="panel"><h3>At a glance</h3><dl class="glance"><dt>Year of establishment</dt><dd>2013</dd><dt>Partners</dt><dd>6</dd><dt>Professionals</dt><dd>50+</dd><dt>Offices</dt><dd>5</dd></dl></div></aside>
-</div></section>
 <section class="sec alt"><div class="wrap">
   <p class="eyebrow">The firm</p><h2>The practice at a glance</h2>
+  <div class="prose lead gintro"><p>G A R P &amp; Associates was established in 2013. The firm serves companies, public sector undertakings, banks, firms and individuals, from subsidiaries of multinational groups to owner-managed businesses.</p></div>
   <div class="gcards"><div class="gcard"><span class="gico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Offices</h3><p>The head office is at Greater Noida, with branches at New Delhi, Pune, Agra and Indore.</p>
 <ul><li>Practice established in 2013</li><li>More than 50 professionals across the offices</li><li>Six partners, with 3 to 37 years of experience</li></ul></div><div class="gcard"><span class="gico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Audit</h3><p>Audit and assurance for companies, banks and public sector undertakings.</p>
 <ul><li>Statutory and tax audits</li><li>Internal and operational audits</li><li>Audits of bank branches and public sector undertakings</li><li>Compliance and forensic reviews</li></ul></div><div class="gcard"><span class="gico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M3 21h18"/></svg></span><h3>Partner-led engagements</h3><p>Each engagement is led by one of the six partners.</p>

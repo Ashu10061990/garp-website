@@ -31,9 +31,11 @@ Sources:
   guidelines publish for them (#145886, #F37920, #55B848); the page's empty margin was trimmed and a white
   background added. ICAI's guidelines (2023, effective 24 November 2023, `77406prc62226-caindialogo.pdf`): members
   are encouraged to use it on websites; do not change the design, colours or white background; do not rotate,
-  tilt, crop, shrink out of proportion or distort it. It sits in the footer's "Regulator" column on its own white
-  tile, apart from the firm's name, so the two never read as one firm logo. Never recolour it to match the site,
-  put it on navy, or place it next to the firm's name in the header.
+  tilt, crop, shrink out of proportion or distort it. Since 2026-12-14 (PR #14, at the CA's request) it also sits
+  in the header before the firm's name, as members print it beside the name on letterheads: a separate image on its
+  own white background (also over the home page's photograph), never merged with the name into one mark; the name
+  stays in plain type. It is also in the footer's "Regulator" column. Never recolour it to match the site or put it
+  on navy without its white background.
 - A registered trademark of a device mark for the firm would collide with the logo ban; no ICAI text on
   trademarks of firm names was found (to confirm).
 

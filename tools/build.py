@@ -300,7 +300,8 @@ def nav(active, over=False):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top{' over' if over else ''}">
   <div class="wrap bar">
-    <a class="firm" href="/">{FIRM}<span>Chartered Accountants</span></a>
+    <div class="brand"><img class="hdr-ca" src="/ca-india.svg" width="128" height="100" alt="CA India, the logo of the Institute of Chartered Accountants of India">
+      <a class="firm" href="/">{FIRM}<span>Chartered Accountants</span></a></div>
     <input type="checkbox" id="navt" class="navt" aria-label="Menu"><label for="navt" class="burger" aria-hidden="true"><span></span></label>
     <nav aria-label="Main"><ul class="mainnav">{"".join(items)}
       <li><a class="navsearch" href="/search/" aria-label="Search">{icon("search", 18)}<span>Search</span></a></li>
@@ -572,19 +573,17 @@ def about():
     glance = section_of(FIRMF["body"], "The practice at a glance")
     steps = re.findall(r"^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$", section_of(FIRMF["body"], "How an engagement runs"), flags=re.M)
     steps_html = "".join(f'<li><b>{e(t.rstrip("."))}</b><span>{inline(x)}</span></li>' for t, x in steps)
-    facts = "".join(f"<dt>{e(l)}</dt><dd>{e(n)}</dd>" for n, l in FACTS)
     certs = "".join(f"<li>{e(c)}</li>" for c in lst(FIRMF.get("certifications")))
     areas = "".join(f'''<a class="pa" href="/services/{s["slug"]}/"><span class="gico">{icon(s["icon"], 24)}</span>
   <h3>{e(s["title"])}</h3><p>{e(s["summary"])}</p>
   <ul>{"".join(f"<li>{e(h)}</li>" for h, _ in sections(s["body"])[1] if h.lower() not in SPECIAL)}</ul></a>''' for s in SERVICES)
     team = [p for p in PEOPLE if p not in PARTNERS]
-    body = phero("About the firm", e(FIRMF["about_heading"]), inline(FIRMF["lede"]), photo=img("about", "about")) + f'''
-<section class="sec"><div class="wrap withside">
-  <div class="prose lead">{md(intro)}</div>
-  <aside class="side"><div class="panel"><h3>At a glance</h3><dl class="glance">{facts}</dl></div></aside>
-</div></section>
-''' + (f'''<section class="sec alt"><div class="wrap">
+    # The intro's first paragraph only: its second (partner-led) and the figures are already in the cards below.
+    first = intro.split("\n\n")[0]
+    body = phero("About the firm", e(FIRMF["about_heading"]), inline(FIRMF["lede"]), photo=img("about", "about")) + (f'''
+<section class="sec alt"><div class="wrap">
   <p class="eyebrow">The firm</p><h2>The practice at a glance</h2>
+  <div class="prose lead gintro">{md(first)}</div>
   <div class="gcards">{glance_cards(glance)}</div>
   {peer_card()}
 </div></section>
