@@ -1,0 +1,64 @@
+# garp-website — CLAUDE.md
+
+## Purpose
+Source of https://www.garp.co.in, the website of G A R P & Associates, Chartered Accountants. Created on
+2026-12-14 to move the site off the shared host at webhostbox onto the owner's AWS, published from GitHub like
+keiritech.com. The owner's handbook (`~/.claude/CLAUDE.md`) sets the rules for branches, pull requests and
+hosting; where it conflicts with this file on infrastructure, the handbook wins.
+
+## Files
+| Path | What it is |
+|---|---|
+| `public/` | Exactly what is published. `index.html` (one page: about, why us, services tabs, industries, team, offices, contact) and `photos/` (the 14 team photos it shows). Copied byte for byte from the live site on 2026-12-14 |
+| `infra/aws/site.sh` | Creates and publishes the AWS side: Route 53 zone, ACM certificate, S3 bucket `garp-site-<account>`, CloudFront distribution (comment `garp.co.in website`), edge function `garp-edge`, publish role `garp-site-publish`; `upload`, `cutover`, `rollback` |
+| `infra/aws/edge-function.js` | CloudFront viewer-request function: `garp.co.in` → `https://www.garp.co.in` (301), a folder address gets `index.html` |
+| `infra/aws/zonefile-to-route53.py` | Turns the zone file exported from webhostbox into Route 53 records (from keiritech's copy) |
+| `infra/aws/iam/` | Trust and permissions of the publish role (`__ACCOUNT__` / `__DISTRIBUTION__` filled by `site.sh role`) |
+| `.github/workflows/publish-site.yml` | "Publish website": on a push to `main` that changes `public/`, `infra/aws/` or itself, runs `site.sh upload` and checks the home page answers 200 |
+| `docs/MOVE_TO_AWS.md` | The one-time move from webhostbox, step by step, with who does each step |
+
+## How it works
+- The page is plain HTML with its CSS and a small script inline; fonts come from Google Fonts. No server code.
+- `www.garp.co.in` is the main address (the page links to it, and the old host redirected `robots.txt` and
+  `sitemap.xml` there). The bare domain redirects to it at the edge.
+- A missing file shows the home page with status 404 (CloudFront custom error responses).
+- Cache: `.html` `no-cache`, photos 30 days (to change a photo, give it a new file name), anything else 1 hour.
+- The contact form does not send anything: "Submit Enquiry" only shows an alert with the e-mail and phone.
+  This is how the site worked on webhostbox; sending enquiries would need a server feature (an owner request).
+
+## Rules and limits
+- Only committed files on `main` go live; never upload to S3 or invalidate CloudFront from a Mac.
+- `infra/` and `.github/workflows/` change only with the owner's written approval in the pull request.
+- E-mail for `@garp.co.in` is Google Workspace (MX `1 smtp.google.com.`, SPF `v=spf1 include:_spf.google.com ~all`).
+  Any DNS change must keep those records; `site.sh zone` refuses an export without an MX.
+- Team photos and names are real people: change them only when the firm asks.
+
+## Data it reads and writes
+None. No forms are sent, no cookies, no analytics.
+
+## How to test
+- `bash -n infra/aws/site.sh`
+- Open `public/index.html` in a browser (or `python3 -m http.server -d public 8080`) and click the menu, the
+  services tabs and the team section; check the phone width.
+- After a publish: `curl -sI https://www.garp.co.in/` (200, `server: AmazonS3`, `x-cache` from CloudFront) and
+  `curl -sI https://garp.co.in/` (301 to www).
+
+## How it goes live
+Open a pull request into `main`; when the owner merges it the "Publish website" action uploads `public/` to S3
+and refreshes CloudFront. The action runs on a self-hosted runner `garp-site-mac` on the owner's Mac (a runner
+serves one repo) and signs in through OIDC as `garp-site-publish`. Until the move in `docs/MOVE_TO_AWS.md` is
+done, the site is still served by webhostbox and edits there are lost at the switch.
+
+## Gotchas
+- CloudFront certificates must be in `us-east-1`; the bucket is in `ap-south-1`.
+- webhostbox's DNS cannot point the bare domain at CloudFront (no ALIAS), so the zone moves to Route 53.
+- `mail.`, `webmail.` and `cpanel.garp.co.in` point at webhostbox. They are not used for mail (Google is), and
+  stop working when the webhostbox plan ends; delete them from Route 53 then.
+
+## Change log
+
+Newest first. Columns: date · change · files · what users notice · pull request.
+
+| Date | Change | Files | What users notice | PR |
+|---|---|---|---|---|
+| 2026-12-14 | feat(site): garp.co.in into GitHub with its AWS publishing (S3 + CloudFront + Route 53) | `public/` (from the live site), `infra/aws/`, `.github/workflows/publish-site.yml`, `docs/MOVE_TO_AWS.md`, `CLAUDE.md`, `README.md` | Nothing yet: the site stays on webhostbox until the owner runs the move; then the same page is served from AWS, and garp.co.in redirects to www.garp.co.in | PR #1 |

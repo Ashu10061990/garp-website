@@ -1,0 +1,35 @@
+# Publishes garp.co.in (public/) to AWS S3 + CloudFront on every push to main that changes the site.
+# Signs in to AWS through GitHub OIDC as role garp-site-publish (no stored keys; trusts only this repo's main
+# branch; may write only the site bucket and invalidate the site distribution — infra/aws/iam/).
+# Until the owner has run `site.sh infra` the upload step says so and publishes nothing.
+# Runs on a self-hosted runner on the owner's Mac labelled garp-site-mac (a runner serves one repo, so this repo
+# needs its own, beside keiritech-mac and garp-mac): GitHub's own machines are blocked over the account's billing.
+name: Publish website
+on:
+  push:
+    branches: [main]
+    paths: ['public/**', 'infra/aws/**', '.github/workflows/publish-site.yml']
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: [self-hosted, macOS, garp-site-mac]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::425812050722:role/garp-site-publish
+          aws-region: ap-south-1
+      - name: Publish public/ to S3 and refresh CloudFront
+        run: ./infra/aws/site.sh upload
+      - name: Check the live site answers
+        run: |
+          sleep 20
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://www.garp.co.in/)
+          echo "$code https://www.garp.co.in/"; [ "$code" = 200 ]

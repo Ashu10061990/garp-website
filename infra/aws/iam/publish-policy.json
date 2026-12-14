@@ -1,0 +1,29 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "SiteBucketList",
+            "Effect": "Allow",
+            "Action": ["s3:ListBucket"],
+            "Resource": "arn:aws:s3:::garp-site-__ACCOUNT__"
+        },
+        {
+            "Sid": "SiteBucketObjects",
+            "Effect": "Allow",
+            "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+            "Resource": "arn:aws:s3:::garp-site-__ACCOUNT__/*"
+        },
+        {
+            "Sid": "FindDistribution",
+            "Effect": "Allow",
+            "Action": ["cloudfront:ListDistributions"],
+            "Resource": "*"
+        },
+        {
+            "Sid": "Invalidate",
+            "Effect": "Allow",
+            "Action": ["cloudfront:CreateInvalidation", "cloudfront:GetDistribution"],
+            "Resource": "arn:aws:cloudfront::__ACCOUNT__:distribution/__DISTRIBUTION__"
+        }
+    ]
+}
