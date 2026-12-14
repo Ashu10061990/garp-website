@@ -14,11 +14,61 @@ frn:
 peer_review_certificate: 026135
 peer_review_period: 2022–2025
 peer_review_valid_until: 2029-05-31
+# the date the peer review certificate took effect
+peer_review_effective: 2026-05-15
 certifications: Forensic Accounting & Fraud Detection (ICAI), Diploma in IFRS (ICAI), Diploma in Information System Audit (ICAI), Certificate in Concurrent Audit of Banks (ICAI), Certificate in Forex & Treasury Management (ICAI), Certificate in Public Finance & Government Accounting (ICAI), Certificate in Anti-Money Laundering (ICAI)
 ---
 G A R P & Associates was established in 2013. The firm serves companies, public sector undertakings, banks, firms and individuals, from subsidiaries of multinational groups to owner-managed businesses.
 
 Each engagement is led by one of the six partners, who remains responsible for it from planning to sign-off, with a team drawn from audit, tax, finance, company law and advisory.
+
+## The practice at a glance
+
+### Offices
+The head office is at Greater Noida, with branches at New Delhi, Pune, Agra and Indore.
+
+- Practice established in 2013
+- More than 50 professionals across the offices
+- Six partners, with 3 to 37 years of experience
+
+### Audit
+Audit and assurance for companies, banks and public sector undertakings.
+
+- Statutory and tax audits
+- Internal and operational audits
+- Audits of bank branches and public sector undertakings
+- Compliance and forensic reviews
+
+### Partner-led engagements
+Each engagement is led by one of the six partners.
+
+- A partner responsible from planning to sign-off
+- Teams drawn from audit, tax, finance and company law
+- Review by the partner before anything is issued
+
+### Representation
+Representation in income tax, GST and company law matters.
+
+- Appeals before the CIT(A), the ITAT and GST appellate authorities
+- Assessment, scrutiny and demand proceedings
+- Company law matters before the NCLT
+- Replies to notices and departmental audits
+
+### Systems
+Work done on the systems clients already use.
+
+- Tally, SAP, Zoho Books, QuickBooks and Oracle
+- The GST, income tax, TRACES, EPFO, ESIC and MCA portals
+- MIS reports from the client's accounting data
+- Documents exchanged and signed electronically
+
+### Reconciliations
+Reconciliations and financial analysis for management.
+
+- GSTR-2A / 2B, Form 26AS and TDS reconciliations
+- Product, segment and customer profitability
+- Cost and spend analysis
+- Margin and financial position review
 
 ## How an engagement runs
 
@@ -33,10 +83,6 @@ Each engagement is led by one of the six partners, who remains responsible for i
 The firm is peer reviewed by the Peer Review Board of the Institute of Chartered Accountants of India. Its work follows the Standards on Auditing, the standards on quality control and the Code of Ethics issued by ICAI.
 
 Before accepting an engagement the firm confirms its independence and checks for conflicts of interest. Working papers are kept for the periods the law and ICAI require.
-
-## Systems the team works with
-
-The team works with the accounting and ERP systems clients already use, including Tally, SAP, Zoho Books, QuickBooks and Oracle, and with the GST, income tax, TRACES, EPFO, ESIC and MCA portals.
 
 ## Qualifications
 

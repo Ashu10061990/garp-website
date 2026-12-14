@@ -540,24 +540,72 @@ def home():
     return page("/", f"{FIRM} · Chartered Accountants", FIRMF["lede"], "\n\n".join(parts), jsonld=ld, over=True, image=hero)
 
 
+GLANCE_ICONS = {"offices": "pin", "audit": "audit", "partner-led engagements": "building", "representation": "bank",
+                "systems": "screen", "reconciliations": "mis"}
+SPLIT_OUT = ("the practice at a glance", "how an engagement runs")   # drawn as cards and a timeline, not as text
+
+
+def glance_cards(text):
+    """'### Heading', a line, then a list: one card each (content/firm.md, 'The practice at a glance')."""
+    parts = re.split(r"^### +(.+)$", text, flags=re.M)
+    out = []
+    for k in range(1, len(parts), 2):
+        h, b = parts[k].strip(), parts[k + 1].strip()
+        out.append(f'<div class="gcard"><span class="gico">{icon(GLANCE_ICONS.get(h.lower(), "arrow"), 24)}</span>'
+                   f'<h3>{e(h)}</h3>{md(b)}</div>')
+    return "".join(out)
+
+
+def peer_card():
+    """The peer review certificate as on the profile; only while it is valid (as registration())."""
+    if not FIRMF.get("peer_review_certificate") or TODAY > date_of(FIRMF, "peer_review_valid_until"):
+        return ""
+    eff = f'<div><dt>Effective</dt><dd>{nice(date_of(FIRMF, "peer_review_effective"))}</dd></div>' if FIRMF.get("peer_review_effective") else ""
+    return f'''<div class="peer"><div><p class="eyebrow">Peer review</p><h2>Peer reviewed by the Peer Review Board of ICAI</h2></div>
+  <dl><div><dt>Certificate No.</dt><dd>{e(FIRMF["peer_review_certificate"])}</dd></div><div><dt>Review period</dt><dd>{e(FIRMF.get("peer_review_period", ""))}</dd></div>
+  <div><dt>Valid until</dt><dd>{nice(date_of(FIRMF, "peer_review_valid_until"))}</dd></div>{eff}</dl></div>'''
+
+
 def about():
     intro, secs = sections(FIRMF["body"])
-    blocks = "".join(f'<section class="block"><h2>{e(h)}</h2>{md(b)}</section>' for h, b in secs)
-    glance = "".join(f"<dt>{e(l)}</dt><dd>{e(n)}</dd>" for n, l in FACTS)
+    blocks = "".join(f'<section class="block"><h2>{e(h)}</h2>{md(b)}</section>' for h, b in secs if h.lower() not in SPLIT_OUT)
+    glance = section_of(FIRMF["body"], "The practice at a glance")
+    steps = re.findall(r"^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$", section_of(FIRMF["body"], "How an engagement runs"), flags=re.M)
+    steps_html = "".join(f'<li><b>{e(t.rstrip("."))}</b><span>{inline(x)}</span></li>' for t, x in steps)
+    facts = "".join(f"<dt>{e(l)}</dt><dd>{e(n)}</dd>" for n, l in FACTS)
     certs = "".join(f"<li>{e(c)}</li>" for c in lst(FIRMF.get("certifications")))
+    areas = "".join(f'''<a class="pa" href="/services/{s["slug"]}/"><span class="gico">{icon(s["icon"], 24)}</span>
+  <h3>{e(s["title"])}</h3><p>{e(s["summary"])}</p>
+  <ul>{"".join(f"<li>{e(h)}</li>" for h, _ in sections(s["body"])[1] if h.lower() not in SPECIAL)}</ul></a>''' for s in SERVICES)
+    team = [p for p in PEOPLE if p not in PARTNERS]
     body = phero("About the firm", e(FIRMF["about_heading"]), inline(FIRMF["lede"]), photo=img("about", "about")) + f'''
 <section class="sec"><div class="wrap withside">
-  <div class="prose">{md(intro)}{blocks}</div>
-  <aside class="side">
-    <div class="panel"><h3>At a glance</h3><dl class="glance">{glance}</dl>{f'<p class="small">{REG}</p>' if REG else ''}</div>
-    <div class="panel"><h3>Post-qualification certifications held by the team</h3><ul class="ticks">{certs}</ul></div>
-  </aside>
+  <div class="prose lead">{md(intro)}</div>
+  <aside class="side"><div class="panel"><h3>At a glance</h3><dl class="glance">{facts}</dl></div></aside>
+</div></section>
+''' + (f'''<section class="sec alt"><div class="wrap">
+  <p class="eyebrow">The firm</p><h2>The practice at a glance</h2>
+  <div class="gcards">{glance_cards(glance)}</div>
+  {peer_card()}
+</div></section>
+''' if glance else "") + f'''<section class="sec"><div class="wrap">
+  {head2("Services", "What the firm does", "/services/", "All services")}
+  <div class="pas">{areas}</div>
+</div></section>
+''' + (f'''<section class="sec steps" style="--img:url('{img("calendar", "about")}')"><div class="wrap">
+  <p class="eyebrow">How the firm works</p><h2>How an engagement runs</h2>
+  <ol class="stepline">{steps_html}</ol>
+</div></section>
+''' if steps else "") + f'''<section class="sec"><div class="wrap withside">
+  <div class="prose">{blocks}</div>
+  <aside class="side"><div class="panel"><h3>Post-qualification certifications held by the team</h3><ul class="ticks">{certs}</ul></div></aside>
 </div></section>
 <section class="sec alt"><div class="wrap">{head2("People", "Partners", "/people/", "All people")}
-  <div class="people">{"".join(person_card(p) for p in PARTNERS)}</div></div></section>
+  <div class="people">{"".join(person_card(p) for p in PARTNERS)}</div>
+  {f'<h2 class="h2b">The qualified team</h2><div class="people">{"".join(person_card(p) for p in team)}</div>' if team else ""}</div></section>
 <section class="sec"><div class="wrap">{head2("Offices", "Where the firm works", "/contact/", "Contact")}
   <div class="offices">{"".join(office_card(o) for o in OFFICES)}</div></div></section>'''
-    return page("/about/", "About the firm", FIRMF["lede"], body, active="/about/", trail=[("About", None)])
+    return page("/about/", "About the firm", FIRMF["lede"], body, active="/about/", trail=[("About", None)], image=img("about", "about"))
 
 
 def services_index():
