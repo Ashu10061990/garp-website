@@ -284,7 +284,8 @@ def tel(n):
 
 
 NAV_ITEMS = [("/about/", "About"), ("/services/", "Services"), ("/sectors/", "Sectors"), ("/insights/", "Insights"),
-             ("/people/", "People"), ("/careers/", "Careers")]
+             ("/people/", "People"), ("/careers/", "Careers"),
+             ("/useful-links/", "Useful links")]
 
 
 def nav(active, over=False):
