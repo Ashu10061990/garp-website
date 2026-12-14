@@ -570,6 +570,17 @@
   .form-group textarea { resize:vertical; min-height:105px; }
   .form-group select option { background:var(--primary-mid); }
 
+  .form-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .form-consent {
+    display:flex; gap:0.6rem; align-items:flex-start; margin:0.2rem 0 1rem;
+    font-size:0.78rem; font-weight:300; line-height:1.5; color:rgba(255,255,255,0.55); cursor:pointer;
+  }
+  .form-consent input { margin-top:0.2rem; accent-color:var(--gold); }
+  .form-status { min-height:1.2rem; margin-bottom:0.8rem; font-size:0.84rem; line-height:1.5; color:var(--gold-lt); }
+  .form-status.err { color:#f2b8a8; }
+  .form-status a { color:inherit; }
+  #f-send[disabled] { opacity:.6; cursor:wait; }
+
   /* ═══════════════════ FOOTER ═══════════════════ */
   footer {
     background:#192433;
@@ -1162,19 +1173,19 @@
       </div>
     </div>
 
-    <div class="contact-form">
+    <form class="contact-form" id="enquiry" novalidate>
       <h3>Send us a message</h3>
       <div class="form-row">
-        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"></div>
-        <div class="form-group"><label>Organisation</label><input type="text" placeholder="Company name"></div>
+        <div class="form-group"><label for="f-name">Full Name</label><input id="f-name" name="name" type="text" placeholder="Your name" maxlength="120" autocomplete="name" required></div>
+        <div class="form-group"><label for="f-org">Organisation</label><input id="f-org" name="company" type="text" placeholder="Company name" maxlength="160" autocomplete="organization"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
-        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="form-group"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="your@email.com" maxlength="120" autocomplete="email" required></div>
+        <div class="form-group"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" maxlength="40" autocomplete="tel"></div>
       </div>
       <div class="form-group">
-        <label>Service Required</label>
-        <select>
+        <label for="f-service">Service Required</label>
+        <select id="f-service" name="topic">
           <option value="">Select a service area</option>
           <option>Audit & Assurance</option>
           <option>Tax Compliance & Advisory</option>
@@ -1186,9 +1197,12 @@
           <option>Other / Multiple Services</option>
         </select>
       </div>
-      <div class="form-group"><label>Message</label><textarea placeholder="Briefly describe your requirement or query…"></textarea></div>
-      <button onclick="handleSubmit()" class="btn-primary" style="width:100%;justify-content:center;cursor:pointer;border:none;">Submit Enquiry →</button>
-    </div>
+      <div class="form-group"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Briefly describe your requirement or query…" maxlength="4000" required></textarea></div>
+      <div class="form-hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="form-consent"><input id="f-consent" type="checkbox" required> I agree that G A R P &amp; Associates may contact me about this enquiry.</label>
+      <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+      <button type="submit" id="f-send" class="btn-primary" style="width:100%;justify-content:center;cursor:pointer;border:none;">Submit Enquiry →</button>
+    </form>
   </div>
 </section>
 
@@ -1206,9 +1220,48 @@
     btn.classList.add('active');
   }
 
-  function handleSubmit() {
-    alert('Thank you for your enquiry. We will respond within one business day.\n\nAlternatively, reach us at:\noffice@garp.co.in\n+91-8954841762 / 7000291850');
-  }
+  // Contact form (2026-12-14): sent to Keiri Tech's enquiry service, which mails office@garp.co.in with the
+  // visitor as Reply-To. If that fails, the visitor's mail program opens with the message filled in.
+  (function () {
+    var form = document.getElementById('enquiry');
+    if (!form) return;
+    var status = document.getElementById('f-status'), send = document.getElementById('f-send');
+    var ENDPOINT = 'https://keiritech.com/api/enquiries', TO = 'office@garp.co.in';
+    function val(id) { return document.getElementById(id).value.trim(); }
+    function say(msg, err) { status.textContent = msg; status.className = 'form-status' + (err ? ' err' : ''); }
+    function mailto(d) {
+      var body = 'Name: ' + d.name + '\nOrganisation: ' + d.company + '\nEmail: ' + d.email + '\nPhone: ' + d.phone +
+        '\nService: ' + d.topic + '\n\n' + d.message;
+      return 'mailto:' + TO + '?subject=' + encodeURIComponent('Website enquiry: ' + d.name) + '&body=' + encodeURIComponent(body);
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = { kind: 'garp', name: val('f-name'), company: val('f-org'), email: val('f-email'), phone: val('f-phone'),
+        topic: document.getElementById('f-service').value, message: val('f-msg'), consent: document.getElementById('f-consent').checked,
+        page: location.host + location.pathname, hp: document.getElementById('f-hp').value };
+      if (!d.name) return say('Please enter your name.', true);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return say('Please enter a valid email address so we can reply.', true);
+      if (!d.message) return say('Please tell us briefly how we can help.', true);
+      if (!d.consent) return say('Please tick the box so we may contact you.', true);
+      ['company', 'phone', 'topic', 'hp'].forEach(function (k) { if (!d[k]) delete d[k]; });
+      send.disabled = true; say('Sending…');
+      var done = false, timer = setTimeout(function () { if (!done) fail(); }, 15000);
+      function fail(msg) {
+        if (done) return; done = true; clearTimeout(timer); send.disabled = false;
+        status.className = 'form-status err';
+        status.innerHTML = '';
+        status.appendChild(document.createTextNode((msg || 'We could not send your enquiry just now.') + ' '));
+        var a = document.createElement('a'); a.href = mailto(d); a.textContent = 'Send it by email instead';
+        status.appendChild(a); status.appendChild(document.createTextNode(' or call +91-8954841762.'));
+      }
+      fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) {
+          if (r.ok) { if (done) return; done = true; clearTimeout(timer); form.reset(); send.disabled = false;
+            return say('Thank you. Your enquiry has reached our office; we will reply within one business day.'); }
+          return r.json().then(function (j) { fail(j && j.error && j.error.message); }, function () { fail(); });
+        }, function () { fail(); });
+    });
+  })();
 
   // Active nav link on scroll
   const sections = document.querySelectorAll('section[id]');
