@@ -48,6 +48,7 @@ Preview before the pull request: `python3 -m http.server -d public 8080` and ope
 | The firm's facts, FRN, peer review, phone, e-mail, About text | `content/firm.md` |
 | A due date in the compliance calendar | `content/compliance-calendar.md` |
 | The privacy notice and disclaimer | `content/privacy.md` |
+| A government or regulator website on Useful links | `content/useful-links.md`: a line `- [Name](https://address): what it is for` under its group. Official sites only (ICAI allows links to government, regulators and professional bodies, never to a vendor or another firm); open the address first and change `checked:` to the date |
 | A stock photograph (banner or card) | `public/images/` and a row in `content/photos.md` (below) |
 
 ### Adding or changing a stock photograph

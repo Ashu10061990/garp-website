@@ -185,6 +185,7 @@ OPENINGS = [m for m in load("careers", ("title", "kind", "office", "posted"))
             if not m.get("closes") or date_of(m, "closes") >= TODAY]
 OPENINGS.sort(key=lambda m: m["posted"], reverse=True)
 CALENDAR = parse(CONTENT / "compliance-calendar.md")
+LINKS = parse(CONTENT / "useful-links.md")
 SVC = {m["slug"]: m for m in SERVICES}
 SEC = {m["slug"]: m for m in SECTORS}
 PPL = {m["slug"]: m for m in PEOPLE}
@@ -321,7 +322,7 @@ def footer():
     <div><p class="fh">Services</p><ul class="flist">{svc}</ul></div>
     <div><p class="fh">The firm</p><ul class="flist"><li><a href="/about/">About</a></li><li><a href="/sectors/">Sectors</a></li>
       <li><a href="/people/">People</a></li><li><a href="/insights/">Insights</a></li><li><a href="/compliance-calendar/">Compliance calendar</a></li>
-      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
+      <li><a href="/useful-links/">Useful links</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
       <li><a href="/privacy.html">Privacy notice</a></li><li><a href="/privacy.html#disclaimer">Disclaimer</a></li></ul></div>
     <div><p class="fh">Regulator</p>
       <!-- ICAI's CA India logo exactly as ICAI issues it (public/ca-india.svg, from its own file): white background,
@@ -825,6 +826,43 @@ def calendar_rows():
     return rows
 
 
+LINK_ICONS = {"income tax": "tax", "gst, customs and foreign trade": "cart", "provident fund, esi and labour": "accounting",
+              "company law and insolvency": "corporate", "regulators": "bank", "msme and business": "factory",
+              "professional bodies": "building"}
+LINK_LINE = re.compile(r"^- \[(.+?)\]\((https://[^)\s]+)\):?\s*(.*)$")
+
+
+def link_groups():
+    """content/useful-links.md: [(group, [(name, url, what), ...])]. Only https addresses."""
+    out = []
+    for h, b in sections(LINKS["body"])[1]:
+        items = []
+        for line in b.splitlines():
+            if line.strip():
+                m = LINK_LINE.match(line.strip())
+                if not m:
+                    raise SystemExit(f"content/useful-links.md: not a '- [Name](https://...): what' line: {line}")
+                items.append(m.groups())
+        out.append((h, items))
+    return out
+
+
+def useful_links():
+    groups = link_groups()
+    toc = "".join(f'<li><a href="#{slugify(h)}">{e(h)}</a></li>' for h, _ in groups)
+    cards = "".join(f'''<section class="lgroup" id="{slugify(h)}"><h2><span class="gico">{icon(LINK_ICONS.get(h.lower(), "arrow"), 22)}</span>{e(h)}</h2>
+  <ul class="llist">{"".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener noreferrer"><span class="lname">{e(n)}</span><span class="lhost">{e(u.split("/")[2].removeprefix("www."))}</span></a><span>{e(w[:1].upper() + w[1:])}.</span></li>' for n, u, w in items)}</ul></section>'''
+                    for h, items in groups)
+    body = phero("Tools", e(LINKS["title"]), e(LINKS["summary"]), photo=img("services", "useful-links")) + f'''
+<section class="sec"><div class="wrap withside">
+  <div><div class="prose lead">{md(sections(LINKS["body"])[0])}</div><div class="lgroups">{cards}</div>
+    <p class="small lnote">These are the official websites of government departments, regulators and professional bodies. {FIRM} has no connection with them and is not responsible for their content. Addresses checked on {nice(date_of(LINKS, "checked"))}.</p></div>
+  <aside class="side"><div class="panel"><h3>On this page</h3><ul class="toc">{toc}</ul></div>
+    <div class="panel"><h3>Due dates</h3><p>The month's due dates under these laws are in the <a href="/compliance-calendar/">compliance calendar</a>.</p></div></aside>
+</div></section>'''
+    return page("/useful-links/", LINKS["title"], LINKS["summary"], body, active="/useful-links/", trail=[("Useful links", None)])
+
+
 def calendar_page():
     rows = calendar_rows()
     intro = CALENDAR["body"].split("\n|", 1)[0].strip()
@@ -836,7 +874,7 @@ def calendar_page():
     <label><span>Law</span><select id="claw"><option value="">All laws</option>{"".join(f"<option>{e(x)}</option>" for x in laws)}</select></label>
   </form>
   <div id="cal" class="cal" aria-live="polite"><noscript><p>Turn on JavaScript to see the calendar month by month.</p></noscript></div>
-  <div class="prose small calnote">{md(intro)}<p>Dates as the law stood on {nice(date_of(CALENDAR, "as_of"))}. Extensions announced later are not shown.</p></div>
+  <div class="prose small calnote">{md(intro)}<p>Dates as the law stood on {nice(date_of(CALENDAR, "as_of"))}. Extensions announced later are not shown.</p><p>The portals where these are filed and paid are in <a href="/useful-links/">Useful links</a>.</p></div>
 </div></section>'''
     js = "\nvar CAL = " + json.dumps(rows, ensure_ascii=False) + ";\n" + (TOOLS / "calendar.js").read_text()
     return page("/compliance-calendar/", "Compliance calendar", "Statutory due dates for income tax, TDS, GST, PF, ESI and company law, month by month.",
@@ -918,6 +956,8 @@ def search_index():
     items = [{"t": "About the firm", "u": "/about/", "k": "Page", "x": plain(FIRMF["body"], 1500)},
              {"t": "Compliance calendar", "u": "/compliance-calendar/", "k": "Tool",
               "x": "due dates " + " ".join(r["w"] + " " + r["l"] for r in calendar_rows())},
+             {"t": "Useful links", "u": "/useful-links/", "k": "Page",
+              "x": "government websites portals " + " ".join(f"{n} {w}" for _, items in link_groups() for n, _, w in items)},
              {"t": "Careers and articleship", "u": "/careers/", "k": "Page",
               "x": "jobs articleship " + " ".join(m["title"] + " " + m["office"] for m in OPENINGS)},
              {"t": "Contact and offices", "u": "/contact/", "k": "Page", "x": " ".join(o["title"] + " " + o["address"] for o in OFFICES)}]
@@ -940,7 +980,7 @@ REG = registration()
 CSS = (TOOLS / "site.css").read_text()
 JS = (TOOLS / "site.js").read_text()
 FORM_JS = (TOOLS / "form.js").read_text()
-GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search")
+GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search", "useful-links")
 
 
 def build(out):
@@ -948,7 +988,7 @@ def build(out):
     pages = {"/": home(), "/about/": about(), "/services/": services_index(), "/sectors/": sectors_index(),
              "/people/": people_index(), "/insights/": insights_index(), "/careers/": careers_page(),
              "/compliance-calendar/": calendar_page(), "/contact/": contact_page(), "/search/": search_page(),
-             "/privacy.html": privacy(), "/404.html": not_found()}
+             "/useful-links/": useful_links(), "/privacy.html": privacy(), "/404.html": not_found()}
     pages.update({f"/services/{s['slug']}/": service_page(s) for s in SERVICES})
     pages.update({f"/sectors/{s['slug']}/": sector_page(s) for s in SECTORS})
     pages.update({f"/people/{p['slug']}/": person_page(p) for p in PEOPLE})
