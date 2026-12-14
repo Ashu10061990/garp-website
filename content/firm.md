@@ -86,4 +86,4 @@ Before accepting an engagement the firm confirms its independence and checks for
 
 ## Qualifications
 
-The team includes Chartered Accountants, a Company Secretary and an Advocate, with post-qualification certifications from ICAI in forensic accounting, IFRS, information systems audit, concurrent audit of banks, forex and treasury management, public finance and anti-money laundering.
+The team includes Chartered Accountants and an Advocate, with post-qualification certifications from ICAI in forensic accounting, IFRS, information systems audit, concurrent audit of banks, forex and treasury management, public finance and anti-money laundering.

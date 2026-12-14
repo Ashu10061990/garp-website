@@ -4,7 +4,7 @@ summary: Bank branch, concurrent and stock audits, public sector undertakings an
 order: 2
 icon: bank
 services: audit, tax
-contacts: pravin-bhise, shlok-jain, poorva-jain
+contacts: pravin-bhise, shlok-jain
 ---
 Audits for banks and public bodies are done on appointment, to the terms and formats of the appointing authority, and usually to tight timetables. The firm's team includes members who hold ICAI's certificate in concurrent audit of banks and in public finance and government accounting.
 
