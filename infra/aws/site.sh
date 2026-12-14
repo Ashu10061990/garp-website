@@ -154,6 +154,8 @@ print(json.dumps({
  "CustomErrorResponses":{"Quantity":2,"Items":[
    {"ErrorCode":403,"ResponsePagePath":"/404.html","ResponseCode":"404","ErrorCachingMinTTL":60},
    {"ErrorCode":404,"ResponsePagePath":"/404.html","ResponseCode":"404","ErrorCachingMinTTL":60}]},
+ # CloudFront refuses an update without the Logging block (IllegalUpdate "Logging is missing", 2026-12-14); off
+ "Logging":{"Enabled":False,"IncludeCookies":False,"Bucket":"","Prefix":""},
  "PriceClass":"PriceClass_200","HttpVersion":"http2and3","IsIPV6Enabled":True,
  "ViewerCertificate":{"ACMCertificateArn":cert,"SSLSupportMethod":"sni-only","MinimumProtocolVersion":"TLSv1.2_2021"}}))
 PY
