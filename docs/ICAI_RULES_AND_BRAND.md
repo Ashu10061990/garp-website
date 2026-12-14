@@ -91,3 +91,25 @@ firms' sites break the rules above ("leading", "Why us", empanelment, testimonia
 model on those points. Ideas taken: PKF's notice on entry, Chaturvedi & Shah's sectors without client names,
 S S Kothari Mehta's partner list with qualifications, figures that show without JavaScript (several sites show
 "0+" when their counter script fails), RSM's skip link.
+
+## 5. The site's structure, benchmarked page by page (2026-12-14)
+
+The one-page site of the first revamp was rebuilt into a multi-page site after a second survey, this time of
+service, sector, people, insight, careers and contact pages, not only home pages (Grant Thornton Bharat, Walker
+Chandiok, Nangia, T R Chadha, PKF, Singhi, Chaturvedi & Shah, S S Kothari Mehta, Kirtane & Pandit, MSKA, Nexdigm,
+BDO, Deloitte, KPMG).
+
+- In the large networks the CA firm itself (Walker Chandiok, MSKA) keeps a thin site and the rich site belongs to
+  the advisory brand; the model for a CA firm is the best mid-size site, Kirtane & Pandit, then T R Chadha.
+- Taken: a page per practice area (introduction, services, how the work is done, who it is for, questions,
+  sectors, related insights, the partners responsible); sector pages; a page per person (role, experience,
+  qualifications, practice areas); an Insights section with type, practice-area and year filters, dates, reading
+  time, sharing and a note that it is general information as at a date; openings that open in place and apply by
+  e-mail; offices with a map link; site search; and a compliance calendar with calendar (.ics) files, which only
+  BDO offers, as a PDF.
+- Not taken, because ICAI's website guidelines do not allow them on a CA firm's own site: rankings and awards,
+  empanelment badges, testimonials and ratings, client logos or counts ("2,500+ clients"), photo and event galleries,
+  CSR pages, press and media pages, "Why us" blocks, international network badges unless the network's ICAI
+  registration allows them, ISO badges, fees or "free consultation", government scheme logos, and newsletters
+  mailed to people who did not ask for them.
+- Check the current text of ICAI's Website Guidelines (Code of Ethics, Volume I) before adding a new kind of page.
