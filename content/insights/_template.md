@@ -8,6 +8,8 @@ date: 2027-01-15
 # type: Article, Tax alert, GST update, Checklist, Budget note or Newsletter
 type: Article
 summary: One or two sentences: what changed and who it affects.
+# image: a name from content/photos.md (its files in public/images/); leave out to use the first service's photo
+image:
 # author: a file name in content/people/ without .md (leave empty for the firm)
 author:
 # services and sectors: file names in content/services/ and content/sectors/, separated by commas

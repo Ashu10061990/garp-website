@@ -3,6 +3,7 @@ title: CMA data: what a bank reads in a working capital proposal
 date: 2026-12-14
 type: Article
 summary: The statements that make up CMA data, how banks use them to assess working capital limits, and the points on which proposals are most often questioned.
+image: ins-cma
 services: funding, cfo
 sectors: manufacturing
 ---
