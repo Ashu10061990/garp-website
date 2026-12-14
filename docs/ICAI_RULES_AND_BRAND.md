@@ -31,9 +31,11 @@ Sources:
   guidelines publish for them (#145886, #F37920, #55B848); the page's empty margin was trimmed and a white
   background added. ICAI's guidelines (2023, effective 24 November 2023, `77406prc62226-caindialogo.pdf`): members
   are encouraged to use it on websites; do not change the design, colours or white background; do not rotate,
-  tilt, crop, shrink out of proportion or distort it. It sits in the footer's "Regulator" column on its own white
-  tile, apart from the firm's name, so the two never read as one firm logo. Never recolour it to match the site,
-  put it on navy, or place it next to the firm's name in the header.
+  tilt, crop, shrink out of proportion or distort it. Since 2026-12-14 (PR #14, at the CA's request) it also sits
+  in the header before the firm's name, as members print it beside the name on letterheads: a separate image on its
+  own white background (also over the home page's photograph), never merged with the name into one mark; the name
+  stays in plain type. It is also in the footer's "Regulator" column. Never recolour it to match the site or put it
+  on navy without its white background.
 - A registered trademark of a device mark for the firm would collide with the logo ban; no ICAI text on
   trademarks of firm names was found (to confirm).
 
@@ -70,7 +72,7 @@ Not permitted, so removed or reworded:
 
 | On the old site | Why | Now |
 |---|---|---|
-| "Category–I ICAI Firm", "Highest ICAI MEF classification", "C&AG Empanelled" (hero, figures, a whole card) | Grading by a regulator and empanelment may not be mentioned (2020 advisory items 16, 25; no 2026 relaxation found — to confirm) | Removed. "Bank and PSU audits" stays as a description of work |
+| "Category–I ICAI Firm", "Highest ICAI MEF classification", "C&AG Empanelled" (hero, figures, a whole card) | Grading by a regulator and empanelment may not be mentioned (2020 advisory items 16, 25; no 2026 relaxation found — to confirm) | Removed. "Bank and PSU audits" stays as a description of work. On 2026-12-14 the CA confirmed the firm is C&AG-empanelled and in Category I, and decided to keep both off the site until the firm checks with ICAI |
 | "Why G A R P & Associates — Six pillars of distinction", "Litigation Excellence — Proven Track Record", "Zero missed deadlines", "Not every CA firm is built alike" | "Why choose us" sections, superlatives and catchwords (2026 FAQs ch. 7 Q2, ch. 8 Q43) | Removed; the facts in them (representation before CIT(A), ITAT, GST appellate authorities, High Court; ERP systems worked with) moved into the services |
 | Vision, Mission, Values | Only in a firm profile given on request (2026 FAQs ch. 8 Q30) | Removed |
 | "Financial clarity. Strategic confidence." | A catchword headline | The firm's name and a factual line |
