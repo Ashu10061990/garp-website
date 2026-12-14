@@ -1,0 +1,85 @@
+# ICAI rules for this website, the firm's name and a logo
+
+Researched 2026-12-14 for the site revamp. The rules come from ICAI's Code of Ethics, 2026 (13th edition, in force
+from 2026-04-01) as quoted in ICAI's own *Compilation of FAQs on Code of Ethics, 2026* (28 July 2026) and the CA
+Journal's *Know Your Ethics* (August 2026), with the fuller text of the 2020 Code (Vol. II), ICAI's website
+advisory of 14 October 2020 and Regulation 190 of the CA Regulations, 1988. Volume I of the 2026 Code sits behind
+an ICAI login and was not read: **before relying on a point marked "to confirm", read it there or ask ICAI's
+Ethical Standards Board.** Breaking the website guidelines is professional misconduct (Clause (1), Part II, Second
+Schedule, CA Act).
+
+Sources:
+- [FAQs on Code of Ethics, 2026](https://ethics.icai.org/uploads/mt8q1tqa-msxcl9qo-Compilation-of-FAQs-on-Code-of-Ethics-2026.pdf)
+- [Know Your Ethics, CA Journal Aug 2026](https://cajournal.icai.org/upload/issue/1785550517_6a6d56b56b7d8_308_Know_Your_Ethics.pdf)
+- [Code of Ethics 2020, Vol. II](https://resource.cdn.icai.org/60018code-of-ethics-2020vol2.pdf)
+- [Website advisory, 14 Oct 2020](https://icai.org/post/advisory-website-guidelines-of-the-institute)
+- [Revised Code of Ethics, 13th edition](https://icai.org/post/revised-code-of-ethics-13th-edition)
+
+## 1. A logo for the firm: not permitted
+
+- ICAI's Council banned logos and monograms "of any kind/form/style/design/colour", on any medium including the
+  internet and signboards, in December 1997 (2020 Code, para 2.14.1.7(xvii)); the 2026 FAQs confirm it still
+  applies (ch. 7 Q6, Appendix 1 "Use of logo").
+- Writing the firm's name in a stylish or decorative font, or its first letter in a different style, **counts as a
+  logo** (2026 FAQs ch. 7 Q23). So the site sets "G A R P & Associates" in plain type, one colour, the same face as
+  the text, and has no favicon mark built from the name.
+- The **CA India logo** (the letters "CA" with the tick, ICAI's design) may be used by members and firms, on a
+  website on a **white background** (2026 FAQs ch. 7 Q13, ch. 8 Q34). It must be ICAI's own artwork, unchanged;
+  it is not on the site yet (to add it, take the file from ICAI).
+- A registered trademark of a device mark for the firm would collide with the logo ban; no ICAI text on
+  trademarks of firm names was found (to confirm).
+
+## 2. A brand name "like PwC or KPMG": only from the partners' names, with ICAI's approval
+
+- A firm may practise only under a name ICAI has approved (Reg. 190(1), 190(9)(i)). The name is built from the
+  names of the proprietor or partners: surnames, first names, initials or combinations (190(2)). Suffixes: "& Co."
+  or "& Associates" only. Descriptive names, names that "smack of publicity" (words such as Global, International,
+  Solutions would very likely fail) and names close to a registered one are refused (190(2)(m)–(n), 190(3)).
+- PwC, KPMG, EY, Deloitte and the other networks do not practise in India under those brands: the ICAI-registered
+  audit firms carry partners' names (Price Waterhouse & Co, B S R & Co, S R Batliboi & Co, Deloitte Haskins &
+  Sells, Walker Chandiok & Co), and the brand sites are signed by separate consulting companies or LLPs.
+- **"G A R P" already is this firm's PwC/KPMG-style name**: initials, approved by ICAI. Form 117 requires
+  initials written with spaces and no dots, which is why the approved name is "G A R P & Associates".
+
+Options, in order of effort:
+
+| Option | What it takes | Logo? |
+|---|---|---|
+| A. Keep **G A R P & Associates** (recommended) | Nothing. Use the full approved name everywhere, in plain type | No |
+| B. A different firm name from the partners' names (for example "G A R P & Co.", or a name from surnames) | Form 117 to ICAI for a change of name; approval before any use; then Form 18. Whether ICAI would approve "GARP" written solid, or "G A R P" without a suffix, is to confirm with ICAI's Member & Students' Services | No |
+| C. An ICAI-registered **network** with other CA firms | At least two firms; a network name approved by ICAI under Reg. 190, from the member firms' names, with "& Affiliates"; Form B within 3 months; a firm may be in one network only. Since 2026 a registered network may have its own website | No |
+| D. A separate **non-CA company or LLP** for services that are not exclusive to CAs (MIS, outsourced accounting, financial advisory), as the networks do | Its own name, trademark and logo are outside ICAI's firm-name rules; but a CA in practice needs ICAI's permission (or a general permission) to be engaged in another business or be its director or designated partner, and it must not be used to advertise the CA firm's audit work. To confirm with ICAI before setting one up | Yes, for that company only |
+
+## 3. What the website may and may not say (applied in the 2026-12-14 revamp)
+
+Permitted: firm name; addresses of the head office and branches; phone and e-mail; year of establishment;
+partners' names, qualifications and areas of experience; passport-style photographs of the firm's people; the
+services (audit and attest services may only be "pull", which a website is); sectors served; articles and
+newsletters; job and articleship openings; links to ICAI, government and regulators' sites; peer review status;
+a client login.
+
+Not permitted, so removed or reworded:
+
+| On the old site | Why | Now |
+|---|---|---|
+| "Category–I ICAI Firm", "Highest ICAI MEF classification", "C&AG Empanelled" (hero, figures, a whole card) | Grading by a regulator and empanelment may not be mentioned (2020 advisory items 16, 25; no 2026 relaxation found — to confirm) | Removed. "Bank and PSU audits" stays as a description of work |
+| "Why G A R P & Associates — Six pillars of distinction", "Litigation Excellence — Proven Track Record", "Zero missed deadlines", "Not every CA firm is built alike" | "Why choose us" sections, superlatives and catchwords (2026 FAQs ch. 7 Q2, ch. 8 Q43) | Removed; the facts in them (representation before CIT(A), ITAT, GST appellate authorities, High Court; ERP systems worked with) moved into the services |
+| Vision, Mission, Values | Only in a firm profile given on request (2026 FAQs ch. 8 Q30) | Removed |
+| "Financial clarity. Strategic confidence." | A catchword headline | The firm's name and a factual line |
+| Funding: "Liaison with banks", "PE / VC / angel investor outreach & introductions", "Credit rating upgrade strategy" | "Arranging loans" is named as outside a CA practice (2020 advisory); the work is described as analysis, documents and advice | Reworded to the analysis and documents the firm prepares |
+| Firm name with a gold "&" in a display serif | Decorative type counts as a logo | Plain type |
+
+Also on the site since the revamp: a notice on first visit that the site is for information and is not an
+advertisement or solicitation (as PKF Sridhar & Santhanam do), a privacy notice for the enquiry form (DPDP Act,
+2023), and no client names. The 2026 Code allows client names only with each client's written permission.
+
+## 4. What large firms' sites do (survey of 20, 2026-12-14)
+
+Deloitte, EY, KPMG, Grant Thornton Bharat, Walker Chandiok, BDO India, MSKA, Forvis Mazars, RSM India, Nangia,
+Baker Tilly ASA, PKF Sridhar & Santhanam, Nexdigm, T R Chadha, Singhi & Co, Kirtane & Pandit, Sharp & Tannan,
+Chaturvedi & Shah, S S Kothari Mehta, Ray & Ray. Common shape: About, Services, Industries, Insights, People,
+Careers, Contact; a row of facts under the opening; one strong colour; plain sans-serif type. Several mid-size
+firms' sites break the rules above ("leading", "Why us", empanelment, testimonials, a monogram); they are not a
+model on those points. Ideas taken: PKF's notice on entry, Chaturvedi & Shah's sectors without client names,
+S S Kothari Mehta's partner list with qualifications, figures that show without JavaScript (several sites show
+"0+" when their counter script fails), RSM's skip link.
