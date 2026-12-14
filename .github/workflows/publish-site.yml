@@ -36,6 +36,14 @@ jobs:
             test -f "public/$p" || { echo "missing public/$p"; exit 1; }
           done
           echo "all good"
+      # The pages in public/ must be what content/ builds (tools/build.py --check). Only on pull requests: on main a
+      # date can pass between the build and the merge (an insight's date, an opening's closing date), and the daily
+      # scheduled-rebuild.yml proposes that change instead of blocking a publish.
+      - name: public/ is what content/ builds
+        if: github.event_name == 'pull_request'
+        env:
+          TZ: Asia/Kolkata
+        run: python3 tools/build.py --check
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: check

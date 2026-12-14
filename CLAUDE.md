@@ -17,10 +17,11 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 | `docs/EDITING.md` | How the firm adds an insight, an opening or a person through GitHub, and how each content file is written |
 | `docs/ICAI_RULES_AND_BRAND.md` | What ICAI allows on the website, why the firm has no logo, the options for a brand name, and the 20 firm sites surveyed. **Read it before adding a claim, a logo or a new section** |
 | `infra/aws/site.sh` | Creates and publishes the AWS side: Route 53 zone, ACM certificate, S3 bucket `garp-site-<account>`, CloudFront distribution (comment `garp.co.in website`), edge function `garp-edge`, publish role `garp-site-publish`; `upload`, `cutover`, `rollback` |
-| `infra/aws/edge-function.js` | CloudFront viewer-request function: `garp.co.in` → `https://www.garp.co.in` (301), a folder address gets `index.html` |
+| `infra/aws/edge-function.js` | CloudFront viewer-request function: `garp.co.in` → `https://www.garp.co.in` (301); a page address without its final slash (`/services`) → with it (301; a last part with a dot, a file, is left alone); a folder address gets `index.html` |
 | `infra/aws/zonefile-to-route53.py` | Turns the zone file exported from webhostbox into Route 53 records (from keiritech's copy) |
 | `infra/aws/iam/` | Trust and permissions of the publish role (`__ACCOUNT__` / `__DISTRIBUTION__` filled by `site.sh role`) |
-| `.github/workflows/publish-site.yml` | "Publish website" on GitHub's machines: `check` (scripts, policies, photos referenced exist) on every pull request and push; `publish` on a push to `main` that changes `public/`, `infra/aws/` or itself — runs `site.sh upload` and checks the home page answers 200 |
+| `.github/workflows/scheduled-rebuild.yml` | "Scheduled rebuild", every day at 06:00 IST: runs `tools/build.py` with the IST date and, if `public/` changed (an insight's date came, an opening closed, the peer review expired), opens a pull request labelled `scheduled-rebuild` for the owner to merge; does nothing if one is already open. Needs the repository setting "Allow GitHub Actions to create and approve pull requests" |
+| `.github/workflows/publish-site.yml` | "Publish website" on GitHub's machines: `check` (scripts, policies, photos referenced exist; on pull requests also `tools/build.py --check`) on every pull request and push; `publish` on a push to `main` that changes `public/`, `infra/aws/` or itself — runs `site.sh upload` and checks the home page answers 200 |
 | `docs/MOVE_TO_AWS.md` | The one-time move from webhostbox, step by step, with who does each step |
 
 ## How it works
@@ -35,7 +36,8 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
   offices with a Google Maps link. Breadcrumbs on every inner page; schema.org data (AccountingService, Service,
   Person, Article) for search engines; `sitemap.xml`.
 - Insights dated in the future, openings past `closes` and an expired peer review are left out by the build that
-  runs after that date: the live site changes only when someone builds and merges.
+  runs after that date. `scheduled-rebuild.yml` builds every morning and opens a pull request when that changes a
+  page; the live site changes when the owner merges it.
 - The firm's name is always in plain type (Inter, one colour, never the serif face, never a coloured "&"): under
   ICAI's rules a name in a decorative font counts as a logo, and firms may not have logos.
 - On the first visit a notice (ICAI does not permit advertising or solicitation; information only) asks the visitor
@@ -46,8 +48,10 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 - A missing file shows the home page with status 404 (CloudFront custom error responses).
 - Cache: `.html` `no-cache`, photos 30 days (to change a photo, give it a new file name), anything else (the
   search index, the sitemap) 1 hour.
-- An address without its trailing slash (`/services`) and any missing page show the home page with status 404
-  (CloudFront's custom error responses point at `/index.html`; `public/404.html` exists but is not used yet).
+- An address without its trailing slash (`/services`) is redirected to `/services/` by the edge function, and a
+  missing page shows `public/404.html` ("This page is not here", with search and the main sections) with status
+  404 (CloudFront's custom error responses, set by `site.sh infra`). Until the owner ran `site.sh infra` after PR
+  #9, both showed the home page.
 - The contact form (`<form id="enquiry">`, since 2026-12-14) posts JSON to `https://keiritech.com/api/enquiries` with
   `kind: 'garp'` (Keiri Tech's data API, repo `Ashu10061990/keiritech`, `api/src/routes/enquiries.mjs`). That route
   checks the fields, keeps the enquiry, and mails `office@garp.co.in` through Amazon SES (sender
@@ -122,6 +126,7 @@ Newest first. Columns: date · change · files · what users notice · pull requ
 
 | Date | Change | Files | What users notice | PR |
 |---|---|---|---|---|
+| 2026-12-14 | chore(infra): page addresses without the final slash redirect, a missing page shows the 404 page, `build.py --check` on pull requests, a daily scheduled rebuild | `infra/aws/edge-function.js`, `infra/aws/site.sh` (error responses → `/404.html`), `.github/workflows/publish-site.yml` (the check), `.github/workflows/scheduled-rebuild.yml` (new), `docs/EDITING.md`, `CLAUDE.md` (owner's approval quoted in the PR) | After the owner runs `site.sh infra`: `/services` opens the Services page instead of the home page, and a wrong address shows "This page is not here" with search and links. Each morning a pull request appears if a dated insight or a closed opening changes the site | PR #9 |
 | 2026-12-14 | feat(site): the site becomes a multi-page site written from Markdown in `content/`, benchmarked page by page against 14 firms | `content/` (new: firm, 7 services, 8 sectors, 14 people, 5 offices, 4 insights, careers, the compliance calendar, privacy), `tools/build.py` (rewritten), `tools/site.css`, `tools/site.js`, `tools/insights.js`, `tools/calendar.js`, `tools/search.js` (new), `public/` (45 pages, search index, sitemap, robots), `docs/EDITING.md` (new), `docs/ICAI_RULES_AND_BRAND.md` (§5), `README.md`, `CLAUDE.md` | A menu of About, Services (with a drop-down of the seven practice areas), Sectors, Insights, People, Careers, Search and Contact; a full page for each practice area, sector and person; Insights with four notes and filters; a compliance calendar with due dates month by month that can be added to Outlook or Google Calendar; site search; careers with articleship; a contact page with offices and map links. The firm adds insights and openings through GitHub pull requests | PR #8 |
 | 2026-12-14 | feat(site): peer review status under the opening and in the footer | `tools/build.py` (`FRN`, `PEER`, `registration()`), `tools/site.css`, `public/index.html`, `public/privacy.html`, `CLAUDE.md` | Under the facts and in the footer: "Peer reviewed by the Peer Review Board of ICAI, certificate No. 026135 (review period 2022–2025), valid until 31 May 2029" | PR #7 |
 | 2026-12-14 | feat(site): ICAI's CA India logo in the footer | `public/ca-india.svg` (new, from ICAI's logo PDF), `tools/build.py`, `tools/site.css`, `public/index.html`, `public/privacy.html`, `docs/ICAI_RULES_AND_BRAND.md`, `CLAUDE.md` | The footer's Regulator column shows the CA India logo on a white tile, linking to icai.org, above "Members of The Institute of Chartered Accountants of India" | PR #6 |

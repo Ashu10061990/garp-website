@@ -1,0 +1,51 @@
+# Daily rebuild of garp.co.in (added 2026-12-14; the CA: "do the owner request changes too").
+# Some pages change with the date alone: an insight dated in the future appears on its day, an opening leaves
+# careers the day after it closes, and the peer review line drops off after the certificate expires. Every morning
+# this runs tools/build.py with today's date in IST. If public/ changes, it opens a pull request with the rebuilt
+# pages for the owner to merge: nothing goes live without a merge, as for every other change. If nothing changed,
+# or such a pull request is already open, it does nothing.
+# Needs the repository setting Settings → Actions → General → "Allow GitHub Actions to create and approve pull
+# requests". A pull request opened by this workflow does not start the "Publish website" checks by itself (GitHub
+# does not run workflows for its own token's pull requests); its merge publishes as usual.
+name: Scheduled rebuild
+on:
+  schedule:
+    - cron: '30 0 * * *'      # 06:00 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: scheduled-rebuild
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Kolkata
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with today's date
+        run: python3 tools/build.py
+      - name: Open a pull request if the pages changed
+        run: |
+          if [ -z "$(git status --porcelain public)" ]; then echo "nothing changed"; exit 0; fi
+          if [ -n "$(gh pr list --state open --label scheduled-rebuild --json number --jq '.[].number')" ]; then
+            echo "a scheduled rebuild pull request is already open"; exit 0; fi
+          day="$(date +%F)"; branch="chore/scheduled-rebuild-$day"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add public
+          git commit -m "chore(site): scheduled rebuild for $day"
+          git push origin "$branch"
+          gh label create scheduled-rebuild --color BFD4F2 --description "Daily rebuild of the site" 2>/dev/null || true
+          gh pr create --base main --head "$branch" --label scheduled-rebuild \
+            --title "chore(site): scheduled rebuild for $day" \
+            --body "The pages built today differ from main because of a date: an insight whose date has come, an opening that has closed, or the peer review line after its expiry. Changed files:
+
+          $(git diff --stat HEAD~1 HEAD -- public | tail -20)
+
+          Merge to publish. Nothing else changes."
