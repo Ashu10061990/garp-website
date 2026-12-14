@@ -72,7 +72,7 @@ Not permitted, so removed or reworded:
 
 | On the old site | Why | Now |
 |---|---|---|
-| "Category–I ICAI Firm", "Highest ICAI MEF classification", "C&AG Empanelled" (hero, figures, a whole card) | Grading by a regulator and empanelment may not be mentioned (2020 advisory items 16, 25; no 2026 relaxation found — to confirm) | Removed. "Bank and PSU audits" stays as a description of work |
+| "Category–I ICAI Firm", "Highest ICAI MEF classification", "C&AG Empanelled" (hero, figures, a whole card) | Grading by a regulator and empanelment may not be mentioned (2020 advisory items 16, 25; no 2026 relaxation found — to confirm) | Removed. "Bank and PSU audits" stays as a description of work. On 2026-12-14 the CA confirmed the firm is C&AG-empanelled and in Category I, and decided to keep both off the site until the firm checks with ICAI |
 | "Why G A R P & Associates — Six pillars of distinction", "Litigation Excellence — Proven Track Record", "Zero missed deadlines", "Not every CA firm is built alike" | "Why choose us" sections, superlatives and catchwords (2026 FAQs ch. 7 Q2, ch. 8 Q43) | Removed; the facts in them (representation before CIT(A), ITAT, GST appellate authorities, High Court; ERP systems worked with) moved into the services |
 | Vision, Mission, Values | Only in a firm profile given on request (2026 FAQs ch. 8 Q30) | Removed |
 | "Financial clarity. Strategic confidence." | A catchword headline | The firm's name and a factual line |
