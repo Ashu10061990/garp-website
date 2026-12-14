@@ -3,6 +3,7 @@ title: The tax year: how the Income-tax Act, 2025 counts years
 date: 2026-12-14
 type: Tax alert
 summary: From 1 April 2026 the "previous year" and "assessment year" are replaced by a single "tax year". What that means for returns, TDS and pending proceedings.
+image: ins-tax
 services: tax
 ---
 The Income-tax Act, 2025 replaced the Income-tax Act, 1961 from 1 April 2026. Its most visible change is how years are counted. Under the 1961 Act, income earned in one year (the *previous year*) was assessed in the next (the *assessment year*). The 2025 Act uses one period, the **tax year**: the financial year in which the income is earned.

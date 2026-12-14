@@ -81,6 +81,12 @@ Also on the site since the revamp: a notice on first visit that the site is for 
 advertisement or solicitation (as PKF Sridhar & Santhanam do), a privacy notice for the enquiry form (DPDP Act,
 2023), and no client names. The 2026 Code allows client names only with each client's written permission.
 
+Photographs (2026-12-14, PR #12): the site uses stock photographs of cities, buildings and objects from Unsplash
+to look like the firms surveyed below, which open on a photograph or a video. They never show people (a model
+could be taken for the firm's staff or a client, which would be misleading), never show a building as if it were
+the firm's office, and the privacy page says they are stock images. The firm's name stays in plain white or navy
+type over them; gold is used only for lines and buttons.
+
 ## 4. What large firms' sites do (survey of 20, 2026-12-14)
 
 Deloitte, EY, KPMG, Grant Thornton Bharat, Walker Chandiok, BDO India, MSKA, Forvis Mazars, RSM India, Nangia,

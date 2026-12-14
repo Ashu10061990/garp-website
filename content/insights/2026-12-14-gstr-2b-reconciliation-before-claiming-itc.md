@@ -3,6 +3,7 @@ title: Before you claim input tax credit: reconciling GSTR-2B with the purchase 
 date: 2026-12-14
 type: GST update
 summary: Input tax credit may be claimed only on invoices that appear in GSTR-2B, within a time limit, and only if the supplier is paid. A monthly reconciliation keeps the claim within all three.
+image: ins-gst
 services: tax, accounting
 sectors: manufacturing, fmcg-retail
 ---
