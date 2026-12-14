@@ -1,159 +1,227 @@
 #!/usr/bin/env python3
-"""Builds public/index.html and public/privacy.html from the content below.
+"""Builds the website in public/ from the Markdown files in content/.
 
-Edit the content here, then run `python3 tools/build.py` and commit both the script and public/.
-ICAI rules for what the site may say are in docs/ICAI_RULES_AND_BRAND.md: read them before adding a claim.
-The firm's name is always set in plain type (a decorative name counts as a logo under ICAI's rules).
+    python3 tools/build.py          build every page into public/
+    python3 tools/build.py --check  fail if public/ is not what the content builds (run before a pull request)
+
+How to add an insight, an opening, a person or a service: docs/EDITING.md. ICAI's rules for what the site may say:
+docs/ICAI_RULES_AND_BRAND.md (read them before adding a claim). The firm's name is always set in plain type: a
+decorative name counts as a logo under ICAI's rules. Python 3.9+, standard library only.
+
+public/photos/ and public/ca-india.svg are kept as they are; everything else in public/ is written by this script.
 """
 import datetime
-import html, pathlib, re
+import html
+import json
+import pathlib
+import re
+import shutil
+import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content"
+TOOLS = ROOT / "tools"
 PUB = ROOT / "public"
+SITE = "https://www.garp.co.in"
 FIRM = "G A R P &amp; Associates"
-YEAR = 2026
+FIRM_TEXT = "G A R P & Associates"
+TODAY = datetime.date.today()
 e = html.escape
 
-FACTS = [("2013", "Year of establishment"), ("6", "Partners"), ("50+", "Professionals"), ("5", "Offices")]
 
-# Registration details, shown under the opening and in the footer (ICAI allows the firm registration number and a
-# current peer review certificate). Source: the firm's profile (2026-12-14). FRN: the firm has not given it yet;
-# leave "" until it does. The peer review line disappears by itself in a build after the certificate expires.
-FRN = ""
-PEER = {"cert": "026135", "period": "2022–2025", "effective": "15 May 2026", "valid_until": "2029-05-31"}
+# ------------------------------------------------------------------------------------------------ content files
+
+def parse(path):
+    """A content file: front matter between two '---' lines (key: value), then Markdown."""
+    text = path.read_text(encoding="utf-8")
+    meta, body = {}, text
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end < 0:
+            raise SystemExit(f"{path}: the front matter has no closing ---")
+        for n, line in enumerate(text[3:end].strip().splitlines(), 2):
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            if ":" not in line:
+                raise SystemExit(f"{path.relative_to(ROOT)}:{n}: expected 'key: value', found {line!r}")
+            k, v = line.split(":", 1)
+            meta[k.strip().lower()] = v.strip()
+        body = text[end + 4:]
+    meta["slug"] = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
+    meta["body"] = body.strip()
+    meta["file"] = str(path.relative_to(ROOT))
+    return meta
+
+
+def load(folder, required=("title",)):
+    items = []
+    for p in sorted((CONTENT / folder).glob("*.md")):
+        if p.name.startswith("_"):
+            continue                      # _template.md and the like
+        m = parse(p)
+        for k in required:
+            if not m.get(k):
+                raise SystemExit(f"{m['file']}: '{k}:' is missing from the front matter")
+        if m.get("draft", "").lower() in ("yes", "true"):
+            continue
+        items.append(m)
+    return items
+
+
+def lst(v):
+    return [x.strip() for x in (v or "").split(",") if x.strip()]
+
+
+def date_of(m, key="date"):
+    v = m.get(key, "")
+    try:
+        return datetime.date.fromisoformat(v)
+    except ValueError:
+        raise SystemExit(f"{m['file']}: '{key}: {v}' is not a date written like 2026-12-14")
+
+
+def nice(d):
+    return f"{d.day} {d:%B %Y}"
+
+
+def slugify(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+# ------------------------------------------------------------------------------------------------ Markdown (a small subset)
+
+def inline(t):
+    t = e(t, quote=False)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+
+    def link(m):
+        label, url = m.group(1), m.group(2).replace("&amp;", "&")
+        ext = url.startswith("http") and not url.startswith(SITE)
+        return f'<a href="{e(url)}"' + (' rel="noopener" target="_blank"' if ext else "") + f">{label}</a>"
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
+
+
+LIST_ITEM = re.compile(r"\s*(?:[-*]|\d+[.)])\s+(.*)")
+
+
+def md(text):
+    """## to #### headings, paragraphs, - and 1. lists, > quotes, | tables |, --- rules, **bold**, *italic*, [links](url)."""
+    out, para, lines, i = [], [], text.splitlines(), 0
+
+    def flush():
+        if para:
+            out.append("<p>" + inline(" ".join(para)) + "</p>")
+            para.clear()
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s:
+            flush(); i += 1; continue
+        h = re.match(r"(#{2,4})\s+(.*)", s)
+        if h:
+            flush()
+            lvl, txt = len(h.group(1)), h.group(2)
+            out.append(f'<h{lvl} id="{slugify(txt)}">{inline(txt)}</h{lvl}>'); i += 1; continue
+        if s in ("---", "***"):
+            flush(); out.append("<hr>"); i += 1; continue
+        if LIST_ITEM.match(lines[i]):
+            flush()
+            ordered = bool(re.match(r"\s*\d", lines[i]))
+            items = []
+            while i < len(lines) and (LIST_ITEM.match(lines[i]) or (items and lines[i].startswith("  ") and lines[i].strip())):
+                m = LIST_ITEM.match(lines[i])
+                if m:
+                    items.append(m.group(1))
+                else:
+                    items[-1] += " " + lines[i].strip()
+                i += 1
+            tag = "ol" if ordered else "ul"
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>"); continue
+        if s.startswith(">"):
+            flush(); q = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                q.append(lines[i].strip()[1:].strip()); i += 1
+            out.append("<blockquote><p>" + inline(" ".join(q)) + "</p></blockquote>"); continue
+        if s.startswith("|"):
+            flush(); rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
+            head, body = rows[0], [r for r in rows[1:] if not all(re.fullmatch(r":?-+:?", c) for c in r)]
+            out.append('<div class="tablewrap"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head)
+                       + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
+                       + "</tbody></table></div>")
+            continue
+        para.append(s); i += 1
+    flush()
+    return "\n".join(out)
+
+
+def sections(body):
+    """Split a body at its '## ' headings: (text before the first, [(heading, markdown)])."""
+    parts = re.split(r"^## +(.+)$", body, flags=re.M)
+    return parts[0].strip(), [(parts[k].strip(), parts[k + 1].strip()) for k in range(1, len(parts), 2)]
+
+
+def plain(text, n=None):
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    t = re.sub(r"[*`#>|]", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if not n or len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+
+# ------------------------------------------------------------------------------------------------ the firm's content
+
+FIRMF = parse(CONTENT / "firm.md")
+SERVICES = sorted(load("services", ("title", "summary", "order", "icon")), key=lambda m: int(m["order"]))
+SECTORS = sorted(load("sectors", ("title", "summary", "order", "icon")), key=lambda m: int(m["order"]))
+PEOPLE = sorted(load("people", ("title", "role", "photo", "order")), key=lambda m: int(m["order"]))
+OFFICES = sorted(load("offices", ("title", "kind", "order", "address")), key=lambda m: int(m["order"]))
+INSIGHTS = sorted(load("insights", ("title", "date", "type", "summary")), key=lambda m: (m["date"], m["title"]), reverse=True)
+INSIGHTS = [m for m in INSIGHTS if date_of(m) <= TODAY]          # an insight dated in the future waits for its day
+OPENINGS = [m for m in load("careers", ("title", "kind", "office", "posted"))
+            if not m.get("closes") or date_of(m, "closes") >= TODAY]
+OPENINGS.sort(key=lambda m: m["posted"], reverse=True)
+CALENDAR = parse(CONTENT / "compliance-calendar.md")
+SVC = {m["slug"]: m for m in SERVICES}
+SEC = {m["slug"]: m for m in SECTORS}
+PPL = {m["slug"]: m for m in PEOPLE}
+PARTNERS = [p for p in PEOPLE if p.get("partner", "").lower() == "yes"]
+TEAM = [p for p in PEOPLE if p.get("partner", "").lower() != "yes"]
+FACTS = [x.split("|", 1) for x in lst(FIRMF.get("facts"))]
+
+
+def check_refs():
+    for m in SERVICES + SECTORS + INSIGHTS + PEOPLE:
+        for k, table in (("services", SVC), ("sectors", SEC), ("contacts", PPL)):
+            for ref in lst(m.get(k)):
+                if ref not in table:
+                    raise SystemExit(f"{m['file']}: {k}: '{ref}' is not one of: {', '.join(sorted(table))}")
+        if m.get("author") and m["author"] not in PPL:
+            raise SystemExit(f"{m['file']}: author: '{m['author']}' is not a file in content/people/")
+        if m.get("photo") and not (PUB / "photos" / m["photo"]).exists():
+            raise SystemExit(f"{m['file']}: photo public/photos/{m['photo']} does not exist")
+        if m.get("icon") and m["icon"] not in ICONS:
+            raise SystemExit(f"{m['file']}: icon '{m['icon']}' is not one of: {', '.join(sorted(ICONS))}")
 
 
 def registration():
+    """The FRN and a current peer review certificate, both allowed by ICAI. An expired certificate drops off by itself."""
     parts = []
-    if FRN:
-        parts.append(f"ICAI Firm Registration No. {e(FRN)}")
-    until = datetime.date.fromisoformat(PEER["valid_until"])
-    if PEER["cert"] and datetime.date.today() <= until:
-        parts.append(f'Peer reviewed by the Peer Review Board of ICAI, certificate No. {e(PEER["cert"])} '
-                     f'(review period {e(PEER["period"])}), valid until {until.day} {until:%B %Y}')
-    elif PEER["cert"]:
-        print("warning: the peer review certificate expired on", until, "- left off the site; update PEER")
+    if FIRMF.get("frn"):
+        parts.append(f"ICAI Firm Registration No. {e(FIRMF['frn'])}")
+    if FIRMF.get("peer_review_certificate"):
+        until = date_of(FIRMF, "peer_review_valid_until")
+        if TODAY <= until:
+            parts.append(f"Peer reviewed by the Peer Review Board of ICAI, certificate No. {e(FIRMF['peer_review_certificate'])} "
+                         f"(review period {e(FIRMF.get('peer_review_period', ''))}), valid until {nice(until)}")
+        else:
+            print(f"warning: the peer review certificate expired on {until}: left off the site (content/firm.md)")
     return " · ".join(parts)
 
-CERTS = [
-    "Forensic Accounting & Fraud Detection (ICAI)", "Diploma in IFRS (ICAI)",
-    "Diploma in Information System Audit (ICAI)", "Certificate in Concurrent Audit of Banks (ICAI)",
-    "Certificate in Forex & Treasury Management (ICAI)",
-    "Certificate in Public Finance & Government Accounting (ICAI)", "Certificate in Anti-Money Laundering (ICAI)",
-]
 
-# (id, title, one-line description, [(service, [points])])
-PRACTICES = [
-    ("audit", "Audit & Assurance", "Statutory, internal, operational, compliance and forensic audits, and tax audit.", [
-        ("Statutory Audit", ["Audit of financial statements under the Companies Act", "Assessment of internal financial controls and going concern",
-                             "Compliance with Ind AS / IGAAP", "Reporting to shareholders and regulators", "Tax audit under the Income-tax Act, 2025"]),
-        ("Internal Audit", ["Evaluation of governance and risk management", "Review of operational effectiveness and efficiency",
-                            "Fraud prevention and detection procedures", "Reliability of financial reporting", "Recommendations for process improvement"]),
-        ("Operational Audit", ["Review of business processes and systems", "Resource utilisation and cost-efficiency analysis",
-                               "Bottlenecks and operational waste", "Policy and procedure compliance", "Improvement plan with priority actions"]),
-        ("Compliance Audit", ["Adherence to statutory and regulatory requirements", "Review of internal policies and procedures",
-                              "IT systems and financial records compliance", "Sector-specific regulatory mapping", "Gap reports with corrective actions"]),
-        ("Bank & PSU Audits", ["Statutory branch audits", "Concurrent audit of banks", "Stock and receivables audits",
-                               "Audits of public sector undertakings and government entities", "Revenue and special audits"]),
-        ("Forensic Audit", ["Investigation of financial irregularities", "Asset tracing and fund-flow reconstruction",
-                            "Transaction trail analysis and evidence", "Reports for legal proceedings", "Fraud risk assessment"]),
-    ]),
-    ("tax", "Tax & Compliance", "Income tax, GST, TDS / TCS, transfer pricing and international tax, with representation.", [
-        ("Income Tax Compliance", ["Returns in all ITR forms", "Advance tax computation and Tax Year 2026-27 planning",
-                                   "Tax audit under the Income-tax Act, 2025", "Rectification and revision applications"]),
-        ("Assessments, Appeals & Litigation", ["Representation in assessment, scrutiny and demand proceedings",
-                                               "Appeals before CIT(A) and ITAT", "GST appellate authorities",
-                                               "Support to counsel before the High Court", "NCLT filings and insolvency matters"]),
-        ("GST Compliance", ["GSTR-1, 3B, 9 and 9C", "Registration, amendment and cancellation", "Input tax credit reconciliation (GSTR-2A / 2B)",
-                            "Departmental audits and assessments", "Notices, demands and GST litigation"]),
-        ("TDS / TCS Compliance", ["Deduction and deposit under sections 392 and 393 (Income-tax Act, 2025)", "Quarterly statements in Forms 138, 140 and 141",
-                                  "Nil-deduction declarations in Form 121", "TDS on salary, rent, professional fees and property", "Reconciliation and correction of defaults"]),
-        ("Transfer Pricing", ["Transfer pricing policy and documentation", "Benchmarking of related-party transactions",
-                              "Form 3CEB", "Representation before the TPO and dispute resolution"]),
-        ("International Tax", ["DTAA interpretation and treaty benefits", "Withholding tax on cross-border payments", "FEMA / RBI compliance on remittances",
-                               "Permanent establishment risk", "BEPS and Pillar Two impact"]),
-        ("Tax Advisory", ["Income tax planning", "GST implications of transactions", "Tax due diligence for M&A",
-                          "Deductions, exemptions and incentives", "Advance ruling applications and opinions"]),
-    ]),
-    ("cfo", "CFO Services", "Planning, cash flow, reporting and cost work for companies without a full finance team.", [
-        ("Strategic Financial Planning", ["Financial goals and roadmap", "Business plans with projections",
-                                          "Scenario models: best, base and downside", "Board and investor presentations"]),
-        ("Cash Flow Management", ["Rolling 13-week cash flow forecast", "Working capital cycle (DSO, DPO, DIO)",
-                                  "Liquidity and surplus deployment", "Inter-company fund flows and treasury"]),
-        ("Financial Reporting", ["Monthly and quarterly management accounts", "Budget against actual, with commentary",
-                                 "KPI dashboards", "Ind AS / IFRS financial statements"]),
-        ("Lender Reporting & Fundraising Documents", ["CMA data and project reports", "Proposals for working capital and term loan limits",
-                                                      "Financial information for credit rating", "Documentation and due diligence for equity and debt"]),
-        ("Cost Optimisation", ["Review of cost structures", "Benchmarking of spend against industry peers",
-                               "Process inefficiencies and cost leakages", "Procurement and vendor terms"]),
-        ("Business Planning", ["Annual budgets and forecasts", "Financial advice on mergers, acquisitions and restructuring",
-                               "Make-or-buy and capital expenditure appraisal", "ERP selection and finance function design"]),
-    ]),
-    ("mis", "MIS & Financial Reporting", "Management information built from the books, ERP and banks: Tally, SAP, Zoho, QuickBooks, Oracle.", [
-        ("Executive Dashboard", ["Revenue, EBITDA and net margin in one view", "Month-on-month and year-on-year variance",
-                                 "Key indicators against goals", "Drill-down by unit, region or product"]),
-        ("P&L Variance & Forecasting", ["Actual against budget and prior year", "Fixed, variable and semi-variable costs",
-                                        "Contribution and gross profit analysis", "Explanations of material variances"]),
-        ("Cash Flow & Treasury", ["Actual against projected cash flow", "DSO, DPO and DIO tracking",
-                                  "Bank positions across accounts", "Cash gap forecasts and alerts"]),
-        ("Working Capital & Exposure", ["Debtor ageing and collection priorities", "Creditor ageing and payment cycles",
-                                        "Fast, slow and non-moving stock", "Customer and vendor concentration"]),
-        ("Profitability & Segments", ["Margins by product, project and customer", "Overhead allocation and cost-to-serve",
-                                      "Break-even and sensitivity", "Loss-making segments and their causes"]),
-        ("Alerts & Ratios", ["Rule-based alerts on cash, debtors and costs", "Unusual expense patterns",
-                             "Liquidity, leverage, efficiency and return ratios", "Commentary with each report"]),
-    ]),
-    ("funding", "Funding & Credit Advisory", "The analysis, projections and documents a business needs when it seeks credit, guarantees or capital.", [
-        ("Credit Proposals & Project Reports", ["Assessment of working capital needs (CC, OD, bill discounting)", "Term loan proposals for capex and expansion",
-                                                "Eligibility and documents for MSME credit schemes", "CMA data, project reports and TEV studies"]),
-        ("Credit Rating", ["Preparation for a first rating (CRISIL, CARE, ICRA, Acuité)", "Financial and operational review before rating reviews",
-                           "Review of credit bureau reports", "Information for rating surveillance"]),
-        ("Guarantees, LCs & Surety Bonds", ["Requirements for bid, performance and advance payment bonds", "Financial and performance bank guarantees",
-                                            "Letters of credit for imports and exports; SBLC", "Proposals for BG / LC limits"]),
-        ("Trade Finance & Receivables", ["Domestic and export invoice factoring", "Supply chain and reverse factoring",
-                                         "Bill discounting", "TReDS registration and onboarding"]),
-        ("Equity & Valuation", ["Information memorandum and investor presentation", "Valuation reports",
-                                "ESOP scheme design", "Dilution and shareholding planning"]),
-    ]),
-    ("accounting", "Outsourced Accounting", "Bookkeeping, payroll, payables and receivables, reconciliations and statements.", [
-        ("Bookkeeping & Accounting", ["Recording of all transactions", "Ledgers, journals and sub-ledgers",
-                                      "Bank and cash reconciliation", "Tally, Zoho Books, QuickBooks and SAP"]),
-        ("Payroll", ["Monthly payroll with CTC breakup", "PF, ESIC, PT and LWF", "Payslips and salary register", "Full and final settlements"]),
-        ("Payables & Receivables", ["Vendor invoices and three-way matching", "Payment schedules and vendor ledgers",
-                                    "Customer invoicing and collections", "Ageing analysis"]),
-        ("Financial Statements", ["Monthly and quarterly P&L, balance sheet and cash flow", "Ind AS / IGAAP statements",
-                                  "Consolidation of group entities", "Year-end close and audit-ready trial balance"]),
-        ("Reconciliations", ["Bank reconciliation statements", "GST: books against GSTR-2A / 2B",
-                             "TDS: Form 26AS against books", "Suspense and transit accounts"]),
-        ("Controller Reporting", ["Management accounts with commentary", "Budget against actual",
-                                  "Cost-centre and project profitability", "Liaison with statutory auditors"]),
-    ]),
-    ("corporate", "Corporate & Secretarial", "Company law, secretarial work, MSME matters and restructuring.", [
-        ("Company Law & ROC", ["Incorporation of companies, LLPs and firms", "Annual filings: AOC-4, MGT-7, DIR-3 KYC",
-                               "Board meetings, AGMs and EGMs", "Changes in directors, office and capital"]),
-        ("Secretarial & Governance", ["Secretarial due diligence and compliance audit", "Statutory registers and minutes",
-                                      "SEBI LODR compliance for listed entities", "Secretarial audit (Form MR-3)"]),
-        ("Intellectual Property", ["Trademark registration, renewal and monitoring", "Copyright registration",
-                                   "IP portfolio records", "IP due diligence for M&A"]),
-        ("Agreements & Documentation", ["Shareholder, JV and partnership agreements", "Vendor and service contracts",
-                                        "Non-disclosure and non-compete agreements", "Employment contracts and HR policies"]),
-        ("MSME & Government Schemes", ["Udyam registration", "Government subsidy frameworks",
-                                       "CGTMSE, PMEGP and MUDRA applications", "MSME disputes on the SAMADHAAN portal"]),
-        ("Restructuring & M&A", ["Mergers, demergers and amalgamations", "Schemes of arrangement and NCLT filings",
-                                 "Share purchase, asset purchase and slump sale", "Financial, legal and operational due diligence"]),
-    ]),
-]
-
-SECTORS = [
-    ("factory", "Manufacturing", "EPC, construction, aluminium formwork, automotive components"),
-    ("bank", "Banking & Public Sector", "Bank branch and concurrent audits, PSUs and government entities"),
-    ("bolt", "Energy & Infrastructure", "Power transmission and infrastructure undertakings"),
-    ("cart", "FMCG & Retail", "Wineries, exporters, distributors and marketing companies"),
-    ("screen", "Media & Technology", "Television channels, digital media, HVAC technology services"),
-    ("car", "Mobility & EV", "Electric vehicle makers, logistics and fleet operators"),
-    ("plus", "Healthcare & Life Sciences", "Healthcare, pharmaceutical and biotech companies"),
-    ("building", "Real Estate & Construction", "Builders, construction companies and developers"),
-]
+# ------------------------------------------------------------------------------------------------ the page frame
 
 ICONS = {  # simple line icons, 24x24, stroke currentColor
     "factory": '<path d="M3 21V10l6 4V10l6 4V5h6v16z"/><path d="M3 21h18"/>',
@@ -164,326 +232,655 @@ ICONS = {  # simple line icons, 24x24, stroke currentColor
     "car": '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
     "plus": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',
     "building": '<path d="M4 21V5l8-2v18M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M3 21h18"/>',
+    "audit": '<path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 12l2 2 4-4"/>',
+    "tax": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    "cfo": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    "mis": '<rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M7 14l3-3 3 2 4-5"/>',
+    "funding": '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/>',
+    "accounting": '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/>',
+    "corporate": '<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M3 21h18"/>',
+    "search": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "pin": '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    "cal": '<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 }
 
-# (photo, name, role, years, areas)
-PARTNERS = [
-    ("photos_rajesh-garg.png", "CA Rajesh Garg", "Senior Partner", 37, "Accounts, finance, MIS, costing, taxation, supply chain and commercial operations. Former CFO, Sikkim Power Transmission Ltd."),
-    ("photos_mukul-singhal.png", "CA Mukul Singhal", "Partner, Tax & Advisory", 13, "Taxation, audit, financial advisory and compliance for individuals, SMEs and large corporations."),
-    ("photos_gaurav-khandelwal.png", "CA Gaurav Khandelwal", "Partner, Finance & Credit", 13, "Financial planning, credit rating, finance cost and financial product structuring for large business houses."),
-    ("photos_ashutosh-verma.png", "CA Ashutosh Verma", "Partner, Audit & ERP", 12, "Statutory and internal audit, management consultancy, ERP and Ind AS implementation."),
-    ("photos_pravin-bhise.png", "CA Pravin Bhise", "Partner, Assurance & Company Law", 13, "Statutory and internal audit of large business houses, PSUs and banks; company law."),
-    ("photos_shlok-jain.jpeg", "CA Shlok Jain", "Partner, PSU Audits & GST", 3, "PSU audits, GST compliance, statutory audit, financial reporting and internal control reviews."),
-]
-TEAM = [
-    ("photos_poorva-jain.png", "CA Poorva Jain", "Senior Manager", 13, "TDS, corporate tax, forex and treasury, bank and PSU audits."),
-    ("photos_ankur-gupta.png", "CA Ankur Gupta", "Manager, Direct & Indirect Tax", 8, "Direct and indirect tax; representation before appellate authorities."),
-    ("photos_annpurna.png", "CA Annpurna", "Manager, International Tax", 8, "Corporate and international tax; GST appeals."),
-    ("photos_ravit-budhiraja.png", "CA Ravit Budhiraja", "Assistant Manager", 3, "Audit, financial advisory and compliance."),
-    ("photos_ms-sridhar.png", "M. S. Sridhar", "Senior Advisor, FEMA & International Business", 30, "FEMA, market research, international business, joint ventures and acquisitions in automotive, pharma, real estate and IT."),
-    ("photos_anu-luthra.png", "PCS Anu Luthra", "Company Secretary", 13, "Corporate law, IPR, secretarial due diligence, agreements; Companies Act and FEMA compliance."),
-    ("photos_mohit-sharma.png", "Adv. Mohit Sharma", "Advocate, Litigation & MSME", 11, "Financial disputes, MSME schemes, debtor recovery and legal proceedings."),
-    ("photos_rohaan-singh.jpeg", "Rohaan Singh", "Head, Advisory", 15, "Banking, corporate finance, credit rating and project finance documentation."),
-]
 
-OFFICES = [
-    ("Greater Noida", "Head office", ["320/TF, C-1, Alpha-1 Krishna Apra Plaza,", "HDFC Bank, Greater Noida,", "Gautam Budh Nagar – 201308"], None),
-    ("New Delhi", "Branch", ["17A/44, W.E.A., off Gurudwara Road,", "Karol Bagh, New Delhi – 110005"], None),
-    ("Pune", "Branch", ["Office No. 211, J.M. Road,", "Pune, Maharashtra"], "7000291850"),
-    ("Agra", "Branch", ["520, 5th Floor, Corporate Park, Sanjay Palace,", "Civil Lines, Agra – 282003"], None),
-    ("Indore", "Branch", ["30, Kalindi Mid Town (Shivalik), By Pass Road,", "opposite Sahara City, Indore – 452001"], None),
-]
-
-SERVICE_OPTIONS = ["Audit & Assurance", "Tax & Compliance", "CFO Services", "MIS & Financial Reporting",
-                   "Funding & Credit Advisory", "Outsourced Accounting", "Corporate & Secretarial", "Careers / Articleship", "Other"]
-
-
-def icon(name, size=26):
+def icon(name, size=24):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
 
 
-def person(p, lead=False):
-    photo, name, role, years, areas = p
-    return f'''      <article class="person{' lead' if lead else ''}">
-        <div class="ph"><img src="photos/{photo}" alt="{e(name)}" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>{e(name)}</h4><p class="role">{e(role)}</p><p class="yrs">{years}{'+' if name == 'Rohaan Singh' else ''} years of experience</p><p class="areas">{e(areas)}</p></div>
-      </article>'''
+def tel(n):
+    return "tel:" + re.sub(r"[^+0-9]", "", n)
 
 
-def practices():
-    out = []
-    for i, (pid, title, desc, items) in enumerate(PRACTICES):
-        cards = "\n".join(
-            f'          <div class="svc"><h4>{e(t)}</h4><ul>' + "".join(f"<li>{e(x)}</li>" for x in pts) + "</ul></div>"
-            for t, pts in items)
-        out.append(f'''      <details class="practice" id="{pid}"{' open' if i == 0 else ''}>
-        <summary><span class="pn">{i + 1:02d}</span><span class="pt"><strong>{e(title)}</strong><em>{e(desc)}</em></span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="svcs">
-{cards}
-        </div>
-      </details>''')
-    return "\n".join(out)
+NAV_ITEMS = [("/about/", "About"), ("/services/", "Services"), ("/sectors/", "Sectors"), ("/insights/", "Insights"),
+             ("/people/", "People"), ("/careers/", "Careers")]
 
 
-HEAD = '''<!DOCTYPE html>
-<html lang="en-IN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>@TITLE@</title>
-<meta name="description" content="@DESC@">
-<link rel="canonical" href="https://www.garp.co.in/@PATH@">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<style>
-''' + (ROOT / "tools" / "site.css").read_text() + '''</style>
-</head>
-'''
-
-NAV = f'''<a class="skip" href="#main">Skip to content</a>
-<header class="top" id="top">
+def nav(active):
+    menu = "".join(f'<li><a href="/services/{s["slug"]}/">{e(s["title"])}</a></li>' for s in SERVICES)
+    items = []
+    for href, label in NAV_ITEMS:
+        cur = ' aria-current="page"' if active == href else ""
+        if href == "/services/":
+            items.append(f'<li class="has-menu"><a href="{href}"{cur}>{label}</a><ul class="menu">{menu}'
+                         f'<li class="menu-all"><a href="/services/">All services</a></li></ul></li>')
+        else:
+            items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
+    cur = ' aria-current="page"' if active == "/contact/" else ""
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="top">
   <div class="wrap bar">
     <a class="firm" href="/">{FIRM}<span>Chartered Accountants</span></a>
-    <nav aria-label="Main">
-      <input type="checkbox" id="navt" class="navt" aria-label="Menu"><label for="navt" class="burger" aria-hidden="true"><span></span></label>
-      <ul>
-        <li><a href="/#about">About</a></li><li><a href="/#services">Services</a></li><li><a href="/#sectors">Sectors</a></li>
-        <li><a href="/#people">People</a></li><li><a href="/#offices">Offices</a></li><li><a href="/#careers">Careers</a></li>
-        <li><a class="cta" href="/#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <input type="checkbox" id="navt" class="navt" aria-label="Menu"><label for="navt" class="burger" aria-hidden="true"><span></span></label>
+    <nav aria-label="Main"><ul class="mainnav">{"".join(items)}
+      <li><a class="navsearch" href="/search/" aria-label="Search">{icon("search", 18)}<span>Search</span></a></li>
+      <li><a class="cta" href="/contact/"{cur}>Contact</a></li></ul></nav>
   </div>
-</header>
-'''
+</header>'''
 
-REG = registration()
 
-FOOT = f'''<footer class="foot">
+def footer():
+    svc = "".join(f'<li><a href="/services/{s["slug"]}/">{e(s["title"])}</a></li>' for s in SERVICES)
+    return f'''<footer class="foot">
   <div class="wrap fgrid">
-    <div><p class="ffirm">{FIRM}</p><p>Chartered Accountants · established 2013</p>
+    <div><p class="ffirm">{FIRM}</p><p>Chartered Accountants · established {e(FIRMF["established"])}</p>
       {f'<p>{REG}</p>' if REG else ''}
-      <p>Greater Noida (head office) · New Delhi · Pune · Agra · Indore</p>
-      <p><a href="tel:+918954841762">+91 89548 41762</a> · <a href="tel:+917000291850">+91 70002 91850</a> · <a href="mailto:office@garp.co.in">office@garp.co.in</a></p></div>
-    <div><p class="fh">This site</p><p><a href="/#services">Services</a><br><a href="/#people">People</a><br><a href="/#careers">Careers</a><br><a href="/privacy.html">Privacy notice</a><br><a href="/privacy.html#disclaimer">Disclaimer</a></p></div>
+      <p>{" · ".join(e(o["title"]) for o in OFFICES)}</p>
+      <p><a href="{tel(FIRMF["phone"])}">{e(FIRMF["phone"])}</a> · <a href="mailto:{e(FIRMF["email"])}">{e(FIRMF["email"])}</a></p></div>
+    <div><p class="fh">Services</p><ul class="flist">{svc}</ul></div>
+    <div><p class="fh">The firm</p><ul class="flist"><li><a href="/about/">About</a></li><li><a href="/sectors/">Sectors</a></li>
+      <li><a href="/people/">People</a></li><li><a href="/insights/">Insights</a></li><li><a href="/compliance-calendar/">Compliance calendar</a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
+      <li><a href="/privacy.html">Privacy notice</a></li><li><a href="/privacy.html#disclaimer">Disclaimer</a></li></ul></div>
     <div><p class="fh">Regulator</p>
       <!-- ICAI's CA India logo exactly as ICAI issues it (public/ca-india.svg, from its own file): white background,
            colours, proportions and orientation unchanged; kept apart from the firm's name (firms may not have logos) -->
       <a class="ca-logo" href="https://www.icai.org" rel="noopener" target="_blank"><img src="/ca-india.svg" width="128" height="100" alt="CA India, the logo of the Institute of Chartered Accountants of India"></a>
       <p>Members of <a href="https://www.icai.org" rel="noopener" target="_blank">The Institute of Chartered Accountants of India</a></p></div>
   </div>
-  <div class="wrap fnote">© {YEAR} {FIRM}. The content of this website is for information only and is not an advertisement, solicitation or professional advice.</div>
-</footer>
-'''
+  <div class="wrap fnote">© {TODAY.year} {FIRM}. The content of this website is for information only and is not an advertisement, solicitation or professional advice.</div>
+</footer>'''
 
 
-def head(title, desc, path):
-    return HEAD.replace("@TITLE@", title).replace("@DESC@", e(desc)).replace("@PATH@", path)
-
-
-def index():
-    facts = "".join(f'<div class="fact"><b>{e(n)}</b><span>{e(l)}</span></div>' for n, l in FACTS)
-    certs = "".join(f"<li>{e(c)}</li>" for c in CERTS)
-    sectors = "\n".join(f'      <div class="sector">{icon(i)}<h4>{e(t)}</h4><p>{e(d)}</p></div>' for i, t, d in SECTORS)
-    offices = "\n".join(
-        f'      <div class="office"><p class="otype">{e(k)}</p><h4>{e(c)}</h4><p>' + "<br>".join(e(l) for l in lines) + "</p>"
-        + (f'<p><a href="tel:+91{ph}">+91 {ph[:5]} {ph[5:]}</a></p>' if ph else "") + "</div>"
-        for c, k, lines, ph in OFFICES)
-    opts = "".join(f"<option>{e(o)}</option>" for o in SERVICE_OPTIONS)
-    form_js = (ROOT / "tools" / "form.js").read_text()
-    return head(title="G A R P &amp; Associates · Chartered Accountants",
-                       desc="G A R P & Associates, Chartered Accountants, established 2013: audit and assurance, tax, CFO services, MIS, funding and credit advisory, outsourced accounting and corporate services. Offices in Greater Noida, New Delhi, Pune, Agra and Indore.",
-                       path="") + f'''<body>
-{NAV}
-<main id="main">
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Chartered Accountants · established 2013</p>
-    <h1>{FIRM}</h1>
-    <p class="lede">A firm of Chartered Accountants with six partners and more than fifty professionals, providing audit and assurance, taxation, CFO and MIS services, funding and credit advisory, outsourced accounting and corporate services from offices in Greater Noida, New Delhi, Pune, Agra and Indore.</p>
-    <p class="btns"><a class="btn" href="#services">Services</a><a class="btn ghost" href="#contact">Contact the firm</a></p>
-  </div>
-  <div class="wrap facts">{facts}</div>
-  {f'<p class="wrap reg">{REG}</p>' if REG else ''}
-</section>
-
-<section id="about" class="sec">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">About the firm</p>
-      <h2>Partner-led practice since 2013</h2>
-      <p>G A R P &amp; Associates was established in 2013. The firm serves companies, public sector undertakings, banks, firms and individuals, from multinational subsidiaries to owner-managed businesses.</p>
-      <p>Each engagement is led by one of the six partners, who remains responsible for it from planning to sign-off, with a team drawn from audit, tax, finance, company law and advisory.</p>
-      <p>The team works with the accounting and ERP systems clients use, including Tally, SAP, Zoho, QuickBooks and Oracle.</p>
-    </div>
-    <div class="panel">
-      <h3>Post-qualification certifications held by the team</h3>
-      <ul class="ticks">{certs}</ul>
-    </div>
-  </div>
-</section>
-
-<section id="services" class="sec alt">
-  <div class="wrap">
-    <p class="eyebrow">Services</p>
-    <h2>Seven practice areas</h2>
-    <p class="intro">Open a practice area to see the services within it.</p>
-    <div class="practices">
-{practices()}
-    </div>
-  </div>
-</section>
-
-<section id="sectors" class="sec">
-  <div class="wrap">
-    <p class="eyebrow">Sectors</p>
-    <h2>Sectors the firm works in</h2>
-    <div class="sectors">
-{sectors}
-    </div>
-  </div>
-</section>
-
-<section id="people" class="sec alt">
-  <div class="wrap">
-    <p class="eyebrow">People</p>
-    <h2>Partners</h2>
-    <div class="people">
-{chr(10).join(person(p, True) for p in PARTNERS)}
-    </div>
-    <h2 class="h2b">Team</h2>
-    <div class="people">
-{chr(10).join(person(p) for p in TEAM)}
-    </div>
-  </div>
-</section>
-
-<section id="offices" class="sec">
-  <div class="wrap">
-    <p class="eyebrow">Offices</p>
-    <h2>Five offices</h2>
-    <div class="offices">
-{offices}
-    </div>
-  </div>
-</section>
-
-<section id="careers" class="sec alt">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Careers</p>
-      <h2>Articleship and positions</h2>
-      <p>The firm takes articled assistants and hires qualified and semi-qualified professionals in audit, tax, accounting and advisory.</p>
-    </div>
-    <div class="panel">
-      <p>Send your CV to <a href="mailto:office@garp.co.in?subject=Careers%20%E2%80%94%20articleship%20%2F%20position">office@garp.co.in</a>, saying whether you are applying for articleship or a position, and which office you prefer.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="sec">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Contact</p>
-      <h2>Write to the firm</h2>
-      <p>Head office: 320/TF, C-1, Alpha-1 Krishna Apra Plaza, HDFC Bank, Greater Noida, Gautam Budh Nagar – 201308.</p>
-      <p><a href="tel:+918954841762">+91 89548 41762</a> · <a href="tel:+917000291850">+91 70002 91850</a><br><a href="mailto:office@garp.co.in">office@garp.co.in</a></p>
-      <p class="small">What you send through this form is used only to reply to you; see the <a href="/privacy.html">privacy notice</a>.</p>
-    </div>
-    <form class="contact-form" id="enquiry" novalidate>
-      <div class="form-row">
-        <div class="form-group"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" maxlength="120" autocomplete="name" required></div>
-        <div class="form-group"><label for="f-org">Organisation</label><input id="f-org" name="company" type="text" maxlength="160" autocomplete="organization"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" required></div>
-        <div class="form-group"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
-      </div>
-      <div class="form-group"><label for="f-service">Subject</label><select id="f-service" name="topic"><option value="">Select</option>{opts}</select></div>
-      <div class="form-group"><label for="f-msg">Message</label><textarea id="f-msg" name="message" maxlength="4000" rows="5" required></textarea></div>
-      <div class="form-hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
-      <label class="form-consent"><input id="f-consent" type="checkbox" required> I agree that G A R P &amp; Associates may contact me about this enquiry, as set out in the privacy notice.</label>
-      <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
-      <button type="submit" id="f-send" class="btn">Send</button>
-    </form>
-  </div>
-</section>
-</main>
-
-{FOOT}
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
+GATE = f'''<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
   <div class="gbox">
     <h2 id="gate-h">Before you continue</h2>
     <p>The rules of the Institute of Chartered Accountants of India do not permit Chartered Accountants to advertise or solicit work. By choosing “I agree”, you confirm that:</p>
-    <ul><li>you are seeking information about G A R P &amp; Associates of your own accord, and there has been no advertisement, solicitation or inducement by the firm or its members;</li>
+    <ul><li>you are seeking information about {FIRM} of your own accord, and there has been no advertisement, solicitation or inducement by the firm or its members;</li>
       <li>the content of this website is for information only and is not professional advice;</li>
       <li>no relationship with the firm arises from using this website or from writing to the firm.</li></ul>
     <p class="gbtns"><button class="btn" id="gate-ok" type="button">I agree</button><button class="btn ghost" id="gate-no" type="button">Decline</button></p>
   </div>
-</div>
-<script>
-  // Notice on first visit (stored in this browser only). Without JavaScript the page is shown as it is.
-  (function () {{
-    var g = document.getElementById('gate'), k = 'garp-notice-2026';
-    try {{ if (localStorage.getItem(k) === 'yes') return; }} catch (x) {{}}
-    g.hidden = false; document.body.classList.add('gated'); document.getElementById('gate-ok').focus();
-    document.getElementById('gate-ok').onclick = function () {{
-      try {{ localStorage.setItem(k, 'yes'); }} catch (x) {{}}
-      g.hidden = true; document.body.classList.remove('gated');
-    }};
-    document.getElementById('gate-no').onclick = function () {{
-      if (history.length > 1) history.back(); else location.href = 'https://www.icai.org';
-    }};
-  }})();
-  // Menu on a phone: close it after choosing a section.
-  document.querySelectorAll('.top nav a').forEach(function (a) {{ a.addEventListener('click', function () {{ document.getElementById('navt').checked = false; }}); }});
-  // A link to a practice area opens it.
-  function openPractice() {{ var d = location.hash && document.querySelector('details' + location.hash); if (d) d.open = true; }}
-  window.addEventListener('hashchange', openPractice); openPractice();
+</div>'''
 
-{form_js}
+
+def crumbs(trail):
+    if not trail:
+        return ""
+    items = '<li><a href="/">Home</a></li>' + "".join(
+        f'<li><a href="{h}">{e(t)}</a></li>' if h else f'<li aria-current="page">{e(t)}</li>' for t, h in trail)
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol>{items}</ol></div></nav>'
+
+
+def page(path, title, desc, body, active="", trail=None, extra_js="", jsonld=None, kind="website"):
+    """A whole page. path: its address, such as '/services/audit/'."""
+    full = title if title.startswith(FIRM) else f"{title} · {FIRM}"
+    d = e(plain(desc, 300))
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>\n' if jsonld else ""
+    return f'''<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{full}</title>
+<meta name="description" content="{d}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="{kind}">
+<meta property="og:title" content="{full}">
+<meta property="og:description" content="{d}">
+<meta property="og:url" content="{SITE}{path}">
+<meta name="theme-color" content="#12355b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+{CSS}</style>
+{ld}</head>
+<body>
+{nav(active)}
+<main id="main">
+{crumbs(trail)}
+{body}
+</main>
+{footer()}
+{GATE}
+<script>
+{JS}{extra_js}
 </script>
 </body>
 </html>
 '''
 
 
-def privacy():
-    return head(title="Privacy notice and disclaimer · G A R P &amp; Associates",
-                       desc="How G A R P & Associates uses what you send through its website, and the terms of use of the website.",
-                       path="privacy.html") + f'''<body>
-{NAV}
-<main id="main" class="sec">
-  <div class="wrap prose">
-    <p class="eyebrow">This website</p>
-    <h1>Privacy notice</h1>
-    <p>Last updated: 14 December 2026.</p>
-    <h3>Who is responsible</h3>
-    <p>G A R P &amp; Associates, Chartered Accountants, 320/TF, C-1, Alpha-1 Krishna Apra Plaza, HDFC Bank, Greater Noida, Gautam Budh Nagar – 201308 (“the firm”), is responsible for personal data collected through www.garp.co.in, under the Digital Personal Data Protection Act, 2023.</p>
-    <h3>What is collected, and why</h3>
-    <p>Only what you type into the enquiry form: your name, organisation, e-mail address, phone number, the subject and your message. The firm uses it to reply to your enquiry and, if you become a client, to keep a record of how the engagement began. It is not used for marketing and is not sold or shared, except as required by law.</p>
-    <p>The website sets no cookies and uses no analytics or advertising tools. Your browser remembers that you accepted the notice shown on your first visit; that stays on your device.</p>
-    <h3>Where it is processed</h3>
-    <p>The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts.</p>
-    <h3>How long it is kept</h3>
-    <p>Enquiries that do not lead to an engagement are deleted within three years. Records of engagements are kept for as long as the law and the professional rules of the Institute of Chartered Accountants of India require.</p>
-    <h3>Your rights</h3>
-    <p>You may ask for a summary of your data, its correction or its erasure, withdraw your consent, or raise a grievance, by writing to <a href="mailto:office@garp.co.in">office@garp.co.in</a>. If the reply does not satisfy you, you may complain to the Data Protection Board of India.</p>
+def phero(eyebrow, title, lede="", extra=""):
+    return f'''<section class="phero"><div class="wrap">
+  <p class="eyebrow">{eyebrow}</p><h1>{title}</h1>{f'<p class="lede">{lede}</p>' if lede else ''}{extra}
+</div></section>'''
 
-    <h1 id="disclaimer" class="h2b">Disclaimer</h1>
-    <p>The rules of the Institute of Chartered Accountants of India do not permit Chartered Accountants to advertise or solicit work. This website gives information about the firm to those who seek it; it is not an advertisement, solicitation or invitation.</p>
-    <p>Nothing on this website is professional advice. Do not act on it without advice on your own facts. The firm accepts no liability for any loss arising from reliance on it. Writing to the firm through this website does not by itself create a professional relationship.</p>
-    <p>Links to other websites are given for convenience; the firm is not responsible for their content.</p>
+
+def head2(eyebrow, title, href=None, label=None):
+    link = f'<a class="textlink" href="{href}">{label} {icon("arrow", 16)}</a>' if href else ""
+    return f'<div class="sechead"><div><p class="eyebrow">{eyebrow}</p><h2>{title}</h2></div>{link}</div>'
+
+
+# ------------------------------------------------------------------------------------------------ shared pieces
+
+def person_card(p, small=False):
+    return f'''<a class="person{' small' if small else ''}" href="/people/{p["slug"]}/">
+  <span class="ph"><img src="/photos/{e(p["photo"])}" alt="{e(p["title"])}" loading="lazy" width="240" height="280"></span>
+  <span class="pi"><strong>{e(p["title"])}</strong><span class="role">{e(p["role"])}</span>{'' if small or not p.get("experience") else f'<span class="yrs">{e(p["experience"])} of experience</span>'}</span>
+</a>'''
+
+
+def insight_card(m):
+    d = date_of(m)
+    return f'''<article class="icard" data-type="{e(m["type"])}" data-year="{d.year}" data-svcs="{e(" ".join(lst(m.get("services"))))}" data-text="{e((m["title"] + " " + m["summary"]).lower())}">
+  <p class="imeta"><span class="itype">{e(m["type"])}</span><time datetime="{d.isoformat()}">{nice(d)}</time></p>
+  <h3><a href="/insights/{m["slug"]}/">{e(m["title"])}</a></h3>
+  <p>{e(m["summary"])}</p>
+</article>'''
+
+
+def service_card(s):
+    return (f'<a class="scard" href="/services/{s["slug"]}/"><span class="sico">{icon(s["icon"], 26)}</span><h3>{e(s["title"])}</h3>'
+            f'<p>{e(s["summary"])}</p><span class="more">Read more {icon("arrow", 16)}</span></a>')
+
+
+def sector_card(s):
+    return f'<a class="seccard" href="/sectors/{s["slug"]}/">{icon(s["icon"], 26)}<h3>{e(s["title"])}</h3><p>{e(s["summary"])}</p></a>'
+
+
+def office_card(o):
+    lines = "<br>".join(e(x.strip()) for x in o["address"].split(";"))
+    phone = f'<p><a href="{tel(o["phone"])}">{e(o["phone"])}</a></p>' if o.get("phone") else ""
+    q = re.sub(r"\s+", "+", o["address"].replace(";", " ") + " " + o["title"])
+    return (f'<div class="office" id="{o["slug"]}"><p class="otype">{e(o["kind"])}</p><h3>{e(o["title"])}</h3><p>{lines}</p>{phone}'
+            f'<p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={e(q)}" rel="noopener" target="_blank">{icon("pin", 16)} Map</a></p></div>')
+
+
+def related_insights(match, n=3):
+    items = [m for m in INSIGHTS if match(m)][:n]
+    if not items:
+        return ""
+    return (f'<section class="sec alt"><div class="wrap">{head2("Insights", "Related insights", "/insights/", "All insights")}'
+            f'<div class="icards">{"".join(insight_card(m) for m in items)}</div></div></section>')
+
+
+SPECIAL = ("how the work is done", "who it is for", "frequently asked questions")
+
+
+def faq_html(text):
+    """'### Question' followed by its answer, shown as <details> that open without JavaScript."""
+    parts = re.split(r"^### +(.+)$", text, flags=re.M)
+    return "".join(f'<details class="faq"><summary>{inline(parts[k].strip())}<span class="chev" aria-hidden="true"></span></summary><div class="prose">{md(parts[k + 1])}</div></details>'
+                   for k in range(1, len(parts), 2))
+
+
+def section_of(body, name):
+    return next((b for h, b in sections(body)[1] if h.lower() == name.lower()), "")
+
+
+# ------------------------------------------------------------------------------------------------ pages
+
+def home():
+    intro, _ = sections(FIRMF["body"])
+    facts = "".join(f'<div class="fact"><b>{e(n)}</b><span>{e(l)}</span></div>' for n, l in FACTS)
+    latest = "".join(insight_card(m) for m in INSIGHTS[:3])
+    n = len(OPENINGS)
+    body = f'''<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Chartered Accountants · established {e(FIRMF["established"])}</p>
+    <h1>{FIRM}</h1>
+    <p class="lede">{inline(FIRMF["lede"])}</p>
+    <p class="btns"><a class="btn" href="/services/">Services</a><a class="btn ghost" href="/contact/">Contact the firm</a></p>
   </div>
-</main>
-{FOOT}
-</body>
-</html>
-'''
+  <div class="wrap facts">{facts}</div>
+  {f'<p class="wrap reg">{REG}</p>' if REG else ''}
+</section>
+
+<section class="sec"><div class="wrap">
+  {head2("Services", "Practice areas", "/services/", "All services")}
+  <div class="scards">{"".join(service_card(s) for s in SERVICES)}</div>
+</div></section>
+
+<section class="sec alt"><div class="wrap two">
+  <div><p class="eyebrow">The firm</p><h2>{e(FIRMF["about_heading"])}</h2><div class="prose">{md(intro)}</div>
+    <p><a class="textlink" href="/about/">About the firm {icon("arrow", 16)}</a></p></div>
+  <div class="panel"><h3>How an engagement runs</h3><div class="prose">{md(section_of(FIRMF["body"], "How an engagement runs"))}</div></div>
+</div></section>
+''' + (f'''
+<section class="sec"><div class="wrap">
+  {head2("Insights", "Recent insights", "/insights/", "All insights")}
+  <div class="icards">{latest}</div>
+</div></section>
+''' if latest else "") + f'''
+<section class="sec{' alt' if latest else ''}"><div class="wrap">
+  {head2("Sectors", "Sectors the firm works in", "/sectors/", "All sectors")}
+  <div class="seccards">{"".join(sector_card(s) for s in SECTORS)}</div>
+</div></section>
+
+<section class="sec{'' if latest else ' alt'}"><div class="wrap">
+  {head2("People", "Partners", "/people/", "All people")}
+  <div class="people">{"".join(person_card(p) for p in PARTNERS)}</div>
+</div></section>
+
+<section class="sec band"><div class="wrap bandgrid">
+  <div>{icon("cal", 28)}<h2>Compliance calendar</h2><p>Monthly, quarterly and annual due dates under income tax, GST, labour laws and company law, month by month.</p>
+    <p><a class="btn light" href="/compliance-calendar/">Open the calendar</a></p></div>
+  <div>{icon("building", 28)}<h2>Careers and articleship</h2><p>{f"{n} current opening{'' if n == 1 else 's'}, and articleship" if n else "Articleship"} in the firm's offices.</p>
+    <p><a class="btn light" href="/careers/">Careers</a></p></div>
+</div></section>'''
+    ld = {"@context": "https://schema.org", "@type": "AccountingService", "name": FIRM_TEXT, "url": SITE + "/",
+          "email": FIRMF["email"], "telephone": FIRMF["phone"], "foundingDate": FIRMF["established"],
+          "address": {"@type": "PostalAddress", "streetAddress": OFFICES[0]["address"].replace(";", ","), "addressCountry": "IN"}}
+    return page("/", f"{FIRM} · Chartered Accountants", FIRMF["lede"], body, jsonld=ld)
+
+
+def about():
+    intro, secs = sections(FIRMF["body"])
+    blocks = "".join(f'<section class="block"><h2>{e(h)}</h2>{md(b)}</section>' for h, b in secs)
+    glance = "".join(f"<dt>{e(l)}</dt><dd>{e(n)}</dd>" for n, l in FACTS)
+    certs = "".join(f"<li>{e(c)}</li>" for c in lst(FIRMF.get("certifications")))
+    body = phero("About the firm", e(FIRMF["about_heading"]), inline(FIRMF["lede"])) + f'''
+<section class="sec"><div class="wrap withside">
+  <div class="prose">{md(intro)}{blocks}</div>
+  <aside class="side">
+    <div class="panel"><h3>At a glance</h3><dl class="glance">{glance}</dl>{f'<p class="small">{REG}</p>' if REG else ''}</div>
+    <div class="panel"><h3>Post-qualification certifications held by the team</h3><ul class="ticks">{certs}</ul></div>
+  </aside>
+</div></section>
+<section class="sec alt"><div class="wrap">{head2("People", "Partners", "/people/", "All people")}
+  <div class="people">{"".join(person_card(p) for p in PARTNERS)}</div></div></section>
+<section class="sec"><div class="wrap">{head2("Offices", "Where the firm works", "/contact/", "Contact")}
+  <div class="offices">{"".join(office_card(o) for o in OFFICES)}</div></div></section>'''
+    return page("/about/", "About the firm", FIRMF["lede"], body, active="/about/", trail=[("About", None)])
+
+
+def services_index():
+    rows = "".join(f'''<section class="srow"><a class="sico" href="/services/{s["slug"]}/">{icon(s["icon"], 28)}</a>
+  <div><h2><a href="/services/{s["slug"]}/">{e(s["title"])}</a></h2><p>{e(s["summary"])}</p>
+  <ul class="chips">{"".join(f'<li><a href="/services/{s["slug"]}/#{slugify(h)}">{e(h)}</a></li>' for h, _ in sections(s["body"])[1] if h.lower() not in SPECIAL)}</ul></div></section>'''
+                   for s in SERVICES)
+    body = phero("Services", "Practice areas", f"The firm's work falls into {len(SERVICES)} practice areas. Each page lists the services within it, how the work is done, who it is for and the partners responsible.") + f'''
+<section class="sec"><div class="wrap srows">{rows}</div></section>'''
+    return page("/services/", "Services", f"Practice areas of {FIRM_TEXT}: " + ", ".join(s["title"] for s in SERVICES) + ".",
+                body, active="/services/", trail=[("Services", None)])
+
+
+def service_page(s):
+    intro, secs = sections(s["body"])
+    subs = [(h, b) for h, b in secs if h.lower() not in SPECIAL]
+    faq = faq_html(section_of(s["body"], "Frequently asked questions"))
+    how, who = section_of(s["body"], "How the work is done"), section_of(s["body"], "Who it is for")
+    toc = "".join(f'<li><a href="#{slugify(h)}">{e(h)}</a></li>' for h, _ in subs)
+    if how:
+        toc += '<li><a href="#how-the-work-is-done">How the work is done</a></li>'
+    if faq:
+        toc += '<li><a href="#faq">Frequently asked questions</a></li>'
+    cards = "".join(f'<section class="sub" id="{slugify(h)}"><h3>{e(h)}</h3>{md(b)}</section>' for h, b in subs)
+    contacts = [PPL[c] for c in lst(s.get("contacts"))]
+    sectors = [SEC[x] for x in lst(s.get("sectors"))]
+    others = [x for x in SERVICES if x is not s]
+    body = phero('<a href="/services/">Services</a>', e(s["title"]), e(s["summary"])) + f'''
+<section class="sec"><div class="wrap withside">
+  <div>
+    <div class="prose lead">{md(intro)}</div>
+    <h2 class="h2b">What the work covers</h2>
+    <div class="subs">{cards}</div>
+    {f'<section class="block" id="how-the-work-is-done"><h2>How the work is done</h2><div class="prose">{md(how)}</div></section>' if how else ''}
+    {f'<section class="block"><h2>Who it is for</h2><div class="prose">{md(who)}</div></section>' if who else ''}
+    {f'<section class="block" id="faq"><h2>Frequently asked questions</h2>{faq}</section>' if faq else ''}
+  </div>
+  <aside class="side"><div class="panel sticky"><h3>On this page</h3><ul class="toc">{toc}</ul>
+    {f'<h3>Partners responsible</h3><div class="contacts">{"".join(person_card(p, True) for p in contacts)}</div>' if contacts else ''}
+    <p><a class="btn full" href="/contact/?topic={e(s["title"])}">Write to the firm</a></p></div></aside>
+</div></section>
+''' + (f'''<section class="sec alt"><div class="wrap"><p class="eyebrow">Sectors</p><h2>Sectors where this work is common</h2>
+  <div class="seccards">{"".join(sector_card(x) for x in sectors)}</div></div></section>''' if sectors else "") + \
+        related_insights(lambda m: s["slug"] in lst(m.get("services"))) + f'''
+<section class="sec"><div class="wrap"><p class="eyebrow">Services</p><h2>Other practice areas</h2>
+  <ul class="chips big">{"".join(f'<li><a href="/services/{x["slug"]}/">{e(x["title"])}</a></li>' for x in others)}</ul></div></section>'''
+    ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": s["summary"],
+          "provider": {"@type": "AccountingService", "name": FIRM_TEXT, "url": SITE + "/"}}
+    return page(f"/services/{s['slug']}/", s["title"], s["summary"] + " " + plain(intro, 200), body,
+                active="/services/", trail=[("Services", "/services/"), (s["title"], None)], jsonld=ld)
+
+
+def sectors_index():
+    body = phero("Sectors", "Sectors the firm works in", "The firm's work is organised by service, but what a business needs depends on its sector. These pages describe the work the firm does in each.") + f'''
+<section class="sec"><div class="wrap"><div class="seccards big">{"".join(sector_card(s) for s in SECTORS)}</div></div></section>'''
+    return page("/sectors/", "Sectors", f"Sectors {FIRM_TEXT} works in: " + ", ".join(s["title"] for s in SECTORS) + ".",
+                body, active="/sectors/", trail=[("Sectors", None)])
+
+
+def sector_page(s):
+    intro, secs = sections(s["body"])
+    blocks = "".join(f'<section class="block"><h2>{e(h)}</h2>{md(b)}</section>' for h, b in secs)
+    svcs = [SVC[x] for x in lst(s.get("services"))]
+    contacts = [PPL[c] for c in lst(s.get("contacts"))]
+    svc_list = "".join(f'<li><a href="/services/{x["slug"]}/">{e(x["title"])}</a></li>' for x in svcs)
+    body = phero('<a href="/sectors/">Sectors</a>', e(s["title"]), e(s["summary"])) + f'''
+<section class="sec"><div class="wrap withside">
+  <div class="prose">{md(intro)}{blocks}</div>
+  <aside class="side"><div class="panel sticky">
+    {f'<h3>Practice areas</h3><ul class="toc">{svc_list}</ul>' if svcs else ''}
+    {f'<h3>Partners responsible</h3><div class="contacts">{"".join(person_card(p, True) for p in contacts)}</div>' if contacts else ''}
+    <p><a class="btn full" href="/contact/?topic={e(s["title"])}">Write to the firm</a></p></div></aside>
+</div></section>
+''' + related_insights(lambda m: s["slug"] in lst(m.get("sectors")) or bool(set(lst(m.get("services"))) & set(lst(s.get("services")))))
+    return page(f"/sectors/{s['slug']}/", s["title"], s["summary"] + " " + plain(intro, 200), body,
+                active="/sectors/", trail=[("Sectors", "/sectors/"), (s["title"], None)])
+
+
+def people_index():
+    body = phero("People", "Partners and team", f"{len(PARTNERS)} partners lead the firm's engagements, with a team in audit, tax, finance, company law and advisory. Open a profile for areas of work and the practice areas each person leads.") + f'''
+<section class="sec"><div class="wrap"><h2>Partners</h2><div class="people">{"".join(person_card(p) for p in PARTNERS)}</div>
+<h2 class="h2b">Team</h2><div class="people">{"".join(person_card(p) for p in TEAM)}</div></div></section>'''
+    return page("/people/", "People", f"Partners and team of {FIRM_TEXT}.", body, active="/people/", trail=[("People", None)])
+
+
+def person_page(p):
+    svcs = [x for x in SERVICES if p["slug"] in lst(x.get("contacts"))]
+    quals = lst(p.get("qualifications"))
+    by = [m for m in INSIGHTS if m.get("author") == p["slug"]][:3]
+    partner = p in PARTNERS
+    facts = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in (
+        ("Experience", e(p.get("experience", ""))), ("Qualifications", e(", ".join(quals))), ("Office", e(p.get("office", ""))),
+        ("Practice areas", ", ".join(f'<a href="/services/{x["slug"]}/">{e(x["title"])}</a>' for x in svcs))) if v)
+    body = f'''<section class="phero person-hero"><div class="wrap phgrid">
+  <div class="bigph"><img src="/photos/{e(p["photo"])}" alt="{e(p["title"])}" width="320" height="373"></div>
+  <div><p class="eyebrow"><a href="/people/">{'Partner' if partner else 'Team'}</a></p><h1>{e(p["title"])}</h1>
+    <p class="lede">{e(p["role"])}</p><dl class="pfacts">{facts}</dl>
+    <p><a class="btn" href="/contact/?topic={e(p["title"])}">Write to the firm</a></p></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="prose">{md(p["body"])}</div></div></section>
+''' + (f'''<section class="sec alt"><div class="wrap"><h2>Insights by {e(p["title"])}</h2><div class="icards">{"".join(insight_card(m) for m in by)}</div></div></section>''' if by else "") + f'''
+<section class="sec"><div class="wrap"><h2>{'Other partners' if partner else 'Partners'}</h2>
+  <div class="people">{"".join(person_card(x, True) for x in PARTNERS if x is not p)}</div></div></section>'''
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": p["title"], "jobTitle": p["role"],
+          "worksFor": {"@type": "AccountingService", "name": FIRM_TEXT}, "image": f"{SITE}/photos/{p['photo']}"}
+    return page(f"/people/{p['slug']}/", p["title"], f"{p['title']}, {p['role']}, {FIRM_TEXT}. " + plain(p["body"], 200), body,
+                active="/people/", trail=[("People", "/people/"), (p["title"], None)], jsonld=ld, kind="profile")
+
+
+def insights_index():
+    types = sorted({m["type"] for m in INSIGHTS})
+    years = sorted({date_of(m).year for m in INSIGHTS}, reverse=True)
+    used = [s for s in SERVICES if any(s["slug"] in lst(m.get("services")) for m in INSIGHTS)]
+    body = phero("Insights", "Insights", "Notes by the firm on tax, GST, audit, company law and finance: what changed, who it affects and what to do about it. General information, not advice on any particular case.") + f'''
+<section class="sec"><div class="wrap">
+  <form class="filters" role="search" onsubmit="return false">
+    <label><span>Search</span><input type="search" id="iq" placeholder="Search insights"></label>
+    <label><span>Type</span><select id="itype"><option value="">All types</option>{"".join(f"<option>{e(t)}</option>" for t in types)}</select></label>
+    <label><span>Practice area</span><select id="isvc"><option value="">All practice areas</option>{"".join(f'<option value="{s["slug"]}">{e(s["title"])}</option>' for s in used)}</select></label>
+    <label><span>Year</span><select id="iyear"><option value="">All years</option>{"".join(f"<option>{y}</option>" for y in years)}</select></label>
+  </form>
+  <p class="small" id="icount" aria-live="polite">{len(INSIGHTS)} insight{'' if len(INSIGHTS) == 1 else 's'}</p>
+  <div class="icards list" id="ilist">{"".join(insight_card(m) for m in INSIGHTS) or '<p>No insights yet.</p>'}</div>
+  <p class="empty" id="iempty" hidden>Nothing matches. Clear a filter or try other words.</p>
+</div></section>'''
+    return page("/insights/", "Insights", f"Notes on tax, GST, audit, company law and finance from {FIRM_TEXT}.", body,
+                active="/insights/", trail=[("Insights", None)], extra_js=(TOOLS / "insights.js").read_text())
+
+
+def insight_page(m):
+    d = date_of(m)
+    as_of = date_of(m, "updated") if m.get("updated") else d
+    author = PPL.get(m.get("author", ""))
+    svcs = [SVC[x] for x in lst(m.get("services"))]
+    mins = max(1, round(len(plain(m["body"]).split()) / 200))
+    updated = f' · updated <time datetime="{as_of.isoformat()}">{nice(as_of)}</time>' if m.get("updated") else ""
+    more = [x for x in INSIGHTS if x is not m and set(lst(x.get("services"))) & set(lst(m.get("services")))][:3] \
+        or [x for x in INSIGHTS if x is not m][:3]
+    url = f"{SITE}/insights/{m['slug']}/"
+    share = (f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={e(url)}" rel="noopener" target="_blank">LinkedIn</a>'
+             f'<a href="https://wa.me/?text={e(m["title"] + " " + url)}" rel="noopener" target="_blank">WhatsApp</a>'
+             f'<a href="mailto:?subject={e(m["title"])}&amp;body={e(url)}">E-mail</a>'
+             f'<button type="button" class="copylink" data-url="{e(url)}">Copy link</button>')
+    by = f'<a href="/people/{author["slug"]}/">{e(author["title"])}</a>' if author else FIRM
+    body = f'''<article>
+<section class="phero"><div class="wrap narrow">
+  <p class="eyebrow"><a href="/insights/">Insights</a> · {e(m["type"])}</p><h1>{e(m["title"])}</h1>
+  <p class="lede">{e(m["summary"])}</p>
+  <p class="ameta"><time datetime="{d.isoformat()}">{nice(d)}</time>{updated} · {mins} min read · {by}</p>
+</div></section>
+<section class="sec"><div class="wrap narrow prose article">
+{md(m["body"])}
+<p class="disclaimer">This note is general information on the law as it stood on {nice(as_of)}. It is not advice on any particular case. Rules, forms and dates change: check the current position, or <a href="/contact/">write to the firm</a>, before acting on it.</p>
+<div class="share"><span>Share</span>{share}</div>
+{f'<p class="tags">{"".join(f"""<a href="/services/{x["slug"]}/">{e(x["title"])}</a>""" for x in svcs)}</p>' if svcs else ''}
+</div></section>
+</article>
+''' + (f'<section class="sec alt"><div class="wrap"><h2>More insights</h2><div class="icards">{"".join(insight_card(x) for x in more)}</div></div></section>' if more else "")
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": m["title"], "description": m["summary"],
+          "datePublished": d.isoformat(), "dateModified": as_of.isoformat(),
+          "author": {"@type": "Person", "name": author["title"]} if author else {"@type": "Organization", "name": FIRM_TEXT},
+          "publisher": {"@type": "Organization", "name": FIRM_TEXT}, "mainEntityOfPage": url}
+    return page(f"/insights/{m['slug']}/", m["title"], m["summary"], body, active="/insights/",
+                trail=[("Insights", "/insights/"), (m["title"], None)], jsonld=ld, kind="article")
+
+
+def careers_page():
+    cp = parse(CONTENT / "careers.md")
+    intro, secs = sections(cp["body"])
+    blocks = "".join(f'<section class="block"><h2>{e(h)}</h2>{md(b)}</section>' for h, b in secs)
+    offices = sorted({o for m in OPENINGS for o in lst(m["office"])})
+    kinds = sorted({m["kind"] for m in OPENINGS})
+    mail = FIRMF["careers_email"]
+
+    def job(m):
+        subj = f"Application: {m['title']} ({m['office']})"
+        closes = f' · apply by {nice(date_of(m, "closes"))}' if m.get("closes") else ""
+        exp = f" · {e(m['experience'])}" if m.get("experience") else ""
+        return f'''<details class="job" data-office="{e(" ".join(lst(m["office"])))}" data-kind="{e(m["kind"])}" id="{m["slug"]}">
+  <summary><span class="jt"><strong>{e(m["title"])}</strong><em>{e(m["kind"])} · {e(m["office"])}{exp}</em></span><span class="jd">Posted {nice(date_of(m, "posted"))}{closes}</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="prose">{md(m["body"])}
+  <p><a class="btn" href="mailto:{e(mail)}?subject={e(subj)}">Apply by e-mail</a></p>
+  <p class="small">Attach your CV, and say which office you prefer and when you could join.</p></div>
+</details>'''
+    jobs = "".join(job(m) for m in OPENINGS) or '<p class="panel">No positions are open just now. Applications for articleship are welcome at any time.</p>'
+    filt = (f'''<form class="filters" onsubmit="return false"><label><span>Office</span><select id="joffice"><option value="">All offices</option>{"".join(f"<option>{e(o)}</option>" for o in offices)}</select></label>
+<label><span>Type</span><select id="jkind"><option value="">All</option>{"".join(f"<option>{e(k)}</option>" for k in kinds)}</select></label></form>''' if len(OPENINGS) > 2 else "")
+    js = '''
+(function () {
+  var h = location.hash && document.querySelector('details.job' + location.hash); if (h) h.open = true;
+  var o = document.getElementById('joffice'), k = document.getElementById('jkind'); if (!o) return;
+  function f() { document.querySelectorAll('.job').forEach(function (j) {
+    j.hidden = (o.value && (' ' + j.dataset.office + ' ').indexOf(' ' + o.value + ' ') < 0) || (k.value && j.dataset.kind !== k.value); }); }
+  o.onchange = k.onchange = f;
+})();'''
+    body = phero("Careers", "Careers and articleship", inline(plain(intro, 320))) + f'''
+<section class="sec"><div class="wrap withside">
+  <div><h2>Current openings</h2>{filt}<div class="jobs">{jobs}</div>
+    <div class="prose">{blocks}</div></div>
+  <aside class="side"><div class="panel sticky"><h3>How to apply</h3><p>E-mail your CV to <a href="mailto:{e(mail)}">{e(mail)}</a> with the position, or “Articleship”, in the subject, and the office you prefer.</p>
+    <p class="small">The firm charges no fee for an application or an interview and does not recruit through agents who ask candidates for money.</p></div></aside>
+</div></section>'''
+    return page("/careers/", "Careers and articleship", f"Openings and articleship at {FIRM_TEXT}.", body,
+                active="/careers/", trail=[("Careers", None)], extra_js=js)
+
+
+def calendar_rows():
+    rows = []
+    for line in CALENDAR["body"].splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c) != 5 or c[0].lower() == "months" or all(re.fullmatch(r":?-+:?", x) for x in c):
+            continue
+        if not c[1].isdigit():
+            raise SystemExit(f"{CALENDAR['file']}: day '{c[1]}' must be a number ({line.strip()})")
+        rows.append({"m": c[0], "d": int(c[1]), "w": c[2], "l": c[3], "a": c[4]})
+    return rows
+
+
+def calendar_page():
+    rows = calendar_rows()
+    intro = CALENDAR["body"].split("\n|", 1)[0].strip()
+    laws = sorted({r["l"] for r in rows})
+    body = phero("Tools", "Compliance calendar", "Statutory due dates month by month: income tax and TDS, GST, PF and ESI, and company law. Choose a month to see what falls due in it.") + f'''
+<section class="sec"><div class="wrap">
+  <form class="filters" onsubmit="return false">
+    <label><span>Month</span><select id="cmonth"></select></label>
+    <label><span>Law</span><select id="claw"><option value="">All laws</option>{"".join(f"<option>{e(x)}</option>" for x in laws)}</select></label>
+  </form>
+  <div id="cal" class="cal" aria-live="polite"><noscript><p>Turn on JavaScript to see the calendar month by month.</p></noscript></div>
+  <div class="prose small calnote">{md(intro)}<p>Dates as the law stood on {nice(date_of(CALENDAR, "as_of"))}. Extensions announced later are not shown.</p></div>
+</div></section>'''
+    js = "\nvar CAL = " + json.dumps(rows, ensure_ascii=False) + ";\n" + (TOOLS / "calendar.js").read_text()
+    return page("/compliance-calendar/", "Compliance calendar", "Statutory due dates for income tax, TDS, GST, PF, ESI and company law, month by month.",
+                body, trail=[("Compliance calendar", None)], extra_js=js)
+
+
+def contact_page():
+    opts = "".join(f"<option>{e(o)}</option>" for o in [s["title"] for s in SERVICES] + ["Careers / Articleship", "Other"])
+    ho = OFFICES[0]
+    phones = f'<a href="{tel(FIRMF["phone"])}">{e(FIRMF["phone"])}</a>' + (f' · <a href="{tel(FIRMF["phone2"])}">{e(FIRMF["phone2"])}</a>' if FIRMF.get("phone2") else "")
+    body = phero("Contact", "Contact and offices", f"Write to the firm with the form below, or call or visit any of its {len(OFFICES)} offices.") + f'''
+<section class="sec"><div class="wrap two">
+  <div>
+    <h2>Write to the firm</h2>
+    <p>{e(ho["kind"])}: {e(", ".join(x.strip() for x in ho["address"].split(";")))}.</p>
+    <p>{phones}<br><a href="mailto:{e(FIRMF["email"])}">{e(FIRMF["email"])}</a></p>
+    <p class="small">What you send through this form is used only to reply to you; see the <a href="/privacy.html">privacy notice</a>.</p>
+  </div>
+  <form class="contact-form" id="enquiry" novalidate>
+    <div class="form-row">
+      <div class="form-group"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" maxlength="120" autocomplete="name" required></div>
+      <div class="form-group"><label for="f-org">Organisation</label><input id="f-org" name="company" type="text" maxlength="160" autocomplete="organization"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" required></div>
+      <div class="form-group"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+    </div>
+    <div class="form-group"><label for="f-service">Subject</label><select id="f-service" name="topic"><option value="">Select</option>{opts}</select></div>
+    <div class="form-group"><label for="f-msg">Message</label><textarea id="f-msg" name="message" maxlength="4000" rows="6" required></textarea></div>
+    <div class="form-hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
+    <label class="form-consent"><input id="f-consent" type="checkbox" required> I agree that {FIRM} may contact me about this enquiry, as set out in the privacy notice.</label>
+    <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+    <button type="submit" id="f-send" class="btn">Send</button>
+  </form>
+</div></section>
+<section class="sec alt"><div class="wrap"><h2>Offices</h2><div class="offices">{"".join(office_card(o) for o in OFFICES)}</div></div></section>'''
+    js = "\n" + FORM_JS + '''
+(function () {   // ?topic= from a "Write to the firm" button fills the subject, or starts the message
+  var t = new URLSearchParams(location.search).get('topic'), s = document.getElementById('f-service'), m = document.getElementById('f-msg');
+  if (!t) return;
+  var hit = [].some.call(s.options, function (o) { if (o.text === t) { s.value = o.text; return true; } });
+  if (!hit && !m.value) m.value = 'Regarding: ' + t + '\\n\\n';
+})();'''
+    return page("/contact/", "Contact and offices", f"Contact {FIRM_TEXT}: offices in " + ", ".join(o["title"] for o in OFFICES) + ".",
+                body, active="/contact/", trail=[("Contact", None)], extra_js=js)
+
+
+def search_page():
+    body = phero("Search", "Search the site", "Services, sectors, people, insights and openings.") + '''
+<section class="sec"><div class="wrap narrow">
+  <form class="searchbox" role="search" onsubmit="return false"><label for="sq" class="vh">Search</label>
+    <input id="sq" type="search" placeholder="For example: GST, tax audit, CMA data, Pune" autocomplete="off"></form>
+  <p class="small" id="scount" aria-live="polite"></p><ol class="results" id="sresults"></ol>
+  <noscript><p>Search needs JavaScript. The <a href="/services/">services</a>, <a href="/insights/">insights</a> and <a href="/people/">people</a> pages list everything on the site.</p></noscript>
+</div></section>'''
+    return page("/search/", "Search", f"Search the website of {FIRM_TEXT}.", body, trail=[("Search", None)],
+                extra_js="\n" + (TOOLS / "search.js").read_text())
+
+
+def privacy():
+    p = parse(CONTENT / "privacy.md")
+    body = phero("This website", "Privacy notice and disclaimer", f"Last updated {nice(date_of(p, 'updated'))}.") + \
+        f'<section class="sec"><div class="wrap narrow prose">{md(p["body"])}</div></section>'
+    return page("/privacy.html", "Privacy notice and disclaimer", "How the firm uses what you send through its website, and the terms of use of the website.",
+                body, trail=[("Privacy notice and disclaimer", None)])
+
+
+def not_found():
+    body = phero("Page not found", "This page is not here", "It may have moved when the website was rebuilt in December 2026. Search the site, or start from one of these.") + '''
+<section class="sec"><div class="wrap"><ul class="chips big"><li><a href="/services/">Services</a></li><li><a href="/insights/">Insights</a></li>
+<li><a href="/people/">People</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/search/">Search</a></li></ul></div></section>'''
+    return page("/404.html", "Page not found", "Page not found.", body)
+
+
+def search_index():
+    items = [{"t": "About the firm", "u": "/about/", "k": "Page", "x": plain(FIRMF["body"], 1500)},
+             {"t": "Compliance calendar", "u": "/compliance-calendar/", "k": "Tool",
+              "x": "due dates " + " ".join(r["w"] + " " + r["l"] for r in calendar_rows())},
+             {"t": "Careers and articleship", "u": "/careers/", "k": "Page",
+              "x": "jobs articleship " + " ".join(m["title"] + " " + m["office"] for m in OPENINGS)},
+             {"t": "Contact and offices", "u": "/contact/", "k": "Page", "x": " ".join(o["title"] + " " + o["address"] for o in OFFICES)}]
+    items += [{"t": s["title"], "u": f"/services/{s['slug']}/", "k": "Service", "x": s["summary"] + " " + plain(s["body"], 4000)} for s in SERVICES]
+    items += [{"t": s["title"], "u": f"/sectors/{s['slug']}/", "k": "Sector", "x": s["summary"] + " " + plain(s["body"], 2000)} for s in SECTORS]
+    items += [{"t": p["title"], "u": f"/people/{p['slug']}/", "k": "Person", "x": p["role"] + " " + plain(p["body"], 1000)} for p in PEOPLE]
+    items += [{"t": m["title"], "u": f"/insights/{m['slug']}/", "k": m["type"], "x": m["summary"] + " " + plain(m["body"], 4000)} for m in INSIGHTS]
+    items += [{"t": m["title"], "u": f"/careers/#{m['slug']}", "k": "Opening", "x": m["kind"] + " " + m["office"] + " " + plain(m["body"], 600)} for m in OPENINGS]
+    return json.dumps(items, ensure_ascii=False, separators=(",", ":"))
+
+
+def sitemap(paths):
+    urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in paths if p not in ("/404.html", "/search/"))
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
+
+
+# ------------------------------------------------------------------------------------------------ build
+
+REG = registration()
+CSS = (TOOLS / "site.css").read_text()
+JS = (TOOLS / "site.js").read_text()
+FORM_JS = (TOOLS / "form.js").read_text()
+GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search")
+
+
+def build(out):
+    check_refs()
+    pages = {"/": home(), "/about/": about(), "/services/": services_index(), "/sectors/": sectors_index(),
+             "/people/": people_index(), "/insights/": insights_index(), "/careers/": careers_page(),
+             "/compliance-calendar/": calendar_page(), "/contact/": contact_page(), "/search/": search_page(),
+             "/privacy.html": privacy(), "/404.html": not_found()}
+    pages.update({f"/services/{s['slug']}/": service_page(s) for s in SERVICES})
+    pages.update({f"/sectors/{s['slug']}/": sector_page(s) for s in SECTORS})
+    pages.update({f"/people/{p['slug']}/": person_page(p) for p in PEOPLE})
+    pages.update({f"/insights/{m['slug']}/": insight_page(m) for m in INSIGHTS})
+    files = {("index.html" if p == "/" else p.strip("/") + "/index.html" if p.endswith("/") else p.lstrip("/")): h for p, h in pages.items()}
+    files["search-index.json"] = search_index()
+    files["sitemap.xml"] = sitemap(pages)
+    files["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n"
+    for rel, text in files.items():
+        f = out / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text, encoding="utf-8")
+    return files
+
+
+def main():
+    if "--check" in sys.argv:
+        with tempfile.TemporaryDirectory() as t:
+            files = build(pathlib.Path(t))
+            stale = [r for r, text in files.items() if not (PUB / r).exists() or (PUB / r).read_text(encoding="utf-8") != text]
+            extra = [str(p.relative_to(PUB)) for d in GENERATED_DIRS if (PUB / d).exists()
+                     for p in (PUB / d).rglob("*") if p.is_file() and str(p.relative_to(PUB)) not in files]
+            if stale or extra:
+                print("public/ is out of date: run python3 tools/build.py and commit. Differs:", *(stale + extra)[:20], sep="\n  ")
+                sys.exit(1)
+            print(f"public/ is up to date ({len(files)} files)")
+            return
+    for d in GENERATED_DIRS:                 # pages of content that was removed disappear
+        shutil.rmtree(PUB / d, ignore_errors=True)
+    files = build(PUB)
+    print(f"built {len(files)} files: {len(SERVICES)} services, {len(SECTORS)} sectors, {len(PEOPLE)} people, "
+          f"{len(INSIGHTS)} insights, {len(OPENINGS)} openings")
 
 
 if __name__ == "__main__":
-    (PUB / "index.html").write_text(index())
-    (PUB / "privacy.html").write_text(privacy())
-    print("built public/index.html and public/privacy.html")
+    main()

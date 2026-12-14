@@ -4,8 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>G A R P &amp; Associates · Chartered Accountants</title>
-<meta name="description" content="G A R P &amp; Associates, Chartered Accountants, established 2013: audit and assurance, tax, CFO services, MIS, funding and credit advisory, outsourced accounting and corporate services. Offices in Greater Noida, New Delhi, Pune, Agra and Indore.">
+<meta name="description" content="A firm of Chartered Accountants with six partners and more than fifty professionals, providing audit and assurance, taxation, CFO and MIS services, funding and credit documentation, outsourced accounting and corporate services from offices in Greater Noida, New Delhi, Pune, Agra and Indore.">
 <link rel="canonical" href="https://www.garp.co.in/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="G A R P &amp; Associates · Chartered Accountants">
+<meta property="og:description" content="A firm of Chartered Accountants with six partners and more than fifty professionals, providing audit and assurance, taxation, CFO and MIS services, funding and credit documentation, outsourced accounting and corporate services from offices in Greater Noida, New Delhi, Pune, Agra and Indore.">
+<meta property="og:url" content="https://www.garp.co.in/">
+<meta name="theme-color" content="#12355b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -38,11 +43,22 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 20px; }
 .firm { font: 600 1.05rem/1.2 var(--sans); color: var(--ink); text-decoration: none; }
 .firm span { display: block; font-weight: 400; font-size: .78rem; color: var(--mute); }
-.top ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; align-items: center; }
-.top li a { display: block; padding: 8px 12px; font-size: .92rem; color: var(--ink2); text-decoration: none; border-radius: 6px; }
-.top li a:hover { background: var(--tint); color: var(--navy); }
-.top li a.cta { background: var(--navy); color: #fff; margin-left: 6px; }
-.top li a.cta:hover { background: var(--navy2); }
+.mainnav { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; align-items: center; }
+.mainnav > li { position: relative; }
+.mainnav > li > a { display: block; padding: 8px 12px; font-size: .92rem; color: var(--ink2); text-decoration: none; border-radius: 6px; }
+.mainnav > li > a:hover, .mainnav > li > a[aria-current] { background: var(--tint); color: var(--navy); }
+.mainnav > li > a[aria-current] { font-weight: 600; }
+.mainnav a.cta { background: var(--navy); color: #fff; margin-left: 6px; }
+.mainnav a.cta:hover, .mainnav a.cta[aria-current] { background: var(--navy2); color: #fff; }
+.navsearch { display: flex !important; align-items: center; gap: 6px; }
+.navsearch span { position: absolute; left: -9999px; }
+/* the services menu: opens on hover and on keyboard focus */
+.menu { display: none; position: absolute; top: 100%; left: 0; min-width: 270px; list-style: none; margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(12,37,65,.12); }
+.has-menu:hover .menu, .has-menu:focus-within .menu { display: block; }
+.menu a { display: block; padding: 8px 12px; border-radius: 6px; color: var(--ink2); text-decoration: none; font-size: .92rem; }
+.menu a:hover { background: var(--tint); color: var(--navy); }
+.menu-all { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+.menu-all a { font-weight: 600; color: var(--navy); }
 .navt, .burger { display: none; }
 
 /* buttons */
@@ -112,7 +128,7 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
 .pi .areas { margin: 0; color: var(--ink2); font-size: .88rem; line-height: 1.55; }
 
 /* offices */
-.offices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.offices { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
 .office { border-top: 3px solid var(--navy); padding-top: 16px; font-size: .9rem; color: var(--ink2); }
 .office h4 { font: 600 1.15rem/1.2 var(--serif); color: var(--navy2); }
 .otype { margin: 0 0 6px; font: 600 .7rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
@@ -133,7 +149,7 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
 /* footer */
 .foot { background: var(--navy2); color: #c9d4e0; padding: 56px 0 28px; font-size: .9rem; }
 .foot a { color: #fff; }
-.fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.fgrid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
 .ffirm { font: 600 1.05rem/1.3 var(--sans); color: #fff; margin-top: 0; }
 .fh { font: 600 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #8fa3ba; margin-top: 0; }
 /* ICAI's CA India logo: always on white, never recoloured, rotated, cropped or stretched */
@@ -166,9 +182,12 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
   .burger { display: block; width: 40px; height: 40px; cursor: pointer; position: relative; }
   .burger span, .burger span::before, .burger span::after { position: absolute; left: 9px; width: 22px; height: 2px; background: var(--ink); content: ""; }
   .burger span { top: 19px; } .burger span::before { top: -7px; left: 0; } .burger span::after { top: 7px; left: 0; }
-  .top ul { display: none; position: absolute; left: 0; right: 0; top: 66px; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 8px 20px 16px; }
-  .navt:checked ~ ul { display: flex; }
-  .top li a.cta { margin: 8px 0 0; text-align: center; }
+  .top nav { display: none; position: absolute; left: 0; right: 0; top: 66px; background: #fff; border-bottom: 1px solid var(--line); max-height: calc(100vh - 66px); overflow: auto; }
+  .navt:checked ~ nav { display: block; }
+  .mainnav { flex-direction: column; align-items: stretch; padding: 8px 20px 16px; }
+  .menu { display: block; position: static; box-shadow: none; border: 0; padding: 0 0 0 14px; min-width: 0; }
+  .navsearch span { position: static; }
+  .mainnav a.cta { margin: 8px 0 0; text-align: center; }
 }
 @media (max-width: 640px) {
   .hero { padding-top: 56px; }
@@ -182,288 +201,239 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
   .form-row { grid-template-columns: 1fr; }
   .fgrid { grid-template-columns: 1fr; gap: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chev { transition: none; } }
+/* ---- multi-page site (2026-12-14) ---- */
+.vh { position: absolute; left: -9999px; }
+.crumbs { border-bottom: 1px solid var(--line); background: #fff; font-size: .82rem; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 10px 0; color: var(--mute); }
+.crumbs li + li::before { content: "/"; margin-right: 6px; color: #b6c0cb; }
+.crumbs a { color: var(--mute); text-decoration: none; } .crumbs a:hover { color: var(--navy); text-decoration: underline; }
+.phero { background: linear-gradient(180deg, var(--tint), #fff); border-bottom: 1px solid var(--line); padding: 56px 0 48px; }
+.phero h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); max-width: 900px; }
+.phero .eyebrow a { color: var(--mute); }
+.narrow { max-width: 780px; }
+.ameta { color: var(--mute); font-size: .9rem; margin: 18px 0 0; }
+.sechead { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; }
+.sechead h2 { margin: 0; }
+.textlink { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .93rem; text-decoration: none; white-space: nowrap; }
+.textlink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.btn.full { display: block; text-align: center; margin-top: 18px; }
+.btn.light { background: #fff; color: var(--navy2); border-color: #fff; } .btn.light:hover { background: var(--tint); }
+.scards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.scard, .seccard { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px; text-decoration: none; color: var(--ink2); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.scard:hover, .seccard:hover { border-color: var(--navy); box-shadow: 0 8px 24px rgba(12,37,65,.08); transform: translateY(-2px); }
+.scard h3, .seccard h3 { margin: 12px 0 8px; } .scard p, .seccard p { margin: 0 0 14px; font-size: .92rem; flex: 1; }
+.sico { color: var(--navy); display: inline-flex; width: 48px; height: 48px; border-radius: 10px; background: var(--tint); align-items: center; justify-content: center; }
+.scard .more { display: inline-flex; align-items: center; gap: 6px; color: var(--navy); font-weight: 600; font-size: .88rem; }
+.seccards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.seccard svg { color: var(--navy); } .seccard p { margin: 0; font-size: .88rem; color: var(--mute); }
+.srows { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.srow { display: grid; grid-template-columns: 64px 1fr; gap: 22px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.srow h2 { font-size: 1.5rem; margin-bottom: 6px; } .srow h2 a { color: var(--navy2); text-decoration: none; } .srow h2 a:hover { text-decoration: underline; }
+.srow > div > p { color: var(--ink2); margin: 0 0 14px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.chips a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; color: var(--ink2); text-decoration: none; background: #fff; }
+.chips a:hover { border-color: var(--navy); color: var(--navy); }
+.chips.big a { padding: 10px 16px; font-size: .95rem; }
+.withside { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
+.side { display: grid; gap: 20px; } .sticky { position: sticky; top: 86px; }
+.side h3 { font-size: 1rem; margin-top: 18px; } .side h3:first-child { margin-top: 0; }
+.toc { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+.toc li { border-left: 2px solid var(--line); } .toc a { display: block; padding: 5px 12px; color: var(--ink2); text-decoration: none; }
+.toc a:hover { border-left: 2px solid var(--navy); margin-left: -2px; color: var(--navy); }
+.prose.lead p { font-size: 1.06rem; }
+.prose ul, .prose ol { padding-left: 20px; } .prose li { margin: 5px 0; }
+.prose h2 { margin-top: 1.6em; } .prose h3 { margin-top: 1.5em; }
+.prose blockquote { margin: 1.4em 0; padding: 4px 20px; border-left: 3px solid var(--navy); background: var(--tint); }
+.tablewrap { overflow-x: auto; margin: 1.2em 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+.prose th { background: var(--tint); font-weight: 600; color: var(--ink); }
+.subs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sub { border: 1px solid var(--line); border-radius: 10px; padding: 22px; scroll-margin-top: 90px; }
+.sub h3 { margin-bottom: 8px; } .sub ul { margin: 0; padding-left: 18px; color: var(--ink2); font-size: .92rem; } .sub li { margin: 4px 0; }
+.sub p { color: var(--ink2); font-size: .92rem; margin: 0 0 8px; }
+.block { margin-top: 56px; scroll-margin-top: 90px; }
+.faq { border-bottom: 1px solid var(--line); } .faq:first-of-type { border-top: 1px solid var(--line); }
+.faq summary { list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 16px 4px; cursor: pointer; font-weight: 600; color: var(--ink); }
+.faq summary::-webkit-details-marker { display: none; } .faq[open] .chev { transform: rotate(-135deg); }
+.faq .prose { padding: 0 4px 12px; }
+.contacts { display: grid; gap: 10px; }
+a.person { text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+a.person:hover { border-color: var(--navy); box-shadow: 0 8px 24px rgba(12,37,65,.08); }
+.pi strong { display: block; font: 600 1.02rem/1.3 var(--sans); color: var(--ink); margin-bottom: 2px; }
+.pi .role, .pi .yrs { display: block; }
+.person.small { grid-template-columns: 56px 1fr; gap: 12px; padding: 10px; align-items: center; }
+.person.small .pi strong { font-size: .92rem; } .person.small .role { font-size: .8rem; }
+.phgrid { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start; }
+.bigph { border-radius: 10px; overflow: hidden; background: #e9eef3; aspect-ratio: 6 / 7; }
+.bigph img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.pfacts { display: grid; grid-template-columns: 140px 1fr; gap: 8px 18px; margin: 22px 0; font-size: .94rem; }
+.pfacts dt, .glance dt { color: var(--mute); } .pfacts dd, .glance dd { margin: 0; color: var(--ink); }
+.glance { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; } .glance dd { font-weight: 600; text-align: right; }
+.icards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.icard { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; }
+.icard h3 { font-size: 1.12rem; margin: 10px 0 8px; } .icard h3 a { color: var(--navy2); text-decoration: none; } .icard h3 a:hover { text-decoration: underline; }
+.icard p { margin: 0; font-size: .9rem; color: var(--ink2); }
+.icard .imeta { display: flex; gap: 10px; align-items: center; font-size: .8rem; color: var(--mute); }
+.itype { display: inline-block; padding: 3px 8px; border-radius: 4px; background: var(--tint); color: var(--navy); font-weight: 600; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+.icard[hidden] { display: none; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; padding: 16px; background: var(--tint); border: 1px solid var(--line); border-radius: 10px; }
+.filters label { display: grid; gap: 4px; font-size: .78rem; color: var(--mute); font-weight: 500; flex: 1 1 180px; }
+.filters input, .filters select { font: 400 .95rem/1.3 var(--sans); padding: 9px 10px; border: 1px solid #c8d1db; border-radius: 6px; background: #fff; color: var(--ink); }
+.empty { padding: 30px; text-align: center; color: var(--mute); }
+.article { font-size: 1.04rem; }
+.disclaimer { margin-top: 40px; padding: 16px 18px; background: var(--tint); border-radius: 8px; font-size: .88rem !important; }
+.share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 24px 0 8px; font-size: .88rem; }
+.share span { color: var(--mute); margin-right: 4px; }
+.share a, .share button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink2); background: #fff; font: inherit; cursor: pointer; }
+.share a:hover, .share button:hover { border-color: var(--navy); color: var(--navy); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; } .tags a { font-size: .82rem; padding: 4px 10px; background: var(--tint); border-radius: 4px; text-decoration: none; }
+.band { background: var(--navy2); color: #d5dee8; }
+.band h2 { color: #fff; margin-top: 12px; } .band svg { color: #9fb6cf; }
+.bandgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.office h3 { font-size: 1.15rem; margin: 0 0 6px; }
+.maplink { display: inline-flex; align-items: center; gap: 4px; font-size: .85rem; font-weight: 600; text-decoration: none; }
+.jobs { display: grid; gap: 10px; margin-bottom: 40px; }
+.job { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.job summary { list-style: none; display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 18px 20px; cursor: pointer; }
+.job summary::-webkit-details-marker { display: none; } .job[open] .chev { transform: rotate(-135deg); }
+.jt strong { display: block; font: 600 1.08rem/1.3 var(--serif); color: var(--navy2); } .jt em { font-style: normal; color: var(--mute); font-size: .88rem; }
+.jd { font-size: .8rem; color: var(--mute); } .job > .prose { padding: 0 20px 20px; max-width: none; }
+.job[hidden] { display: none; }
+.cal { min-height: 200px; }
+.calhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; } .calhead h2 { margin: 0; }
+.callist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.callist li { display: grid; grid-template-columns: 70px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.callist li.past { opacity: .55; }
+.cday { text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 6px 0; font-size: .72rem; text-transform: uppercase; color: var(--mute); letter-spacing: .06em; }
+.cday b { display: block; font: 600 1.5rem/1.1 var(--serif); color: var(--navy); letter-spacing: 0; }
+.cw strong { display: block; color: var(--ink); font-weight: 600; } .cw em { font-style: normal; font-size: .86rem; color: var(--mute); }
+.claw { color: var(--navy); font-weight: 600; }
+.calnote { margin-top: 28px; }
+.searchbox input { width: 100%; font: 400 1.15rem/1.3 var(--sans); padding: 16px 18px; border: 1px solid #c8d1db; border-radius: 10px; }
+.searchbox input:focus { outline: 2px solid var(--navy); border-color: var(--navy); }
+.results { list-style: none; padding: 0; margin: 10px 0 0; }
+.results li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.results a { font: 600 1.12rem/1.3 var(--serif); color: var(--navy2); } .results p { margin: 6px 0 0; font-size: .9rem; color: var(--ink2); }
+.rk { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); margin-bottom: 4px; }
+.flist { list-style: none; margin: 0; padding: 0; } .flist li { margin: 0 0 6px; } .flist a { text-decoration: none; } .flist a:hover { text-decoration: underline; }
+@media (max-width: 1000px) {
+  .seccards, .icards { grid-template-columns: 1fr 1fr; }
+  .withside { grid-template-columns: 1fr; gap: 32px; } .sticky { position: static; }
+  .fgrid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .seccards, .icards, .subs, .bandgrid { grid-template-columns: 1fr; }
+  .phgrid { grid-template-columns: 1fr; } .bigph { max-width: 200px; }
+  .pfacts { grid-template-columns: 1fr; gap: 2px; } .pfacts dd { margin-bottom: 10px; }
+  .sechead { flex-direction: column; align-items: flex-start; }
+  .srow { grid-template-columns: 1fr; gap: 10px; }
+  .job summary { grid-template-columns: 1fr auto; } .jd { grid-column: 1; }
+  .phero { padding: 40px 0 32px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chev, .scard, .seccard { transition: none; } .scard:hover, .seccard:hover { transform: none; } }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AccountingService", "name": "G A R P & Associates", "url": "https://www.garp.co.in/", "email": "office@garp.co.in", "telephone": "+91 89548 41762", "foundingDate": "2013", "address": {"@type": "PostalAddress", "streetAddress": "320/TF, C-1, Alpha-1 Krishna Apra Plaza,HDFC Bank, Greater Noida,Gautam Budh Nagar – 201308", "addressCountry": "IN"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top" id="top">
+<header class="top">
   <div class="wrap bar">
     <a class="firm" href="/">G A R P &amp; Associates<span>Chartered Accountants</span></a>
-    <nav aria-label="Main">
-      <input type="checkbox" id="navt" class="navt" aria-label="Menu"><label for="navt" class="burger" aria-hidden="true"><span></span></label>
-      <ul>
-        <li><a href="/#about">About</a></li><li><a href="/#services">Services</a></li><li><a href="/#sectors">Sectors</a></li>
-        <li><a href="/#people">People</a></li><li><a href="/#offices">Offices</a></li><li><a href="/#careers">Careers</a></li>
-        <li><a class="cta" href="/#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <input type="checkbox" id="navt" class="navt" aria-label="Menu"><label for="navt" class="burger" aria-hidden="true"><span></span></label>
+    <nav aria-label="Main"><ul class="mainnav"><li><a href="/about/">About</a></li><li class="has-menu"><a href="/services/">Services</a><ul class="menu"><li><a href="/services/audit/">Audit &amp; Assurance</a></li><li><a href="/services/tax/">Direct &amp; Indirect Tax</a></li><li><a href="/services/cfo/">CFO Services</a></li><li><a href="/services/mis/">MIS &amp; Financial Reporting</a></li><li><a href="/services/funding/">Funding &amp; Credit Documentation</a></li><li><a href="/services/accounting/">Outsourced Accounting &amp; Payroll</a></li><li><a href="/services/corporate/">Corporate Law &amp; Secretarial</a></li><li class="menu-all"><a href="/services/">All services</a></li></ul></li><li><a href="/sectors/">Sectors</a></li><li><a href="/insights/">Insights</a></li><li><a href="/people/">People</a></li><li><a href="/careers/">Careers</a></li>
+      <li><a class="navsearch" href="/search/" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a></li>
+      <li><a class="cta" href="/contact/">Contact</a></li></ul></nav>
   </div>
 </header>
-
 <main id="main">
+
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">Chartered Accountants · established 2013</p>
     <h1>G A R P &amp; Associates</h1>
-    <p class="lede">A firm of Chartered Accountants with six partners and more than fifty professionals, providing audit and assurance, taxation, CFO and MIS services, funding and credit advisory, outsourced accounting and corporate services from offices in Greater Noida, New Delhi, Pune, Agra and Indore.</p>
-    <p class="btns"><a class="btn" href="#services">Services</a><a class="btn ghost" href="#contact">Contact the firm</a></p>
+    <p class="lede">A firm of Chartered Accountants with six partners and more than fifty professionals, providing audit and assurance, taxation, CFO and MIS services, funding and credit documentation, outsourced accounting and corporate services from offices in Greater Noida, New Delhi, Pune, Agra and Indore.</p>
+    <p class="btns"><a class="btn" href="/services/">Services</a><a class="btn ghost" href="/contact/">Contact the firm</a></p>
   </div>
   <div class="wrap facts"><div class="fact"><b>2013</b><span>Year of establishment</span></div><div class="fact"><b>6</b><span>Partners</span></div><div class="fact"><b>50+</b><span>Professionals</span></div><div class="fact"><b>5</b><span>Offices</span></div></div>
   <p class="wrap reg">Peer reviewed by the Peer Review Board of ICAI, certificate No. 026135 (review period 2022–2025), valid until 31 May 2029</p>
 </section>
 
-<section id="about" class="sec">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">About the firm</p>
-      <h2>Partner-led practice since 2013</h2>
-      <p>G A R P &amp; Associates was established in 2013. The firm serves companies, public sector undertakings, banks, firms and individuals, from multinational subsidiaries to owner-managed businesses.</p>
-      <p>Each engagement is led by one of the six partners, who remains responsible for it from planning to sign-off, with a team drawn from audit, tax, finance, company law and advisory.</p>
-      <p>The team works with the accounting and ERP systems clients use, including Tally, SAP, Zoho, QuickBooks and Oracle.</p>
-    </div>
-    <div class="panel">
-      <h3>Post-qualification certifications held by the team</h3>
-      <ul class="ticks"><li>Forensic Accounting &amp; Fraud Detection (ICAI)</li><li>Diploma in IFRS (ICAI)</li><li>Diploma in Information System Audit (ICAI)</li><li>Certificate in Concurrent Audit of Banks (ICAI)</li><li>Certificate in Forex &amp; Treasury Management (ICAI)</li><li>Certificate in Public Finance &amp; Government Accounting (ICAI)</li><li>Certificate in Anti-Money Laundering (ICAI)</li></ul>
-    </div>
-  </div>
-</section>
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><p class="eyebrow">Services</p><h2>Practice areas</h2></div><a class="textlink" href="/services/">All services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="scards"><a class="scard" href="/services/audit/"><span class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Audit &amp; Assurance</h3><p>Statutory, internal, operational, compliance, bank and forensic audits, and tax audit.</p><span class="more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/services/tax/"><span class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><h3>Direct &amp; Indirect Tax</h3><p>Income tax, GST, TDS and TCS, transfer pricing and international tax: compliance, advice and representation.</p><span class="more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/services/cfo/"><span class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>CFO Services</h3><p>Planning, cash flow, reporting and cost work for companies without a full-time finance head.</p><span class="more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/services/mis/"><span class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M7 14l3-3 3 2 4-5"/></svg></span><h3>MIS &amp; Financial Reporting</h3><p>Management information built from the books, the ERP and the banks: dashboards, variance analysis, profitability and alerts.</p><span class="more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/services/funding/"><span class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg></span><h3>Funding &amp; Credit Documentation</h3><p>The projections, CMA data, project reports and analysis a business needs when it applies for credit, a rating, guarantees or capital.</p><span class="more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/services/accounting/"><span class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/></svg></span><h3>Outsourced Accounting &amp; Payroll</h3><p>Bookkeeping, payroll, payables and receivables, reconciliations and financial statements, month after month.</p><span class="more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="scard" href="/services/corporate/"><span class="sico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M3 21h18"/></svg></span><h3>Corporate Law &amp; Secretarial</h3><p>Company and LLP law, secretarial compliance, agreements, MSME matters and restructuring.</p><span class="more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+</div></section>
 
-<section id="services" class="sec alt">
-  <div class="wrap">
-    <p class="eyebrow">Services</p>
-    <h2>Seven practice areas</h2>
-    <p class="intro">Open a practice area to see the services within it.</p>
-    <div class="practices">
-      <details class="practice" id="audit" open>
-        <summary><span class="pn">01</span><span class="pt"><strong>Audit &amp; Assurance</strong><em>Statutory, internal, operational, compliance and forensic audits, and tax audit.</em></span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="svcs">
-          <div class="svc"><h4>Statutory Audit</h4><ul><li>Audit of financial statements under the Companies Act</li><li>Assessment of internal financial controls and going concern</li><li>Compliance with Ind AS / IGAAP</li><li>Reporting to shareholders and regulators</li><li>Tax audit under the Income-tax Act, 2025</li></ul></div>
-          <div class="svc"><h4>Internal Audit</h4><ul><li>Evaluation of governance and risk management</li><li>Review of operational effectiveness and efficiency</li><li>Fraud prevention and detection procedures</li><li>Reliability of financial reporting</li><li>Recommendations for process improvement</li></ul></div>
-          <div class="svc"><h4>Operational Audit</h4><ul><li>Review of business processes and systems</li><li>Resource utilisation and cost-efficiency analysis</li><li>Bottlenecks and operational waste</li><li>Policy and procedure compliance</li><li>Improvement plan with priority actions</li></ul></div>
-          <div class="svc"><h4>Compliance Audit</h4><ul><li>Adherence to statutory and regulatory requirements</li><li>Review of internal policies and procedures</li><li>IT systems and financial records compliance</li><li>Sector-specific regulatory mapping</li><li>Gap reports with corrective actions</li></ul></div>
-          <div class="svc"><h4>Bank &amp; PSU Audits</h4><ul><li>Statutory branch audits</li><li>Concurrent audit of banks</li><li>Stock and receivables audits</li><li>Audits of public sector undertakings and government entities</li><li>Revenue and special audits</li></ul></div>
-          <div class="svc"><h4>Forensic Audit</h4><ul><li>Investigation of financial irregularities</li><li>Asset tracing and fund-flow reconstruction</li><li>Transaction trail analysis and evidence</li><li>Reports for legal proceedings</li><li>Fraud risk assessment</li></ul></div>
-        </div>
-      </details>
-      <details class="practice" id="tax">
-        <summary><span class="pn">02</span><span class="pt"><strong>Tax &amp; Compliance</strong><em>Income tax, GST, TDS / TCS, transfer pricing and international tax, with representation.</em></span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="svcs">
-          <div class="svc"><h4>Income Tax Compliance</h4><ul><li>Returns in all ITR forms</li><li>Advance tax computation and Tax Year 2026-27 planning</li><li>Tax audit under the Income-tax Act, 2025</li><li>Rectification and revision applications</li></ul></div>
-          <div class="svc"><h4>Assessments, Appeals &amp; Litigation</h4><ul><li>Representation in assessment, scrutiny and demand proceedings</li><li>Appeals before CIT(A) and ITAT</li><li>GST appellate authorities</li><li>Support to counsel before the High Court</li><li>NCLT filings and insolvency matters</li></ul></div>
-          <div class="svc"><h4>GST Compliance</h4><ul><li>GSTR-1, 3B, 9 and 9C</li><li>Registration, amendment and cancellation</li><li>Input tax credit reconciliation (GSTR-2A / 2B)</li><li>Departmental audits and assessments</li><li>Notices, demands and GST litigation</li></ul></div>
-          <div class="svc"><h4>TDS / TCS Compliance</h4><ul><li>Deduction and deposit under sections 392 and 393 (Income-tax Act, 2025)</li><li>Quarterly statements in Forms 138, 140 and 141</li><li>Nil-deduction declarations in Form 121</li><li>TDS on salary, rent, professional fees and property</li><li>Reconciliation and correction of defaults</li></ul></div>
-          <div class="svc"><h4>Transfer Pricing</h4><ul><li>Transfer pricing policy and documentation</li><li>Benchmarking of related-party transactions</li><li>Form 3CEB</li><li>Representation before the TPO and dispute resolution</li></ul></div>
-          <div class="svc"><h4>International Tax</h4><ul><li>DTAA interpretation and treaty benefits</li><li>Withholding tax on cross-border payments</li><li>FEMA / RBI compliance on remittances</li><li>Permanent establishment risk</li><li>BEPS and Pillar Two impact</li></ul></div>
-          <div class="svc"><h4>Tax Advisory</h4><ul><li>Income tax planning</li><li>GST implications of transactions</li><li>Tax due diligence for M&amp;A</li><li>Deductions, exemptions and incentives</li><li>Advance ruling applications and opinions</li></ul></div>
-        </div>
-      </details>
-      <details class="practice" id="cfo">
-        <summary><span class="pn">03</span><span class="pt"><strong>CFO Services</strong><em>Planning, cash flow, reporting and cost work for companies without a full finance team.</em></span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="svcs">
-          <div class="svc"><h4>Strategic Financial Planning</h4><ul><li>Financial goals and roadmap</li><li>Business plans with projections</li><li>Scenario models: best, base and downside</li><li>Board and investor presentations</li></ul></div>
-          <div class="svc"><h4>Cash Flow Management</h4><ul><li>Rolling 13-week cash flow forecast</li><li>Working capital cycle (DSO, DPO, DIO)</li><li>Liquidity and surplus deployment</li><li>Inter-company fund flows and treasury</li></ul></div>
-          <div class="svc"><h4>Financial Reporting</h4><ul><li>Monthly and quarterly management accounts</li><li>Budget against actual, with commentary</li><li>KPI dashboards</li><li>Ind AS / IFRS financial statements</li></ul></div>
-          <div class="svc"><h4>Lender Reporting &amp; Fundraising Documents</h4><ul><li>CMA data and project reports</li><li>Proposals for working capital and term loan limits</li><li>Financial information for credit rating</li><li>Documentation and due diligence for equity and debt</li></ul></div>
-          <div class="svc"><h4>Cost Optimisation</h4><ul><li>Review of cost structures</li><li>Benchmarking of spend against industry peers</li><li>Process inefficiencies and cost leakages</li><li>Procurement and vendor terms</li></ul></div>
-          <div class="svc"><h4>Business Planning</h4><ul><li>Annual budgets and forecasts</li><li>Financial advice on mergers, acquisitions and restructuring</li><li>Make-or-buy and capital expenditure appraisal</li><li>ERP selection and finance function design</li></ul></div>
-        </div>
-      </details>
-      <details class="practice" id="mis">
-        <summary><span class="pn">04</span><span class="pt"><strong>MIS &amp; Financial Reporting</strong><em>Management information built from the books, ERP and banks: Tally, SAP, Zoho, QuickBooks, Oracle.</em></span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="svcs">
-          <div class="svc"><h4>Executive Dashboard</h4><ul><li>Revenue, EBITDA and net margin in one view</li><li>Month-on-month and year-on-year variance</li><li>Key indicators against goals</li><li>Drill-down by unit, region or product</li></ul></div>
-          <div class="svc"><h4>P&amp;L Variance &amp; Forecasting</h4><ul><li>Actual against budget and prior year</li><li>Fixed, variable and semi-variable costs</li><li>Contribution and gross profit analysis</li><li>Explanations of material variances</li></ul></div>
-          <div class="svc"><h4>Cash Flow &amp; Treasury</h4><ul><li>Actual against projected cash flow</li><li>DSO, DPO and DIO tracking</li><li>Bank positions across accounts</li><li>Cash gap forecasts and alerts</li></ul></div>
-          <div class="svc"><h4>Working Capital &amp; Exposure</h4><ul><li>Debtor ageing and collection priorities</li><li>Creditor ageing and payment cycles</li><li>Fast, slow and non-moving stock</li><li>Customer and vendor concentration</li></ul></div>
-          <div class="svc"><h4>Profitability &amp; Segments</h4><ul><li>Margins by product, project and customer</li><li>Overhead allocation and cost-to-serve</li><li>Break-even and sensitivity</li><li>Loss-making segments and their causes</li></ul></div>
-          <div class="svc"><h4>Alerts &amp; Ratios</h4><ul><li>Rule-based alerts on cash, debtors and costs</li><li>Unusual expense patterns</li><li>Liquidity, leverage, efficiency and return ratios</li><li>Commentary with each report</li></ul></div>
-        </div>
-      </details>
-      <details class="practice" id="funding">
-        <summary><span class="pn">05</span><span class="pt"><strong>Funding &amp; Credit Advisory</strong><em>The analysis, projections and documents a business needs when it seeks credit, guarantees or capital.</em></span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="svcs">
-          <div class="svc"><h4>Credit Proposals &amp; Project Reports</h4><ul><li>Assessment of working capital needs (CC, OD, bill discounting)</li><li>Term loan proposals for capex and expansion</li><li>Eligibility and documents for MSME credit schemes</li><li>CMA data, project reports and TEV studies</li></ul></div>
-          <div class="svc"><h4>Credit Rating</h4><ul><li>Preparation for a first rating (CRISIL, CARE, ICRA, Acuité)</li><li>Financial and operational review before rating reviews</li><li>Review of credit bureau reports</li><li>Information for rating surveillance</li></ul></div>
-          <div class="svc"><h4>Guarantees, LCs &amp; Surety Bonds</h4><ul><li>Requirements for bid, performance and advance payment bonds</li><li>Financial and performance bank guarantees</li><li>Letters of credit for imports and exports; SBLC</li><li>Proposals for BG / LC limits</li></ul></div>
-          <div class="svc"><h4>Trade Finance &amp; Receivables</h4><ul><li>Domestic and export invoice factoring</li><li>Supply chain and reverse factoring</li><li>Bill discounting</li><li>TReDS registration and onboarding</li></ul></div>
-          <div class="svc"><h4>Equity &amp; Valuation</h4><ul><li>Information memorandum and investor presentation</li><li>Valuation reports</li><li>ESOP scheme design</li><li>Dilution and shareholding planning</li></ul></div>
-        </div>
-      </details>
-      <details class="practice" id="accounting">
-        <summary><span class="pn">06</span><span class="pt"><strong>Outsourced Accounting</strong><em>Bookkeeping, payroll, payables and receivables, reconciliations and statements.</em></span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="svcs">
-          <div class="svc"><h4>Bookkeeping &amp; Accounting</h4><ul><li>Recording of all transactions</li><li>Ledgers, journals and sub-ledgers</li><li>Bank and cash reconciliation</li><li>Tally, Zoho Books, QuickBooks and SAP</li></ul></div>
-          <div class="svc"><h4>Payroll</h4><ul><li>Monthly payroll with CTC breakup</li><li>PF, ESIC, PT and LWF</li><li>Payslips and salary register</li><li>Full and final settlements</li></ul></div>
-          <div class="svc"><h4>Payables &amp; Receivables</h4><ul><li>Vendor invoices and three-way matching</li><li>Payment schedules and vendor ledgers</li><li>Customer invoicing and collections</li><li>Ageing analysis</li></ul></div>
-          <div class="svc"><h4>Financial Statements</h4><ul><li>Monthly and quarterly P&amp;L, balance sheet and cash flow</li><li>Ind AS / IGAAP statements</li><li>Consolidation of group entities</li><li>Year-end close and audit-ready trial balance</li></ul></div>
-          <div class="svc"><h4>Reconciliations</h4><ul><li>Bank reconciliation statements</li><li>GST: books against GSTR-2A / 2B</li><li>TDS: Form 26AS against books</li><li>Suspense and transit accounts</li></ul></div>
-          <div class="svc"><h4>Controller Reporting</h4><ul><li>Management accounts with commentary</li><li>Budget against actual</li><li>Cost-centre and project profitability</li><li>Liaison with statutory auditors</li></ul></div>
-        </div>
-      </details>
-      <details class="practice" id="corporate">
-        <summary><span class="pn">07</span><span class="pt"><strong>Corporate &amp; Secretarial</strong><em>Company law, secretarial work, MSME matters and restructuring.</em></span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="svcs">
-          <div class="svc"><h4>Company Law &amp; ROC</h4><ul><li>Incorporation of companies, LLPs and firms</li><li>Annual filings: AOC-4, MGT-7, DIR-3 KYC</li><li>Board meetings, AGMs and EGMs</li><li>Changes in directors, office and capital</li></ul></div>
-          <div class="svc"><h4>Secretarial &amp; Governance</h4><ul><li>Secretarial due diligence and compliance audit</li><li>Statutory registers and minutes</li><li>SEBI LODR compliance for listed entities</li><li>Secretarial audit (Form MR-3)</li></ul></div>
-          <div class="svc"><h4>Intellectual Property</h4><ul><li>Trademark registration, renewal and monitoring</li><li>Copyright registration</li><li>IP portfolio records</li><li>IP due diligence for M&amp;A</li></ul></div>
-          <div class="svc"><h4>Agreements &amp; Documentation</h4><ul><li>Shareholder, JV and partnership agreements</li><li>Vendor and service contracts</li><li>Non-disclosure and non-compete agreements</li><li>Employment contracts and HR policies</li></ul></div>
-          <div class="svc"><h4>MSME &amp; Government Schemes</h4><ul><li>Udyam registration</li><li>Government subsidy frameworks</li><li>CGTMSE, PMEGP and MUDRA applications</li><li>MSME disputes on the SAMADHAAN portal</li></ul></div>
-          <div class="svc"><h4>Restructuring &amp; M&amp;A</h4><ul><li>Mergers, demergers and amalgamations</li><li>Schemes of arrangement and NCLT filings</li><li>Share purchase, asset purchase and slump sale</li><li>Financial, legal and operational due diligence</li></ul></div>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
+<section class="sec alt"><div class="wrap two">
+  <div><p class="eyebrow">The firm</p><h2>A partner-led practice since 2013</h2><div class="prose"><p>G A R P &amp; Associates was established in 2013. The firm serves companies, public sector undertakings, banks, firms and individuals, from subsidiaries of multinational groups to owner-managed businesses.</p>
+<p>Each engagement is led by one of the six partners, who remains responsible for it from planning to sign-off, with a team drawn from audit, tax, finance, company law and advisory.</p></div>
+    <p><a class="textlink" href="/about/">About the firm <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+  <div class="panel"><h3>How an engagement runs</h3><div class="prose"><ol><li><strong>Enquiry.</strong> The firm checks that it can act: independence, conflicts of interest and, for an audit, communication with the previous auditor.</li><li><strong>Engagement letter.</strong> The scope, the team, the timetable and the fee are agreed in writing before work begins.</li><li><strong>Planning.</strong> The partner responsible plans the work with the team and lists what is needed from the client.</li><li><strong>Fieldwork and review.</strong> The team does the work; the partner reviews it and discusses findings with management as they arise.</li><li><strong>Report and close.</strong> The report, return or document is issued, and open points are recorded for the next period.</li></ol></div></div>
+</div></section>
 
-<section id="sectors" class="sec">
-  <div class="wrap">
-    <p class="eyebrow">Sectors</p>
-    <h2>Sectors the firm works in</h2>
-    <div class="sectors">
-      <div class="sector"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V5h6v16z"/><path d="M3 21h18"/></svg><h4>Manufacturing</h4><p>EPC, construction, aluminium formwork, automotive components</p></div>
-      <div class="sector"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg><h4>Banking &amp; Public Sector</h4><p>Bank branch and concurrent audits, PSUs and government entities</p></div>
-      <div class="sector"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><h4>Energy &amp; Infrastructure</h4><p>Power transmission and infrastructure undertakings</p></div>
-      <div class="sector"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><h4>FMCG &amp; Retail</h4><p>Wineries, exporters, distributors and marketing companies</p></div>
-      <div class="sector"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><h4>Media &amp; Technology</h4><p>Television channels, digital media, HVAC technology services</p></div>
-      <div class="sector"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg><h4>Mobility &amp; EV</h4><p>Electric vehicle makers, logistics and fleet operators</p></div>
-      <div class="sector"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><h4>Healthcare &amp; Life Sciences</h4><p>Healthcare, pharmaceutical and biotech companies</p></div>
-      <div class="sector"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M3 21h18"/></svg><h4>Real Estate &amp; Construction</h4><p>Builders, construction companies and developers</p></div>
-    </div>
-  </div>
-</section>
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><p class="eyebrow">Insights</p><h2>Recent insights</h2></div><a class="textlink" href="/insights/">All insights <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="icards"><article class="icard" data-type="Tax alert" data-year="2026" data-svcs="tax" data-text="the tax year: how the income-tax act, 2025 counts years from 1 april 2026 the &quot;previous year&quot; and &quot;assessment year&quot; are replaced by a single &quot;tax year&quot;. what that means for returns, tds and pending proceedings.">
+  <p class="imeta"><span class="itype">Tax alert</span><time datetime="2026-12-14">14 December 2026</time></p>
+  <h3><a href="/insights/tax-year-income-tax-act-2025/">The tax year: how the Income-tax Act, 2025 counts years</a></h3>
+  <p>From 1 April 2026 the &quot;previous year&quot; and &quot;assessment year&quot; are replaced by a single &quot;tax year&quot;. What that means for returns, TDS and pending proceedings.</p>
+</article><article class="icard" data-type="Article" data-year="2026" data-svcs="funding cfo" data-text="cma data: what a bank reads in a working capital proposal the statements that make up cma data, how banks use them to assess working capital limits, and the points on which proposals are most often questioned.">
+  <p class="imeta"><span class="itype">Article</span><time datetime="2026-12-14">14 December 2026</time></p>
+  <h3><a href="/insights/cma-data-working-capital-proposal/">CMA data: what a bank reads in a working capital proposal</a></h3>
+  <p>The statements that make up CMA data, how banks use them to assess working capital limits, and the points on which proposals are most often questioned.</p>
+</article><article class="icard" data-type="GST update" data-year="2026" data-svcs="tax accounting" data-text="before you claim input tax credit: reconciling gstr-2b with the purchase register input tax credit may be claimed only on invoices that appear in gstr-2b, within a time limit, and only if the supplier is paid. a monthly reconciliation keeps the claim within all three.">
+  <p class="imeta"><span class="itype">GST update</span><time datetime="2026-12-14">14 December 2026</time></p>
+  <h3><a href="/insights/gstr-2b-reconciliation-before-claiming-itc/">Before you claim input tax credit: reconciling GSTR-2B with the purchase register</a></h3>
+  <p>Input tax credit may be claimed only on invoices that appear in GSTR-2B, within a time limit, and only if the supplier is paid. A monthly reconciliation keeps the claim within all three.</p>
+</article></div>
+</div></section>
 
-<section id="people" class="sec alt">
-  <div class="wrap">
-    <p class="eyebrow">People</p>
-    <h2>Partners</h2>
-    <div class="people">
-      <article class="person lead">
-        <div class="ph"><img src="photos/photos_rajesh-garg.png" alt="CA Rajesh Garg" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Rajesh Garg</h4><p class="role">Senior Partner</p><p class="yrs">37 years of experience</p><p class="areas">Accounts, finance, MIS, costing, taxation, supply chain and commercial operations. Former CFO, Sikkim Power Transmission Ltd.</p></div>
-      </article>
-      <article class="person lead">
-        <div class="ph"><img src="photos/photos_mukul-singhal.png" alt="CA Mukul Singhal" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Mukul Singhal</h4><p class="role">Partner, Tax &amp; Advisory</p><p class="yrs">13 years of experience</p><p class="areas">Taxation, audit, financial advisory and compliance for individuals, SMEs and large corporations.</p></div>
-      </article>
-      <article class="person lead">
-        <div class="ph"><img src="photos/photos_gaurav-khandelwal.png" alt="CA Gaurav Khandelwal" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Gaurav Khandelwal</h4><p class="role">Partner, Finance &amp; Credit</p><p class="yrs">13 years of experience</p><p class="areas">Financial planning, credit rating, finance cost and financial product structuring for large business houses.</p></div>
-      </article>
-      <article class="person lead">
-        <div class="ph"><img src="photos/photos_ashutosh-verma.png" alt="CA Ashutosh Verma" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Ashutosh Verma</h4><p class="role">Partner, Audit &amp; ERP</p><p class="yrs">12 years of experience</p><p class="areas">Statutory and internal audit, management consultancy, ERP and Ind AS implementation.</p></div>
-      </article>
-      <article class="person lead">
-        <div class="ph"><img src="photos/photos_pravin-bhise.png" alt="CA Pravin Bhise" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Pravin Bhise</h4><p class="role">Partner, Assurance &amp; Company Law</p><p class="yrs">13 years of experience</p><p class="areas">Statutory and internal audit of large business houses, PSUs and banks; company law.</p></div>
-      </article>
-      <article class="person lead">
-        <div class="ph"><img src="photos/photos_shlok-jain.jpeg" alt="CA Shlok Jain" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Shlok Jain</h4><p class="role">Partner, PSU Audits &amp; GST</p><p class="yrs">3 years of experience</p><p class="areas">PSU audits, GST compliance, statutory audit, financial reporting and internal control reviews.</p></div>
-      </article>
-    </div>
-    <h2 class="h2b">Team</h2>
-    <div class="people">
-      <article class="person">
-        <div class="ph"><img src="photos/photos_poorva-jain.png" alt="CA Poorva Jain" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Poorva Jain</h4><p class="role">Senior Manager</p><p class="yrs">13 years of experience</p><p class="areas">TDS, corporate tax, forex and treasury, bank and PSU audits.</p></div>
-      </article>
-      <article class="person">
-        <div class="ph"><img src="photos/photos_ankur-gupta.png" alt="CA Ankur Gupta" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Ankur Gupta</h4><p class="role">Manager, Direct &amp; Indirect Tax</p><p class="yrs">8 years of experience</p><p class="areas">Direct and indirect tax; representation before appellate authorities.</p></div>
-      </article>
-      <article class="person">
-        <div class="ph"><img src="photos/photos_annpurna.png" alt="CA Annpurna" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Annpurna</h4><p class="role">Manager, International Tax</p><p class="yrs">8 years of experience</p><p class="areas">Corporate and international tax; GST appeals.</p></div>
-      </article>
-      <article class="person">
-        <div class="ph"><img src="photos/photos_ravit-budhiraja.png" alt="CA Ravit Budhiraja" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>CA Ravit Budhiraja</h4><p class="role">Assistant Manager</p><p class="yrs">3 years of experience</p><p class="areas">Audit, financial advisory and compliance.</p></div>
-      </article>
-      <article class="person">
-        <div class="ph"><img src="photos/photos_ms-sridhar.png" alt="M. S. Sridhar" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>M. S. Sridhar</h4><p class="role">Senior Advisor, FEMA &amp; International Business</p><p class="yrs">30 years of experience</p><p class="areas">FEMA, market research, international business, joint ventures and acquisitions in automotive, pharma, real estate and IT.</p></div>
-      </article>
-      <article class="person">
-        <div class="ph"><img src="photos/photos_anu-luthra.png" alt="PCS Anu Luthra" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>PCS Anu Luthra</h4><p class="role">Company Secretary</p><p class="yrs">13 years of experience</p><p class="areas">Corporate law, IPR, secretarial due diligence, agreements; Companies Act and FEMA compliance.</p></div>
-      </article>
-      <article class="person">
-        <div class="ph"><img src="photos/photos_mohit-sharma.png" alt="Adv. Mohit Sharma" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>Adv. Mohit Sharma</h4><p class="role">Advocate, Litigation &amp; MSME</p><p class="yrs">11 years of experience</p><p class="areas">Financial disputes, MSME schemes, debtor recovery and legal proceedings.</p></div>
-      </article>
-      <article class="person">
-        <div class="ph"><img src="photos/photos_rohaan-singh.jpeg" alt="Rohaan Singh" loading="lazy" width="240" height="280"></div>
-        <div class="pi"><h4>Rohaan Singh</h4><p class="role">Head, Advisory</p><p class="yrs">15+ years of experience</p><p class="areas">Banking, corporate finance, credit rating and project finance documentation.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
+<section class="sec alt"><div class="wrap">
+  <div class="sechead"><div><p class="eyebrow">Sectors</p><h2>Sectors the firm works in</h2></div><a class="textlink" href="/sectors/">All sectors <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="seccards"><a class="seccard" href="/sectors/manufacturing/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V5h6v16z"/><path d="M3 21h18"/></svg><h3>Manufacturing</h3><p>Engineering, construction materials, automotive components and other manufacturers.</p></a><a class="seccard" href="/sectors/banking-public-sector/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg><h3>Banking &amp; Public Sector</h3><p>Bank branch, concurrent and stock audits, public sector undertakings and government entities.</p></a><a class="seccard" href="/sectors/energy-infrastructure/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><h3>Energy &amp; Infrastructure</h3><p>Power transmission, infrastructure and project companies.</p></a><a class="seccard" href="/sectors/fmcg-retail/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><h3>FMCG, Retail &amp; Distribution</h3><p>Manufacturers, distributors, exporters and retailers of consumer goods.</p></a><a class="seccard" href="/sectors/media-technology/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><h3>Media &amp; Technology</h3><p>Television, digital media, software and technology services companies.</p></a><a class="seccard" href="/sectors/mobility-ev/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg><h3>Mobility &amp; Electric Vehicles</h3><p>Electric vehicle makers, logistics and fleet operators.</p></a><a class="seccard" href="/sectors/healthcare/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><h3>Healthcare &amp; Life Sciences</h3><p>Hospitals, clinics, pharmaceutical and life sciences companies.</p></a><a class="seccard" href="/sectors/real-estate/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M3 21h18"/></svg><h3>Real Estate &amp; Construction</h3><p>Developers, builders and construction contractors.</p></a></div>
+</div></section>
 
-<section id="offices" class="sec">
-  <div class="wrap">
-    <p class="eyebrow">Offices</p>
-    <h2>Five offices</h2>
-    <div class="offices">
-      <div class="office"><p class="otype">Head office</p><h4>Greater Noida</h4><p>320/TF, C-1, Alpha-1 Krishna Apra Plaza,<br>HDFC Bank, Greater Noida,<br>Gautam Budh Nagar – 201308</p></div>
-      <div class="office"><p class="otype">Branch</p><h4>New Delhi</h4><p>17A/44, W.E.A., off Gurudwara Road,<br>Karol Bagh, New Delhi – 110005</p></div>
-      <div class="office"><p class="otype">Branch</p><h4>Pune</h4><p>Office No. 211, J.M. Road,<br>Pune, Maharashtra</p><p><a href="tel:+917000291850">+91 70002 91850</a></p></div>
-      <div class="office"><p class="otype">Branch</p><h4>Agra</h4><p>520, 5th Floor, Corporate Park, Sanjay Palace,<br>Civil Lines, Agra – 282003</p></div>
-      <div class="office"><p class="otype">Branch</p><h4>Indore</h4><p>30, Kalindi Mid Town (Shivalik), By Pass Road,<br>opposite Sahara City, Indore – 452001</p></div>
-    </div>
-  </div>
-</section>
+<section class="sec"><div class="wrap">
+  <div class="sechead"><div><p class="eyebrow">People</p><h2>Partners</h2></div><a class="textlink" href="/people/">All people <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="people"><a class="person" href="/people/rajesh-garg/">
+  <span class="ph"><img src="/photos/photos_rajesh-garg.png" alt="CA Rajesh Garg" loading="lazy" width="240" height="280"></span>
+  <span class="pi"><strong>CA Rajesh Garg</strong><span class="role">Senior Partner</span><span class="yrs">37 years of experience</span></span>
+</a><a class="person" href="/people/mukul-singhal/">
+  <span class="ph"><img src="/photos/photos_mukul-singhal.png" alt="CA Mukul Singhal" loading="lazy" width="240" height="280"></span>
+  <span class="pi"><strong>CA Mukul Singhal</strong><span class="role">Partner, Tax &amp; Advisory</span><span class="yrs">13 years of experience</span></span>
+</a><a class="person" href="/people/gaurav-khandelwal/">
+  <span class="ph"><img src="/photos/photos_gaurav-khandelwal.png" alt="CA Gaurav Khandelwal" loading="lazy" width="240" height="280"></span>
+  <span class="pi"><strong>CA Gaurav Khandelwal</strong><span class="role">Partner, Finance &amp; Credit</span><span class="yrs">13 years of experience</span></span>
+</a><a class="person" href="/people/ashutosh-verma/">
+  <span class="ph"><img src="/photos/photos_ashutosh-verma.png" alt="CA Ashutosh Verma" loading="lazy" width="240" height="280"></span>
+  <span class="pi"><strong>CA Ashutosh Verma</strong><span class="role">Partner, Audit &amp; ERP</span><span class="yrs">12 years of experience</span></span>
+</a><a class="person" href="/people/pravin-bhise/">
+  <span class="ph"><img src="/photos/photos_pravin-bhise.png" alt="CA Pravin Bhise" loading="lazy" width="240" height="280"></span>
+  <span class="pi"><strong>CA Pravin Bhise</strong><span class="role">Partner, Assurance &amp; Company Law</span><span class="yrs">13 years of experience</span></span>
+</a><a class="person" href="/people/shlok-jain/">
+  <span class="ph"><img src="/photos/photos_shlok-jain.jpeg" alt="CA Shlok Jain" loading="lazy" width="240" height="280"></span>
+  <span class="pi"><strong>CA Shlok Jain</strong><span class="role">Partner, PSU Audits &amp; GST</span><span class="yrs">3 years of experience</span></span>
+</a></div>
+</div></section>
 
-<section id="careers" class="sec alt">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Careers</p>
-      <h2>Articleship and positions</h2>
-      <p>The firm takes articled assistants and hires qualified and semi-qualified professionals in audit, tax, accounting and advisory.</p>
-    </div>
-    <div class="panel">
-      <p>Send your CV to <a href="mailto:office@garp.co.in?subject=Careers%20%E2%80%94%20articleship%20%2F%20position">office@garp.co.in</a>, saying whether you are applying for articleship or a position, and which office you prefer.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="sec">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Contact</p>
-      <h2>Write to the firm</h2>
-      <p>Head office: 320/TF, C-1, Alpha-1 Krishna Apra Plaza, HDFC Bank, Greater Noida, Gautam Budh Nagar – 201308.</p>
-      <p><a href="tel:+918954841762">+91 89548 41762</a> · <a href="tel:+917000291850">+91 70002 91850</a><br><a href="mailto:office@garp.co.in">office@garp.co.in</a></p>
-      <p class="small">What you send through this form is used only to reply to you; see the <a href="/privacy.html">privacy notice</a>.</p>
-    </div>
-    <form class="contact-form" id="enquiry" novalidate>
-      <div class="form-row">
-        <div class="form-group"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" maxlength="120" autocomplete="name" required></div>
-        <div class="form-group"><label for="f-org">Organisation</label><input id="f-org" name="company" type="text" maxlength="160" autocomplete="organization"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" required></div>
-        <div class="form-group"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
-      </div>
-      <div class="form-group"><label for="f-service">Subject</label><select id="f-service" name="topic"><option value="">Select</option><option>Audit &amp; Assurance</option><option>Tax &amp; Compliance</option><option>CFO Services</option><option>MIS &amp; Financial Reporting</option><option>Funding &amp; Credit Advisory</option><option>Outsourced Accounting</option><option>Corporate &amp; Secretarial</option><option>Careers / Articleship</option><option>Other</option></select></div>
-      <div class="form-group"><label for="f-msg">Message</label><textarea id="f-msg" name="message" maxlength="4000" rows="5" required></textarea></div>
-      <div class="form-hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
-      <label class="form-consent"><input id="f-consent" type="checkbox" required> I agree that G A R P &amp; Associates may contact me about this enquiry, as set out in the privacy notice.</label>
-      <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
-      <button type="submit" id="f-send" class="btn">Send</button>
-    </form>
-  </div>
-</section>
+<section class="sec band"><div class="wrap bandgrid">
+  <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h2>Compliance calendar</h2><p>Monthly, quarterly and annual due dates under income tax, GST, labour laws and company law, month by month.</p>
+    <p><a class="btn light" href="/compliance-calendar/">Open the calendar</a></p></div>
+  <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M3 21h18"/></svg><h2>Careers and articleship</h2><p>Articleship in the firm's offices.</p>
+    <p><a class="btn light" href="/careers/">Careers</a></p></div>
+</div></section>
 </main>
-
 <footer class="foot">
   <div class="wrap fgrid">
     <div><p class="ffirm">G A R P &amp; Associates</p><p>Chartered Accountants · established 2013</p>
       <p>Peer reviewed by the Peer Review Board of ICAI, certificate No. 026135 (review period 2022–2025), valid until 31 May 2029</p>
-      <p>Greater Noida (head office) · New Delhi · Pune · Agra · Indore</p>
-      <p><a href="tel:+918954841762">+91 89548 41762</a> · <a href="tel:+917000291850">+91 70002 91850</a> · <a href="mailto:office@garp.co.in">office@garp.co.in</a></p></div>
-    <div><p class="fh">This site</p><p><a href="/#services">Services</a><br><a href="/#people">People</a><br><a href="/#careers">Careers</a><br><a href="/privacy.html">Privacy notice</a><br><a href="/privacy.html#disclaimer">Disclaimer</a></p></div>
+      <p>Greater Noida · New Delhi · Pune · Agra · Indore</p>
+      <p><a href="tel:+918954841762">+91 89548 41762</a> · <a href="mailto:office@garp.co.in">office@garp.co.in</a></p></div>
+    <div><p class="fh">Services</p><ul class="flist"><li><a href="/services/audit/">Audit &amp; Assurance</a></li><li><a href="/services/tax/">Direct &amp; Indirect Tax</a></li><li><a href="/services/cfo/">CFO Services</a></li><li><a href="/services/mis/">MIS &amp; Financial Reporting</a></li><li><a href="/services/funding/">Funding &amp; Credit Documentation</a></li><li><a href="/services/accounting/">Outsourced Accounting &amp; Payroll</a></li><li><a href="/services/corporate/">Corporate Law &amp; Secretarial</a></li></ul></div>
+    <div><p class="fh">The firm</p><ul class="flist"><li><a href="/about/">About</a></li><li><a href="/sectors/">Sectors</a></li>
+      <li><a href="/people/">People</a></li><li><a href="/insights/">Insights</a></li><li><a href="/compliance-calendar/">Compliance calendar</a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
+      <li><a href="/privacy.html">Privacy notice</a></li><li><a href="/privacy.html#disclaimer">Disclaimer</a></li></ul></div>
     <div><p class="fh">Regulator</p>
       <!-- ICAI's CA India logo exactly as ICAI issues it (public/ca-india.svg, from its own file): white background,
            colours, proportions and orientation unchanged; kept apart from the firm's name (firms may not have logos) -->
@@ -472,7 +442,6 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
   </div>
   <div class="wrap fnote">© 2026 G A R P &amp; Associates. The content of this website is for information only and is not an advertisement, solicitation or professional advice.</div>
 </footer>
-
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
   <div class="gbox">
     <h2 id="gate-h">Before you continue</h2>
@@ -484,10 +453,12 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
   </div>
 </div>
 <script>
-  // Notice on first visit (stored in this browser only). Without JavaScript the page is shown as it is.
-  (function () {
-    var g = document.getElementById('gate'), k = 'garp-notice-2026';
-    try { if (localStorage.getItem(k) === 'yes') return; } catch (x) {}
+// Every page. The notice on the first visit (ICAI: the visitor confirms they came of their own accord), the phone
+// menu, the services menu by keyboard, and "Copy link" on insights. Without JavaScript the pages read as they are.
+(function () {
+  var g = document.getElementById('gate'), k = 'garp-notice-2026';
+  var seen = false; try { seen = localStorage.getItem(k) === 'yes'; } catch (x) {}
+  if (g && !seen) {
     g.hidden = false; document.body.classList.add('gated'); document.getElementById('gate-ok').focus();
     document.getElementById('gate-ok').onclick = function () {
       try { localStorage.setItem(k, 'yes'); } catch (x) {}
@@ -496,55 +467,18 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
     document.getElementById('gate-no').onclick = function () {
       if (history.length > 1) history.back(); else location.href = 'https://www.icai.org';
     };
-  })();
-  // Menu on a phone: close it after choosing a section.
-  document.querySelectorAll('.top nav a').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('navt').checked = false; }); });
-  // A link to a practice area opens it.
-  function openPractice() { var d = location.hash && document.querySelector('details' + location.hash); if (d) d.open = true; }
-  window.addEventListener('hashchange', openPractice); openPractice();
-
-  // Contact form (2026-12-14): sent to Keiri Tech's enquiry service, which mails office@garp.co.in with the
-  // visitor as Reply-To. If that fails, the visitor's mail program opens with the message filled in.
-  (function () {
-    var form = document.getElementById('enquiry');
-    if (!form) return;
-    var status = document.getElementById('f-status'), send = document.getElementById('f-send');
-    var ENDPOINT = 'https://keiritech.com/api/enquiries', TO = 'office@garp.co.in';
-    function val(id) { return document.getElementById(id).value.trim(); }
-    function say(msg, err) { status.textContent = msg; status.className = 'form-status' + (err ? ' err' : ''); }
-    function mailto(d) {
-      var body = 'Name: ' + d.name + '\nOrganisation: ' + d.company + '\nEmail: ' + d.email + '\nPhone: ' + d.phone +
-        '\nService: ' + d.topic + '\n\n' + d.message;
-      return 'mailto:' + TO + '?subject=' + encodeURIComponent('Website enquiry: ' + d.name) + '&body=' + encodeURIComponent(body);
-    }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var d = { kind: 'garp', name: val('f-name'), company: val('f-org'), email: val('f-email'), phone: val('f-phone'),
-        topic: document.getElementById('f-service').value, message: val('f-msg'), consent: document.getElementById('f-consent').checked,
-        page: location.host + location.pathname, hp: document.getElementById('f-hp').value };
-      if (!d.name) return say('Please enter your name.', true);
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return say('Please enter a valid email address so we can reply.', true);
-      if (!d.message) return say('Please tell us briefly how we can help.', true);
-      if (!d.consent) return say('Please tick the box so we may contact you.', true);
-      ['company', 'phone', 'topic', 'hp'].forEach(function (k) { if (!d[k]) delete d[k]; });
-      send.disabled = true; say('Sending…');
-      var done = false, timer = setTimeout(function () { if (!done) fail(); }, 15000);
-      function fail(msg) {
-        if (done) return; done = true; clearTimeout(timer); send.disabled = false;
-        status.className = 'form-status err';
-        status.innerHTML = '';
-        status.appendChild(document.createTextNode((msg || 'We could not send your enquiry just now.') + ' '));
-        var a = document.createElement('a'); a.href = mailto(d); a.textContent = 'Send it by email instead';
-        status.appendChild(a); status.appendChild(document.createTextNode(' or call +91-8954841762.'));
-      }
-      fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
-        .then(function (r) {
-          if (r.ok) { if (done) return; done = true; clearTimeout(timer); form.reset(); send.disabled = false;
-            return say('Thank you. Your enquiry has reached our office; we will reply within one business day.'); }
-          return r.json().then(function (j) { fail(j && j.error && j.error.message); }, function () { fail(); });
-        }, function () { fail(); });
+  }
+  var t = document.getElementById('navt');
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && t) t.checked = false; });
+  document.querySelectorAll('.copylink').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var done = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.url).then(done, function () { prompt('Copy this link', b.dataset.url); });
+      else prompt('Copy this link', b.dataset.url);
     });
-  })();
+  });
+})();
+
 </script>
 </body>
 </html>

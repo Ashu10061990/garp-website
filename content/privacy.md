@@ -1,0 +1,34 @@
+---
+updated: 2026-12-14
+---
+## Who is responsible
+
+G A R P & Associates, Chartered Accountants, 320/TF, C-1, Alpha-1 Krishna Apra Plaza, HDFC Bank, Greater Noida, Gautam Budh Nagar – 201308 ("the firm"), is responsible for personal data collected through www.garp.co.in, under the Digital Personal Data Protection Act, 2023.
+
+## What is collected, and why
+
+Only what you type into the enquiry form: your name, organisation, e-mail address, phone number, the subject and your message. The firm uses it to reply to your enquiry and, if you become a client, to keep a record of how the engagement began. It is not used for marketing and is not sold or shared, except as required by law.
+
+If you apply for a position by e-mail, your CV is used only for recruitment and is deleted one year after the position is filled, unless you join the firm.
+
+The website sets no cookies and uses no analytics or advertising tools. Your browser remembers that you accepted the notice shown on your first visit; that stays on your device. The site search and the compliance calendar run in your browser: what you search for and the calendar files you save are not sent to the firm.
+
+## Where it is processed
+
+The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts. The map and share links open Google Maps, LinkedIn or WhatsApp only when you choose them.
+
+## How long it is kept
+
+Enquiries that do not lead to an engagement are deleted within three years. Records of engagements are kept for as long as the law and the professional rules of the Institute of Chartered Accountants of India require.
+
+## Your rights
+
+You may ask for a summary of your data, its correction or its erasure, withdraw your consent, or raise a grievance, by writing to [office@garp.co.in](mailto:office@garp.co.in). If the reply does not satisfy you, you may complain to the Data Protection Board of India.
+
+## Disclaimer
+
+The rules of the Institute of Chartered Accountants of India do not permit Chartered Accountants to advertise or solicit work. This website gives information about the firm to those who seek it; it is not an advertisement, solicitation or invitation.
+
+Nothing on this website, including the insights and the compliance calendar, is professional advice. Laws, forms and due dates change and may be extended; do not act on anything here without advice on your own facts. The firm accepts no liability for any loss arising from reliance on it. Writing to the firm through this website does not by itself create a professional relationship.
+
+Links to other websites are given for convenience; the firm is not responsible for their content.
