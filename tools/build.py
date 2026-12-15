@@ -526,6 +526,11 @@ def home():
   {head2("Insights", "Recent insights", "/insights/", "All insights")}
   <div class="icards">{latest}</div>
 </div></section>''')
+    upd = updates_panel()
+    if upd:
+        parts.append(f'''<section class="sec updates"><div class="wrap">
+  {upd}
+</div></section>''')
     parts.append(f'''<section class="sec alt"><div class="wrap">
   {head2("Offices", f"{len(OFFICES)} offices", "/contact/", "Contact and offices")}
   <div class="offices">{"".join(office_card(o) for o in OFFICES)}</div>
@@ -716,6 +721,43 @@ def person_page(p):
                 active="/people/", trail=[("People", "/people/"), (p["title"], None)], jsonld=ld, kind="profile")
 
 
+# ------------------------------------------------------------------------------------------------ official updates
+
+UPDATES = json.loads((CONTENT / "updates.json").read_text()) if (CONTENT / "updates.json").exists() else {"sources": {}}
+UPD_ICONS = {"income-tax": "tax", "gst": "bank"}
+
+
+def upd_date(d):
+    """2026-12-07 -> 7 Dec 2026; 2026-10 (a month only) -> Oct 2026."""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or ""):
+        x = datetime.date.fromisoformat(d)
+        return f"{x.day} {x:%b %Y}"
+    if re.fullmatch(r"\d{4}-\d{2}", d or ""):
+        return datetime.date(int(d[:4]), int(d[5:]), 1).strftime("%b %Y")
+    return ""
+
+
+def updates_panel(n=5, heading=True):
+    """'Latest from the tax departments': the newest official headlines per source (tools/updates.py, daily)."""
+    cols = []
+    for key, s in UPDATES.get("sources", {}).items():
+        if not s.get("items"):
+            continue
+        lis = "".join(f'''<li><time{f' datetime="{e(i["date"])}"' if i.get("date") else ""}>{e(upd_date(i.get("date", "")))}</time>
+      <a href="{e(i["url"])}" target="_blank" rel="noopener noreferrer">{e(i["title"])}</a></li>''' for i in s["items"][:n])
+        when = upd_date(s.get("collected", "")) if s.get("error") else ""   # said only when today's read failed, so the
+                                                                            # pages change only when a headline does
+        cols.append(f'''<div class="ucol"><h3><span class="gico">{icon(UPD_ICONS.get(key, "arrow"), 20)}</span>{e(s["label"])}</h3>
+    <ul class="ulist">{lis}</ul>
+    <p class="usrc">From <a href="{e(s["page"])}" target="_blank" rel="noopener noreferrer">{e(s["name"])}</a>{f"; could not be read today, these are as collected on {when}" if when else ""}.</p></div>''')
+    if not cols:
+        return ""
+    head = head2("Official updates", "Latest from the tax departments") if heading else ""
+    return f'''{head}
+  <div class="ucols">{"".join(cols)}</div>
+  <p class="small unote">Headlines as published by the government departments, collected every morning; each links to the official text. They are reproduced for information only: read the notification itself before acting on it. The firm's own notes on changes that matter are under <a href="/insights/">Insights</a>.</p>'''
+
+
 def insights_index():
     types = sorted({m["type"] for m in INSIGHTS})
     years = sorted({date_of(m).year for m in INSIGHTS}, reverse=True)
@@ -731,7 +773,10 @@ def insights_index():
   <p class="small" id="icount" aria-live="polite">{len(INSIGHTS)} insight{'' if len(INSIGHTS) == 1 else 's'}</p>
   <div class="icards list" id="ilist">{"".join(insight_card(m) for m in INSIGHTS) or '<p>No insights yet.</p>'}</div>
   <p class="empty" id="iempty" hidden>Nothing matches. Clear a filter or try other words.</p>
-</div></section>'''
+</div></section>''' + (f'''
+<section class="sec alt updates" id="official"><div class="wrap">
+  {updates_panel(8)}
+</div></section>''' if UPDATES.get("sources") else "")
     return page("/insights/", "Insights", f"Notes on tax, GST, audit, company law and finance from {FIRM_TEXT}.", body,
                 active="/insights/", trail=[("Insights", None)], extra_js=(TOOLS / "insights.js").read_text())
 

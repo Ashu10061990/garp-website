@@ -1,7 +1,8 @@
 # Daily rebuild of garp.co.in (added 2026-12-14; the CA: "do the owner request changes too").
 # Some pages change with the date alone: an insight dated in the future appears on its day, an opening leaves
 # careers the day after it closes, and the peer review line drops off after the certificate expires. Every morning
-# this runs tools/build.py with today's date in IST. If public/ changes, it opens a pull request with the rebuilt
+# this collects the official GST and income-tax headlines (tools/updates.py, added 2026-12-15) and runs
+# tools/build.py with today's date in IST. If public/ changes, it opens a pull request with the rebuilt
 # pages for the owner to merge: nothing goes live without a merge, as for every other change. If nothing changed,
 # or such a pull request is already open, it does nothing.
 # Needs the repository setting Settings → Actions → General → "Allow GitHub Actions to create and approve pull
@@ -27,6 +28,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - name: Collect the official GST and income-tax headlines (tools/updates.py; added 2026-12-15)
+        run: python3 tools/updates.py
       - name: Build with today's date
         run: python3 tools/build.py
       - name: Open a pull request if the pages changed
@@ -38,13 +41,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add public
+          git add public content/updates.json
           git commit -m "chore(site): scheduled rebuild for $day"
           git push origin "$branch"
           gh label create scheduled-rebuild --color BFD4F2 --description "Daily rebuild of the site" 2>/dev/null || true
           gh pr create --base main --head "$branch" --label scheduled-rebuild \
             --title "chore(site): scheduled rebuild for $day" \
-            --body "The pages built today differ from main because of a date: an insight whose date has come, an opening that has closed, or the peer review line after its expiry. Changed files:
+            --body "The pages built today differ from main because of a date (an insight whose date has come, an opening that has closed, the peer review line after its expiry) or because the Income Tax Department or the GST Council has published something new (the \"Latest from the tax departments\" panel; content/updates.json). Changed files:
 
           $(git diff --stat HEAD~1 HEAD -- public | tail -20)
 

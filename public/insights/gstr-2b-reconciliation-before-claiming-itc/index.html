@@ -505,6 +505,22 @@ h2 { letter-spacing: -.01em; }
 .llist > li > span { display: block; margin-top: 3px; font-size: .88rem; color: var(--ink2); }
 .lnote { margin-top: 22px; color: var(--mute); }
 @media (max-width: 860px) { .llist { grid-template-columns: 1fr; } }
+
+/* Latest from the tax departments (2026-12-15): official headlines collected daily by tools/updates.py */
+.ucols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px; }
+.ucol { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; }
+.ucol h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; font-size: 1.15rem; }
+.ucol .gico { width: 36px; height: 36px; }
+.ulist { list-style: none; margin: 0; padding: 0; flex: 1; }
+.ulist li { padding: 12px 0; border-top: 1px solid var(--line); }
+.ulist li:first-child { border-top: 0; }
+.ulist time { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .02em; color: var(--gold2, #8a6a1f); margin-bottom: 3px; }
+.ulist a { color: var(--navy2); text-decoration: none; font-size: .92rem; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ulist a:hover { text-decoration: underline; }
+.usrc { margin: 12px 0 0; font-size: .8rem; color: var(--mute); }
+.unote { margin-top: 16px; color: var(--mute); max-width: 900px; }
+@media (max-width: 860px) { .ucols { grid-template-columns: 1fr; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Before you claim input tax credit: reconciling GSTR-2B with the purchase register", "description": "Input tax credit may be claimed only on invoices that appear in GSTR-2B, within a time limit, and only if the supplier is paid. A monthly reconciliation keeps the claim within all three.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "G A R P & Associates"}, "publisher": {"@type": "Organization", "name": "G A R P & Associates"}, "mainEntityOfPage": "https://www.garp.co.in/insights/gstr-2b-reconciliation-before-claiming-itc/"}</script>
 </head>
@@ -623,7 +639,7 @@ h2 { letter-spacing: -.01em; }
       if (en.target.matches('.fact')) count(en.target.querySelector('b'));
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .framed, .srow, .panel, .gcard, .pa, .peer, .lgroup').forEach(function (el) {
+  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .framed, .srow, .panel, .gcard, .pa, .peer, .lgroup, .ucol').forEach(function (el) {
     var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
     el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms'; io.observe(el);
   });
