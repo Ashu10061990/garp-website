@@ -104,10 +104,15 @@ was still not read (ICAI login), so this is not a clearance by ICAI:
 - **No links to commercial companies** (advisory item 10): the LinkedIn and WhatsApp share buttons are removed. The
   office map links (Google Maps) stay, as a way to find the address: to confirm.
 
-Only the firm can confirm (open on 2026-12-15): that each of the five offices is in the separate charge of a member of
-ICAI (Section 27 of the CA Act; failure is misconduct; 2020 Code, para 2.12); that the firm's name, partners and
-addresses match ICAI's records (para 3.3.18), Indore and Pune in particular; and that the advocate's profile is
-allowed by the Bar Council's rules. Then ask ICAI's Ethical Standards Board about the site and keep its reply.
+Offices and Section 27 of the CA Act: each office must be in the separate charge of a member of ICAI, a partner or a
+whole-time paid assistant; failure is misconduct (2020 Code, para 2.12). On 2026-12-15 the CA named a different partner
+for each of the five offices. The member must also be actively associated with the office: living in that place, or
+attending the office, for at least 182 days a year (para 2.12.4(3)).
+
+Only the firm can confirm (open on 2026-12-15): that the 182-day condition is met for each office; that ICAI's records
+show the same partners in charge, firm name, partners and addresses (para 3.3.18), Indore and Pune in particular; and
+that the advocate's profile is allowed by the Bar Council's rules. Then ask ICAI's Ethical Standards Board about the
+site and keep its reply.
 
 ## 4. What large firms' sites do (survey of 20, 2026-12-14)
 
