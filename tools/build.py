@@ -484,14 +484,15 @@ def home():
     hero = img("home-hero", "home")
     careers = f"{n} current opening{'' if n == 1 else 's'}, and articleship" if n else "Articleship and positions for qualified professionals"
     reg = f'<p class="wrap reg">{REG}</p>' if REG else ""
+    side = updates_side()
     parts = [f'''<section class="hero">
   <div class="hbg" style="--img:url('{hero}')" role="img" aria-label="A city skyline at dusk"></div>
-  <div class="wrap hin">
+  <div class="wrap hgrid{' side' if side else ''}"><div class="hin">
     <p class="eyebrow">Chartered Accountants · established {e(FIRMF["established"])}</p>
     <h1>{FIRM}</h1>
     <p class="lede">{inline(FIRMF["lede"])}</p>
     <p class="btns"><a class="btn gold" href="/services/">Practice areas</a><a class="btn ghost light" href="/contact/">Contact the firm</a></p>
-  </div>
+  </div>{side}</div>
   <a class="cue" href="#firm" aria-label="Scroll to the firm"><span></span></a>
 </section>
 
@@ -525,11 +526,6 @@ def home():
         parts.append(f'''<section class="sec"><div class="wrap">
   {head2("Insights", "Recent insights", "/insights/", "All insights")}
   <div class="icards">{latest}</div>
-</div></section>''')
-    upd = updates_panel()
-    if upd:
-        parts.append(f'''<section class="sec updates"><div class="wrap">
-  {upd}
 </div></section>''')
     parts.append(f'''<section class="sec alt"><div class="wrap">
   {head2("Offices", f"{len(OFFICES)} offices", "/contact/", "Contact and offices")}
@@ -756,6 +752,33 @@ def updates_panel(n=5, heading=True):
     return f'''{head}
   <div class="ucols">{"".join(cols)}</div>
   <p class="small unote">Headlines as published by the government departments, collected every morning; each links to the official text. They are reproduced for information only: read the notification itself before acting on it. The firm's own notes on changes that matter are under <a href="/insights/">Insights</a>.</p>'''
+
+
+def updates_side(n=12):
+    """The home page's right-hand 'Live updates' panel (2026-12-15): the newest official headlines of every source in one
+    list, newest first, each tagged with its source; the list scrolls slowly and stops under the pointer or the keyboard.
+    The full panel, source by source, is on /insights/#official."""
+    srcs = [(k, s) for k, s in UPDATES.get("sources", {}).items() if s.get("items")]
+    items = [(i.get("date", ""), k, s, i) for k, s in srcs for i in s["items"]]
+    if not items:
+        return ""
+    items.sort(key=lambda x: x[0], reverse=True)
+    def li(d, k, s, i, hide=False):
+        t = ' tabindex="-1"' if hide else ""
+        dt = f' datetime="{e(d)}"' if d else ""
+        return (f'<li><span class="utag u-{e(k)}">{e(s["label"])}</span>'
+                f'<time{dt}>{e(upd_date(d))}</time>'
+                f'<a href="{e(i["url"])}" target="_blank" rel="noopener noreferrer"{t}>{e(i["title"])}</a></li>')
+    first = "".join(li(*x) for x in items[:n])
+    again = "".join(li(*x, hide=True) for x in items[:n])
+    names = " and ".join(f'<a href="{e(s["page"])}" target="_blank" rel="noopener noreferrer">{e(s["name"])}</a>' for _, s in srcs)
+    return f'''<aside class="uside" aria-labelledby="uside-h">
+    <p class="uhead"><span class="live" aria-hidden="true"></span><b id="uside-h">Live updates</b><span>Income tax · GST</span></p>
+    <div class="uwin" tabindex="0" aria-label="Latest official headlines; the list scrolls, hover or focus to stop it">
+      <div class="utrack"><ul class="ufeed">{first}</ul><ul class="ufeed" aria-hidden="true">{again}</ul></div>
+    </div>
+    <p class="ufoot">From {names}. <a href="/insights/#official">All updates</a></p>
+  </aside>'''
 
 
 def insights_index():
