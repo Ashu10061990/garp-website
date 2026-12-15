@@ -521,6 +521,44 @@ h2 { letter-spacing: -.01em; }
 .usrc { margin: 12px 0 0; font-size: .8rem; color: var(--mute); }
 .unote { margin-top: 16px; color: var(--mute); max-width: 900px; }
 @media (max-width: 860px) { .ucols { grid-template-columns: 1fr; } }
+
+/* Home: the right-hand "Live updates" panel in the opening screen (2026-12-15); headlines from content/updates.json */
+.hgrid.side { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 56px; align-items: center; }
+.uside { position: relative; background: rgba(10,27,47,.66); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 18px 20px 14px; color: #fff;
+  box-shadow: 0 20px 50px rgba(0,0,0,.3); animation: up .9s .45s cubic-bezier(.2,.7,.2,1) both; }
+.uhead { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.14); }
+.uhead b { font: 600 1.05rem/1 var(--sans); }
+.uhead span:last-child { margin-left: auto; font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; color: #e3cfa9; }
+.live { width: 9px; height: 9px; border-radius: 50%; background: #3ec27a; box-shadow: 0 0 0 0 rgba(62,194,122,.6); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(62,194,122,.55); } 70% { box-shadow: 0 0 0 9px rgba(62,194,122,0); } 100% { box-shadow: 0 0 0 0 rgba(62,194,122,0); } }
+.uwin { height: 340px; overflow: hidden; position: relative; border-radius: 6px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); }
+.uwin:focus-visible { outline: 2px solid #e3cfa9; outline-offset: 4px; }
+.utrack { animation: feed 70s linear infinite; }
+.uwin:hover .utrack, .uwin:focus-within .utrack { animation-play-state: paused; }
+@keyframes feed { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.ufeed { list-style: none; margin: 0; padding: 0; }
+.ufeed li { padding: 12px 2px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.utag { display: inline-block; font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; margin-right: 8px; background: rgba(184,147,90,.25); color: #f0dcb8; }
+.utag.u-gst { background: rgba(62,194,122,.2); color: #bfeccf; }
+.ufeed time { font-size: .76rem; color: rgba(255,255,255,.62); }
+.ufeed a { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  margin-top: 5px; color: #fff; text-decoration: none; font-size: .9rem; line-height: 1.45; }
+.ufeed a:hover, .ufeed a:focus { text-decoration: underline; color: #f0dcb8; }
+.ufoot { margin: 12px 0 0; font-size: .76rem; color: rgba(255,255,255,.66); }
+.ufoot a { color: rgba(255,255,255,.85); } .ufoot a:last-child { color: #e3cfa9; font-weight: 600; white-space: nowrap; }
+@media (max-width: 1020px) {
+  .hgrid.side { grid-template-columns: 1fr; gap: 36px; }
+  .uside { max-width: 560px; }
+  .uwin { height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .utrack, .live, .uside { animation: none; }
+  .uwin { overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
+  .ufeed[aria-hidden] { display: none; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Audit & Assurance", "description": "Statutory, internal, operational, compliance, bank and forensic audits, and tax audit.", "provider": {"@type": "AccountingService", "name": "G A R P & Associates", "url": "https://www.garp.co.in/"}}</script>
 </head>
