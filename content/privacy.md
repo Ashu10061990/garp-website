@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 ## Who is responsible
 
@@ -15,7 +15,7 @@ The website sets no cookies and uses no analytics or advertising tools. Your bro
 
 ## Where it is processed
 
-The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts. The map and share links open Google Maps, LinkedIn or WhatsApp only when you choose them.
+The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts. The map links open Google Maps only when you choose them.
 
 ## How long it is kept
 

@@ -6,7 +6,7 @@ icon: bank
 services: audit, tax
 contacts: pravin-bhise, shlok-jain
 ---
-Audits for banks and public bodies are done on appointment, to the terms and formats of the appointing authority, and usually to tight timetables. The firm's team includes members who hold ICAI's certificate in concurrent audit of banks and in public finance and government accounting.
+Audits for banks and public bodies are done on appointment, to the terms and formats of the appointing authority, and usually to tight timetables.
 
 ## Work the firm does in the sector
 

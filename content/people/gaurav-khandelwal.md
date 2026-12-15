@@ -15,5 +15,3 @@ Gaurav Khandelwal leads the firm's work on funding and credit documentation.
 - Credit rating information and analysis
 - Cost of finance and the structure of borrowings
 - CMA data and project reports for working capital and term loans
-
-He has worked with large business houses on their borrowing and financial planning.

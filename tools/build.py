@@ -8,7 +8,7 @@ How to add an insight, an opening, a person or a service: docs/EDITING.md. ICAI'
 docs/ICAI_RULES_AND_BRAND.md (read them before adding a claim). The firm's name is always set in plain type: a
 decorative name counts as a logo under ICAI's rules. Python 3.9+, standard library only.
 
-public/photos/, public/images/ (stock photographs, listed in content/photos.md) and public/ca-india.svg are kept as
+public/photos/ and public/ca-india.svg are kept as
 they are; everything else in public/ is written by this script.
 """
 import datetime
@@ -192,32 +192,10 @@ PPL = {m["slug"]: m for m in PEOPLE}
 PARTNERS = [p for p in PEOPLE if p.get("partner", "").lower() == "yes"]
 TEAM = [p for p in PEOPLE if p.get("partner", "").lower() != "yes"]
 FACTS = [x.split("|", 1) for x in lst(FIRMF.get("facts"))]
-PHOTOSF = parse(CONTENT / "photos.md")
-PHOTOS = {}                                                     # image name -> its page on Unsplash
-for _line in PHOTOSF["body"].splitlines():
-    _c = [x.strip() for x in _line.strip().strip("|").split("|")] if _line.strip().startswith("|") else []
-    if len(_c) == 2 and _c[0] not in ("Image", "") and not _c[0].startswith("-"):
-        PHOTOS[_c[0]] = _c[1]
-
-
-def img(name, where="", card=False):
-    """The address of a photograph listed in content/photos.md; stops the build if it is not listed or missing."""
-    if name not in PHOTOS:
-        raise SystemExit(f"{where or 'build.py'}: image '{name}' is not listed in content/photos.md")
-    for f in (f"{name}.jpg", f"{name}-card.jpg"):
-        if not (PUB / "images" / f).exists():
-            raise SystemExit(f"{where or 'build.py'}: public/images/{f} is missing")
-    return f"/images/{name}{'-card' if card else ''}.jpg"
-
-
-def img_of(kind, m):
-    """A content item's photograph: its own `image:`, else the one named after it (svc-, sec-, off-)."""
-    if m.get("image"):
-        return img(m["image"], m["file"])
-    if kind == "ins":
-        first = lst(m.get("services"))
-        return img(f"svc-{first[0]}" if first else "insights", m["file"])
-    return img(f"{kind}-{m['slug']}", m["file"])
+def insight_icon(m):
+    """An insight's icon: its first practice area's."""
+    first = lst(m.get("services"))
+    return SVC[first[0]].get("icon", "audit") if first else "audit"
 
 
 def check_refs():
@@ -397,12 +375,10 @@ def page(path, title, desc, body, active="", trail=None, extra_js="", jsonld=Non
 '''
 
 
-def phero(eyebrow, title, lede="", extra="", photo=None):
-    if photo:
-        return f'''<section class="phero photo" style="--img:url('{photo}')"><div class="wrap">
-  <p class="eyebrow">{eyebrow}</p><h1>{title}</h1>{f'<p class="lede">{lede}</p>' if lede else ''}{extra}
-</div></section>'''
-    return f'''<section class="phero"><div class="wrap">
+def phero(eyebrow, title, lede="", extra="", tone=None, narrow=False):
+    """A page's banner. tone: an icon's name; the banner is then navy with that icon drawn large (no photographs: ICAI)."""
+    mark = f'<span class="pmark">{icon(tone, 260)}</span>' if tone else ""
+    return f'''<section class="phero{' tone' if tone else ''}">{mark}<div class="wrap{' narrow' if narrow else ''}">
   <p class="eyebrow">{eyebrow}</p><h1>{title}</h1>{f'<p class="lede">{lede}</p>' if lede else ''}{extra}
 </div></section>'''
 
@@ -424,29 +400,28 @@ def person_card(p, small=False):
 def insight_card(m):
     d = date_of(m)
     return f'''<article class="icard" data-type="{e(m["type"])}" data-year="{d.year}" data-svcs="{e(" ".join(lst(m.get("services"))))}" data-text="{e((m["title"] + " " + m["summary"]).lower())}">
-  <a class="cimg" href="/insights/{m["slug"]}/" tabindex="-1" aria-hidden="true"><img src="{img_of("ins", m).replace(".jpg", "-card.jpg")}" alt="" loading="lazy" width="720" height="450"></a>
-  <div class="cbody"><p class="imeta"><span class="itype">{e(m["type"])}</span><time datetime="{d.isoformat()}">{nice(d)}</time></p>
+  <div class="cbody"><span class="gico">{icon(insight_icon(m), 22)}</span><p class="imeta"><span class="itype">{e(m["type"])}</span><time datetime="{d.isoformat()}">{nice(d)}</time></p>
   <h3><a href="/insights/{m["slug"]}/">{e(m["title"])}</a></h3>
   <p>{e(m["summary"])}</p></div>
 </article>'''
 
 
 def service_card(s):
-    return (f'<a class="scard" href="/services/{s["slug"]}/"><span class="cimg"><img src="{img_of("svc", s).replace(".jpg", "-card.jpg")}" alt="" loading="lazy" width="720" height="450">'
-            f'<span class="sico">{icon(s["icon"], 22)}</span></span><span class="cbody"><h3>{e(s["title"])}</h3>'
+    return (f'<a class="scard" href="/services/{s["slug"]}/"><span class="sico">{icon(s["icon"], 22)}</span>'
+            f'<span class="cbody"><h3>{e(s["title"])}</h3>'
             f'<p>{e(s["summary"])}</p><span class="more">Read more {icon("arrow", 16)}</span></span></a>')
 
 
 def sector_card(s):
-    return (f'<a class="seccard" href="/sectors/{s["slug"]}/"><img src="{img_of("sec", s).replace(".jpg", "-card.jpg")}" alt="" loading="lazy" width="720" height="450">'
-            f'<span class="tcap">{icon(s["icon"], 22)}<h3>{e(s["title"])}</h3><p>{e(s["summary"])}</p></span></a>')
+    return (f'<a class="seccard" href="/sectors/{s["slug"]}/"><span class="smark">{icon(s["icon"], 150)}</span>'
+            f'<span class="tcap">{icon(s["icon"], 26)}<h3>{e(s["title"])}</h3><p>{e(s["summary"])}</p></span></a>')
 
 
 def office_card(o):
     lines = "<br>".join(e(x.strip()) for x in o["address"].split(";"))
     phone = f'<p><a href="{tel(o["phone"])}">{e(o["phone"])}</a></p>' if o.get("phone") else ""
     q = re.sub(r"\s+", "+", o["address"].replace(";", " ") + " " + o["title"])
-    return (f'<div class="office" id="{o["slug"]}"><img src="{img_of("off", o).replace(".jpg", "-card.jpg")}" alt="{e(o["title"])}" loading="lazy" width="720" height="450"><p class="otype">{e(o["kind"])}</p><h3>{e(o["title"])}</h3><p>{lines}</p>{phone}'
+    return (f'<div class="office" id="{o["slug"]}"><p class="otype">{e(o["kind"])}</p><h3>{e(o["title"])}</h3><p>{lines}</p>{phone}'
             f'<p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={e(q)}" rel="noopener" target="_blank">{icon("pin", 16)} Map</a></p></div>')
 
 
@@ -481,12 +456,11 @@ def home():
     steps = re.findall(r"^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$", section_of(FIRMF["body"], "How an engagement runs"), flags=re.M)
     steps_html = "".join(f'<li><b>{e(t.rstrip("."))}</b><span>{inline(x)}</span></li>' for t, x in steps)
     n = len(OPENINGS)
-    hero = img("home-hero", "home")
     careers = f"{n} current opening{'' if n == 1 else 's'}, and articleship" if n else "Articleship and positions for qualified professionals"
     reg = f'<p class="wrap reg">{REG}</p>' if REG else ""
     side = updates_side()
     parts = [f'''<section class="hero">
-  <div class="hbg" style="--img:url('{hero}')" role="img" aria-label="A city skyline at dusk"></div>
+  <div class="hbg" aria-hidden="true"></div>
   <div class="wrap hgrid{' side' if side else ''}"><div class="hin">
     <p class="eyebrow">Chartered Accountants · established {e(FIRMF["established"])}</p>
     <h1>{FIRM}</h1>
@@ -499,9 +473,9 @@ def home():
 <section class="factband" id="firm"><div class="wrap facts">{facts}</div>{reg}</section>
 
 <section class="sec"><div class="wrap two firmrow">
-  <div><p class="eyebrow">The firm</p><h2>{e(FIRMF["about_heading"])}</h2><div class="prose">{md(intro)}</div>
+  <div><p class="eyebrow">The firm</p><h2>{e(FIRMF["about_heading"])}</h2></div>
+  <div><div class="prose lead">{md(intro)}</div>
     <p class="btns"><a class="btn" href="/about/">About the firm</a><a class="btn ghost" href="/people/">Partners and team</a></p></div>
-  <figure class="framed"><img src="{img("about", "home", True)}" alt="" loading="lazy" width="720" height="450"><img class="f2" src="{img("svc-cfo", "home", True)}" alt="" loading="lazy" width="720" height="450"></figure>
 </div></section>
 
 <section class="sec alt"><div class="wrap">
@@ -509,7 +483,7 @@ def home():
   <div class="scards">{"".join(service_card(s) for s in SERVICES)}</div>
 </div></section>''']
     if steps:
-        parts.append(f'''<section class="sec steps" style="--img:url('{img("calendar", "home")}')"><div class="wrap">
+        parts.append(f'''<section class="sec steps"><div class="wrap">
   <p class="eyebrow">How the firm works</p><h2>How an engagement runs</h2>
   <ol class="stepline">{steps_html}</ol>
 </div></section>''')
@@ -532,16 +506,16 @@ def home():
   <div class="offices">{"".join(office_card(o) for o in OFFICES)}</div>
 </div></section>
 
-<section class="sec band photo" style="--img:url('{img("services-office", "home")}')"><div class="wrap bandgrid">
+<section class="sec band"><div class="wrap bandgrid">
   <div>{icon("cal", 28)}<h2>Compliance calendar</h2><p>Monthly, quarterly and annual due dates under income tax, GST, labour laws and company law, month by month, to add to your own calendar.</p>
     <p><a class="btn gold" href="/compliance-calendar/">Open the calendar</a></p></div>
   <div>{icon("building", 28)}<h2>Careers and articleship</h2><p>{careers} in the firm's offices.</p>
     <p><a class="btn ghost light" href="/careers/">Careers</a></p></div>
 </div></section>''')
     ld = {"@context": "https://schema.org", "@type": "AccountingService", "name": FIRM_TEXT, "url": SITE + "/",
-          "email": FIRMF["email"], "telephone": FIRMF["phone"], "foundingDate": FIRMF["established"], "image": SITE + hero,
+          "email": FIRMF["email"], "telephone": FIRMF["phone"], "foundingDate": FIRMF["established"],
           "address": {"@type": "PostalAddress", "streetAddress": OFFICES[0]["address"].replace(";", ","), "addressCountry": "IN"}}
-    return page("/", f"{FIRM} · Chartered Accountants", FIRMF["lede"], "\n\n".join(parts), jsonld=ld, over=True, image=hero)
+    return page("/", f"{FIRM} · Chartered Accountants", FIRMF["lede"], "\n\n".join(parts), jsonld=ld, over=True)
 
 
 GLANCE_ICONS = {"offices": "pin", "audit": "audit", "partner-led engagements": "building", "representation": "bank",
@@ -576,14 +550,13 @@ def about():
     glance = section_of(FIRMF["body"], "The practice at a glance")
     steps = re.findall(r"^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$", section_of(FIRMF["body"], "How an engagement runs"), flags=re.M)
     steps_html = "".join(f'<li><b>{e(t.rstrip("."))}</b><span>{inline(x)}</span></li>' for t, x in steps)
-    certs = "".join(f"<li>{e(c)}</li>" for c in lst(FIRMF.get("certifications")))
     areas = "".join(f'''<a class="pa" href="/services/{s["slug"]}/"><span class="gico">{icon(s["icon"], 24)}</span>
   <h3>{e(s["title"])}</h3><p>{e(s["summary"])}</p>
   <ul>{"".join(f"<li>{e(h)}</li>" for h, _ in sections(s["body"])[1] if h.lower() not in SPECIAL)}</ul></a>''' for s in SERVICES)
     team = [p for p in PEOPLE if p not in PARTNERS]
     # The intro's first paragraph only: its second (partner-led) and the figures are already in the cards below.
     first = intro.split("\n\n")[0]
-    body = phero("About the firm", e(FIRMF["about_heading"]), inline(FIRMF["lede"]), photo=img("about", "about")) + (f'''
+    body = phero("About the firm", e(FIRMF["about_heading"]), inline(FIRMF["lede"]), tone="building") + (f'''
 <section class="sec alt"><div class="wrap">
   <p class="eyebrow">The firm</p><h2>The practice at a glance</h2>
   <div class="prose lead gintro">{md(first)}</div>
@@ -594,20 +567,17 @@ def about():
   {head2("Services", "What the firm does", "/services/", "All services")}
   <div class="pas">{areas}</div>
 </div></section>
-''' + (f'''<section class="sec steps" style="--img:url('{img("calendar", "about")}')"><div class="wrap">
+''' + (f'''<section class="sec steps"><div class="wrap">
   <p class="eyebrow">How the firm works</p><h2>How an engagement runs</h2>
   <ol class="stepline">{steps_html}</ol>
 </div></section>
-''' if steps else "") + f'''<section class="sec"><div class="wrap withside">
-  <div class="prose">{blocks}</div>
-  <aside class="side"><div class="panel"><h3>Post-qualification certifications held by the team</h3><ul class="ticks">{certs}</ul></div></aside>
-</div></section>
+''' if steps else "") + f'''<section class="sec"><div class="wrap narrow prose">{blocks}</div></section>
 <section class="sec alt"><div class="wrap">{head2("People", "Partners", "/people/", "All people")}
   <div class="people">{"".join(person_card(p) for p in PARTNERS)}</div>
-  {f'<h2 class="h2b">The qualified team</h2><div class="people">{"".join(person_card(p) for p in team)}</div>' if team else ""}</div></section>
+  {f'<h2 class="h2b">The team</h2><div class="people">{"".join(person_card(p) for p in team)}</div>' if team else ""}</div></section>
 <section class="sec"><div class="wrap">{head2("Offices", "Where the firm works", "/contact/", "Contact")}
   <div class="offices">{"".join(office_card(o) for o in OFFICES)}</div></div></section>'''
-    return page("/about/", "About the firm", FIRMF["lede"], body, active="/about/", trail=[("About", None)], image=img("about", "about"))
+    return page("/about/", "About the firm", FIRMF["lede"], body, active="/about/", trail=[("About", None)])
 
 
 def services_index():
@@ -615,7 +585,7 @@ def services_index():
   <div><h2><a href="/services/{s["slug"]}/">{e(s["title"])}</a></h2><p>{e(s["summary"])}</p>
   <ul class="chips">{"".join(f'<li><a href="/services/{s["slug"]}/#{slugify(h)}">{e(h)}</a></li>' for h, _ in sections(s["body"])[1] if h.lower() not in SPECIAL)}</ul></div></section>'''
                    for s in SERVICES)
-    body = phero("Services", "Practice areas", f"The firm's work falls into {len(SERVICES)} practice areas. Each page lists the services within it, how the work is done, who it is for and the partners responsible.", photo=img("services-office", "services")) + f'''
+    body = phero("Services", "Practice areas", f"The firm's work falls into {len(SERVICES)} practice areas. Each page lists the services within it, how the work is done, who it is for and the partners responsible.", tone="audit") + f'''
 <section class="sec"><div class="wrap srows">{rows}</div></section>'''
     return page("/services/", "Services", f"Practice areas of {FIRM_TEXT}: " + ", ".join(s["title"] for s in SERVICES) + ".",
                 body, active="/services/", trail=[("Services", None)])
@@ -635,7 +605,7 @@ def service_page(s):
     contacts = [PPL[c] for c in lst(s.get("contacts"))]
     sectors = [SEC[x] for x in lst(s.get("sectors"))]
     others = [x for x in SERVICES if x is not s]
-    body = phero('<a href="/services/">Services</a>', e(s["title"]), e(s["summary"]), photo=img_of("svc", s)) + f'''
+    body = phero('<a href="/services/">Services</a>', e(s["title"]), e(s["summary"]), tone=s["icon"]) + f'''
 <section class="sec"><div class="wrap withside">
   <div>
     <div class="prose lead">{md(intro)}</div>
@@ -657,11 +627,11 @@ def service_page(s):
     ld = {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": s["summary"],
           "provider": {"@type": "AccountingService", "name": FIRM_TEXT, "url": SITE + "/"}}
     return page(f"/services/{s['slug']}/", s["title"], s["summary"] + " " + plain(intro, 200), body,
-                active="/services/", trail=[("Services", "/services/"), (s["title"], None)], jsonld=ld, image=img_of("svc", s))
+                active="/services/", trail=[("Services", "/services/"), (s["title"], None)], jsonld=ld)
 
 
 def sectors_index():
-    body = phero("Sectors", "Sectors the firm works in", "The firm's work is organised by service, but what a business needs depends on its sector. These pages describe the work the firm does in each.", photo=img("sectors", "sectors")) + f'''
+    body = phero("Sectors", "Sectors the firm works in", "The firm's work is organised by service, but what a business needs depends on its sector. These pages describe the work the firm does in each.", tone="factory") + f'''
 <section class="sec"><div class="wrap"><div class="seccards big">{"".join(sector_card(s) for s in SECTORS)}</div></div></section>'''
     return page("/sectors/", "Sectors", f"Sectors {FIRM_TEXT} works in: " + ", ".join(s["title"] for s in SECTORS) + ".",
                 body, active="/sectors/", trail=[("Sectors", None)])
@@ -673,7 +643,7 @@ def sector_page(s):
     svcs = [SVC[x] for x in lst(s.get("services"))]
     contacts = [PPL[c] for c in lst(s.get("contacts"))]
     svc_list = "".join(f'<li><a href="/services/{x["slug"]}/">{e(x["title"])}</a></li>' for x in svcs)
-    body = phero('<a href="/sectors/">Sectors</a>', e(s["title"]), e(s["summary"]), photo=img_of("sec", s)) + f'''
+    body = phero('<a href="/sectors/">Sectors</a>', e(s["title"]), e(s["summary"]), tone=s["icon"]) + f'''
 <section class="sec"><div class="wrap withside">
   <div class="prose">{md(intro)}{blocks}</div>
   <aside class="side"><div class="panel sticky">
@@ -683,11 +653,11 @@ def sector_page(s):
 </div></section>
 ''' + related_insights(lambda m: s["slug"] in lst(m.get("sectors")) or bool(set(lst(m.get("services"))) & set(lst(s.get("services")))))
     return page(f"/sectors/{s['slug']}/", s["title"], s["summary"] + " " + plain(intro, 200), body,
-                active="/sectors/", trail=[("Sectors", "/sectors/"), (s["title"], None)], image=img_of("sec", s))
+                active="/sectors/", trail=[("Sectors", "/sectors/"), (s["title"], None)])
 
 
 def people_index():
-    body = phero("People", "Partners and team", f"{len(PARTNERS)} partners lead the firm's engagements, with a team in audit, tax, finance, company law and advisory. Open a profile for areas of work and the practice areas each person leads.", photo=img("people", "people")) + f'''
+    body = phero("People", "Partners and team", f"{len(PARTNERS)} partners lead the firm's engagements, with a team in audit, tax, finance, company law and advisory. Open a profile for areas of work and the practice areas each person leads.", tone="building") + f'''
 <section class="sec"><div class="wrap"><h2>Partners</h2><div class="people">{"".join(person_card(p) for p in PARTNERS)}</div>
 <h2 class="h2b">Team</h2><div class="people">{"".join(person_card(p) for p in TEAM)}</div></div></section>'''
     return page("/people/", "People", f"Partners and team of {FIRM_TEXT}.", body, active="/people/", trail=[("People", None)])
@@ -755,7 +725,7 @@ def updates_panel(n=5, heading=True):
 
 
 def updates_side(n=12):
-    """The home page's right-hand 'Live updates' panel (2026-12-15): the newest official headlines of every source in one
+    """The home page's right-hand 'Latest updates' panel (2026-12-15): the newest official headlines of every source in one
     list, newest first, each tagged with its source; the list scrolls slowly and stops under the pointer or the keyboard.
     The full panel, source by source, is on /insights/#official."""
     srcs = [(k, s) for k, s in UPDATES.get("sources", {}).items() if s.get("items")]
@@ -773,7 +743,7 @@ def updates_side(n=12):
     again = "".join(li(*x, hide=True) for x in items[:n])
     names = " and ".join(f'<a href="{e(s["page"])}" target="_blank" rel="noopener noreferrer">{e(s["name"])}</a>' for _, s in srcs)
     return f'''<aside class="uside" aria-labelledby="uside-h">
-    <p class="uhead"><span class="live" aria-hidden="true"></span><b id="uside-h">Live updates</b><span>Income tax · GST</span></p>
+    <p class="uhead"><b id="uside-h">Latest updates</b><span>Income tax · GST</span></p>
     <div class="uwin" tabindex="0" aria-label="Latest official headlines; the list scrolls, hover or focus to stop it">
       <div class="utrack"><ul class="ufeed">{first}</ul><ul class="ufeed" aria-hidden="true">{again}</ul></div>
     </div>
@@ -785,7 +755,7 @@ def insights_index():
     types = sorted({m["type"] for m in INSIGHTS})
     years = sorted({date_of(m).year for m in INSIGHTS}, reverse=True)
     used = [s for s in SERVICES if any(s["slug"] in lst(m.get("services")) for m in INSIGHTS)]
-    body = phero("Insights", "Insights", "Notes by the firm on tax, GST, audit, company law and finance: what changed, who it affects and what to do about it. General information, not advice on any particular case.", photo=img("insights", "insights")) + f'''
+    body = phero("Insights", "Insights", "Notes by the firm on tax, GST, audit, company law and finance: what changed, who it affects and what to do about it. General information, not advice on any particular case.", tone="mis") + f'''
 <section class="sec"><div class="wrap">
   <form class="filters" role="search" onsubmit="return false">
     <label><span>Search</span><input type="search" id="iq" placeholder="Search insights"></label>
@@ -814,17 +784,14 @@ def insight_page(m):
     more = [x for x in INSIGHTS if x is not m and set(lst(x.get("services"))) & set(lst(m.get("services")))][:3] \
         or [x for x in INSIGHTS if x is not m][:3]
     url = f"{SITE}/insights/{m['slug']}/"
-    share = (f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={e(url)}" rel="noopener" target="_blank">LinkedIn</a>'
-             f'<a href="https://wa.me/?text={e(m["title"] + " " + url)}" rel="noopener" target="_blank">WhatsApp</a>'
-             f'<a href="mailto:?subject={e(m["title"])}&amp;body={e(url)}">E-mail</a>'
+    share = (f'<a href="mailto:?subject={e(m["title"])}&amp;body={e(url)}">E-mail</a>'
              f'<button type="button" class="copylink" data-url="{e(url)}">Copy link</button>')
     by = f'<a href="/people/{author["slug"]}/">{e(author["title"])}</a>' if author else FIRM
+    banner = phero(f'<a href="/insights/">Insights</a> · {e(m["type"])}', e(m["title"]), e(m["summary"]),
+                   f'<p class="ameta"><time datetime="{d.isoformat()}">{nice(d)}</time>{updated} · {mins} min read · {by}</p>',
+                   tone=insight_icon(m), narrow=True)
     body = f'''<article>
-<section class="phero photo" style="--img:url('{img_of("ins", m)}')"><div class="wrap narrow">
-  <p class="eyebrow"><a href="/insights/">Insights</a> · {e(m["type"])}</p><h1>{e(m["title"])}</h1>
-  <p class="lede">{e(m["summary"])}</p>
-  <p class="ameta"><time datetime="{d.isoformat()}">{nice(d)}</time>{updated} · {mins} min read · {by}</p>
-</div></section>
+{banner}
 <section class="sec"><div class="wrap narrow prose article">
 {md(m["body"])}
 <p class="disclaimer">This note is general information on the law as it stood on {nice(as_of)}. It is not advice on any particular case. Rules, forms and dates change: check the current position, or <a href="/contact/">write to the firm</a>, before acting on it.</p>
@@ -838,7 +805,7 @@ def insight_page(m):
           "author": {"@type": "Person", "name": author["title"]} if author else {"@type": "Organization", "name": FIRM_TEXT},
           "publisher": {"@type": "Organization", "name": FIRM_TEXT}, "mainEntityOfPage": url}
     return page(f"/insights/{m['slug']}/", m["title"], m["summary"], body, active="/insights/",
-                trail=[("Insights", "/insights/"), (m["title"], None)], jsonld=ld, kind="article", image=img_of("ins", m))
+                trail=[("Insights", "/insights/"), (m["title"], None)], jsonld=ld, kind="article")
 
 
 def careers_page():
@@ -870,7 +837,7 @@ def careers_page():
     j.hidden = (o.value && (' ' + j.dataset.office + ' ').indexOf(' ' + o.value + ' ') < 0) || (k.value && j.dataset.kind !== k.value); }); }
   o.onchange = k.onchange = f;
 })();'''
-    body = phero("Careers", "Careers and articleship", inline(plain(intro, 320)), photo=img("careers", "careers")) + f'''
+    body = phero("Careers", "Careers and articleship", inline(plain(intro, 320)), tone="building") + f'''
 <section class="sec"><div class="wrap withside">
   <div><h2>Current openings</h2>{filt}<div class="jobs">{jobs}</div>
     <div class="prose">{blocks}</div></div>
@@ -922,7 +889,7 @@ def useful_links():
     cards = "".join(f'''<section class="lgroup" id="{slugify(h)}"><h2><span class="gico">{icon(LINK_ICONS.get(h.lower(), "arrow"), 22)}</span>{e(h)}</h2>
   <ul class="llist">{"".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener noreferrer"><span class="lname">{e(n)}</span><span class="lhost">{e(u.split("/")[2].removeprefix("www."))}</span></a><span>{e(w[:1].upper() + w[1:])}.</span></li>' for n, u, w in items)}</ul></section>'''
                     for h, items in groups)
-    body = phero("Tools", e(LINKS["title"]), e(LINKS["summary"]), photo=img("services-office", "useful-links")) + f'''
+    body = phero("Tools", e(LINKS["title"]), e(LINKS["summary"]), tone="bank") + f'''
 <section class="sec"><div class="wrap withside">
   <div><div class="prose lead">{md(sections(LINKS["body"])[0])}</div><div class="lgroups">{cards}</div>
     <p class="small lnote">These are the official websites of government departments, regulators and professional bodies. {FIRM} has no connection with them and is not responsible for their content. Addresses checked on {nice(date_of(LINKS, "checked"))}.</p></div>
@@ -936,7 +903,7 @@ def calendar_page():
     rows = calendar_rows()
     intro = CALENDAR["body"].split("\n|", 1)[0].strip()
     laws = sorted({r["l"] for r in rows})
-    body = phero("Tools", "Compliance calendar", "Statutory due dates month by month: income tax and TDS, GST, PF and ESI, and company law. Choose a month to see what falls due in it.", photo=img("calendar", "calendar")) + f'''
+    body = phero("Tools", "Compliance calendar", "Statutory due dates month by month: income tax and TDS, GST, PF and ESI, and company law. Choose a month to see what falls due in it.", tone="cal") + f'''
 <section class="sec"><div class="wrap">
   <form class="filters" onsubmit="return false">
     <label><span>Month</span><select id="cmonth"></select></label>
@@ -954,7 +921,7 @@ def contact_page():
     opts = "".join(f"<option>{e(o)}</option>" for o in [s["title"] for s in SERVICES] + ["Careers / Articleship", "Other"])
     ho = OFFICES[0]
     phones = f'<a href="{tel(FIRMF["phone"])}">{e(FIRMF["phone"])}</a>' + (f' · <a href="{tel(FIRMF["phone2"])}">{e(FIRMF["phone2"])}</a>' if FIRMF.get("phone2") else "")
-    body = phero("Contact", "Contact and offices", f"Write to the firm with the form below, or call or visit any of its {len(OFFICES)} offices.", photo=img("contact", "contact")) + f'''
+    body = phero("Contact", "Contact and offices", f"Write to the firm with the form below, or call or visit any of its {len(OFFICES)} offices.", tone="pin") + f'''
 <section class="sec"><div class="wrap two">
   <div>
     <h2>Write to the firm</h2>
@@ -1005,11 +972,8 @@ def search_page():
 
 def privacy():
     p = parse(CONTENT / "privacy.md")
-    credits = "".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(n)}</a></li>' for n, u in PHOTOS.items())
-    photos = (f'<h2 id="photographs">Photographs</h2>{md(PHOTOSF["body"].split("|", 1)[0])}'
-              f'<details class="credits"><summary>The photographs and their pages on Unsplash</summary><ul class="flist">{credits}</ul></details>')
     body = phero("This website", "Privacy notice and disclaimer", f"Last updated {nice(date_of(p, 'updated'))}.") + \
-        f'<section class="sec"><div class="wrap narrow prose">{md(p["body"])}{photos}</div></section>'
+        f'<section class="sec"><div class="wrap narrow prose">{md(p["body"])}</div></section>'
     return page("/privacy.html", "Privacy notice and disclaimer", "How the firm uses what you send through its website, and the terms of use of the website.",
                 body, trail=[("Privacy notice and disclaimer", None)])
 

@@ -11,4 +11,4 @@ qualifications: Advocate
 
 - Financial disputes and legal proceedings
 - MSME schemes and delayed payment cases
-- Recovery of dues from debtors
+- Legal advice on unpaid dues

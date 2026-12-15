@@ -16,9 +16,8 @@ peer_review_period: 2022–2025
 peer_review_valid_until: 2029-05-31
 # the date the peer review certificate took effect
 peer_review_effective: 2026-05-15
-certifications: Forensic Accounting & Fraud Detection (ICAI), Diploma in IFRS (ICAI), Diploma in Information System Audit (ICAI), Certificate in Concurrent Audit of Banks (ICAI), Certificate in Forex & Treasury Management (ICAI), Certificate in Public Finance & Government Accounting (ICAI), Certificate in Anti-Money Laundering (ICAI)
 ---
-G A R P & Associates was established in 2013. The firm serves companies, public sector undertakings, banks, firms and individuals, from subsidiaries of multinational groups to owner-managed businesses.
+G A R P & Associates was established in 2013. The firm serves companies, public sector undertakings, banks, firms and individuals.
 
 Each engagement is led by one of the six partners, who remains responsible for it from planning to sign-off, with a team drawn from audit, tax, finance, company law and advisory.
 
@@ -83,7 +82,3 @@ Reconciliations and financial analysis for management.
 The firm is peer reviewed by the Peer Review Board of the Institute of Chartered Accountants of India. Its work follows the Standards on Auditing, the standards on quality control and the Code of Ethics issued by ICAI.
 
 Before accepting an engagement the firm confirms its independence and checks for conflicts of interest. Working papers are kept for the periods the law and ICAI require.
-
-## Qualifications
-
-The team includes Chartered Accountants and an Advocate, with post-qualification certifications from ICAI in forensic accounting, IFRS, information systems audit, concurrent audit of banks, forex and treasury management, public finance and anti-money laundering.

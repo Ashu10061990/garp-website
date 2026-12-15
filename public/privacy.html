@@ -336,8 +336,8 @@ a.person:hover { border-color: var(--navy); box-shadow: 0 8px 24px rgba(12,37,65
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chev, .scard, .seccard { transition: none; } .scard:hover, .seccard:hover { transform: none; } }
 
-/* ---- photographs, colour and motion (2026-12-14). Photos: content/photos.md. Gold is an accent for rules,
-   eyebrows and buttons only, never on the firm's name (ICAI: the name stays plain, one colour). ---- */
+/* ---- colour and motion (2026-12-14; photographs removed 2026-12-15: ICAI allows only passport-style ones). Gold is an
+   accent for rules, eyebrows and buttons only, never on the firm's name (ICAI: the name stays plain, one colour). ---- */
 :root { --gold: #b8935a; --gold2: #9c7a45; --night: #0a1b2f; }
 .eyebrow { color: var(--gold2); }
 .eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--gold); vertical-align: middle; margin: -2px 10px 0 0; }
@@ -347,7 +347,7 @@ a.person:hover { border-color: var(--navy); box-shadow: 0 8px 24px rgba(12,37,65
 .btn.ghost.light { color: #fff; border-color: rgba(255,255,255,.7); background: transparent; } .btn.ghost.light:hover { background: rgba(255,255,255,.12); }
 h2 { letter-spacing: -.01em; }
 
-/* the header sits over the photograph on the home page, and turns solid on scroll */
+/* the header sits over the dark opening screen of the home page, and turns solid on scroll */
 .top.over { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; backdrop-filter: none; transition: background .3s, border-color .3s; }
 .top.over .firm, .top.over .firm span { color: #fff; }
 .top.over .burger span, .top.over .burger span::before, .top.over .burger span::after { background: #fff; }
@@ -367,10 +367,9 @@ h2 { letter-spacing: -.01em; }
   .top.over.solid .mainnav a.cta { color: #fff; }
 }
 
-/* the home photograph */
+/* the opening screen */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 90px; background: var(--night); border: 0; overflow: hidden; color: #fff; }
-.hbg { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,27,47,.92) 0%, rgba(10,27,47,.72) 45%, rgba(10,27,47,.25) 100%), var(--img) center/cover no-repeat; animation: kb 26s ease-out both; }
-@keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+.hbg { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 44px), repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, transparent 1px 44px), radial-gradient(900px 600px at 82% 18%, rgba(45,98,155,.55), transparent 70%), radial-gradient(700px 500px at 60% 110%, rgba(184,147,90,.16), transparent 70%), var(--night); }
 .hin { position: relative; }
 .hero .eyebrow { color: #e3cfa9; } .hero .eyebrow::before { background: var(--gold); }
 .hero h1 { color: #fff; font: 600 clamp(2.4rem, 6vw, 4.4rem)/1.08 var(--sans); max-width: 900px; }
@@ -382,7 +381,7 @@ h2 { letter-spacing: -.01em; }
 .cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: cue 1.8s infinite; }
 @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
-/* figures under the photograph */
+/* figures under the opening screen */
 .factband { background: var(--navy2); color: #c9d5e2; padding: 8px 0 26px; }
 .factband .facts { margin: 0 auto; border: 0; }
 @media (max-width: 640px) { .factband .fact:nth-child(odd) { border-left: 0; padding-left: 0; } }
@@ -393,48 +392,37 @@ h2 { letter-spacing: -.01em; }
 @media (max-width: 640px) { .factband .fact:nth-child(n+3) { border-top-color: rgba(255,255,255,.14); } }
 
 /* banners of the inner pages */
-.phero.photo { position: relative; color: #fff; border: 0; padding: 96px 0 84px; background: linear-gradient(100deg, rgba(10,27,47,.93) 0%, rgba(10,27,47,.78) 50%, rgba(10,27,47,.45) 100%), var(--img) center/cover no-repeat var(--night); }
-.phero.photo h1 { color: #fff; } .phero.photo .lede { color: rgba(255,255,255,.86); }
-.phero.photo .eyebrow, .phero.photo .eyebrow a { color: #e3cfa9; }
-.phero.photo .ameta, .phero.photo .ameta a { color: rgba(255,255,255,.8); }
-.phero.photo + .sec, .crumbs + .phero.photo { border-top: 0; }
+.phero.tone { position: relative; overflow: hidden; color: #fff; border: 0; padding: 72px 0 64px; background: repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 44px), repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, transparent 1px 44px), linear-gradient(100deg, var(--night) 0%, var(--navy) 100%); }
+.phero.tone .wrap { position: relative; }
+.pmark { position: absolute; right: max(20px, calc(50% - 580px)); top: 50%; transform: translateY(-50%); color: #fff; opacity: .09; line-height: 0; }
+@media (max-width: 860px) { .pmark { right: -50px; } }
+.phero.tone h1 { color: #fff; } .phero.tone .lede { color: rgba(255,255,255,.86); }
+.phero.tone .eyebrow, .phero.tone .eyebrow a { color: #e3cfa9; }
+.phero.tone .ameta, .phero.tone .ameta a { color: rgba(255,255,255,.8); }
+.phero.tone + .sec, .crumbs + .phero.tone { border-top: 0; }
 
-/* cards with photographs */
-.cimg { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--tint); }
-.cimg img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.scard { padding: 0; overflow: hidden; }
-.scard .cbody { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+/* cards: plain colour and line icons */
+.scard { padding: 22px; overflow: hidden; }
+.scard .cbody { display: flex; flex-direction: column; flex: 1; padding-top: 16px; }
 .scard h3 { margin-top: 0; }
-.scard .sico { position: absolute; left: 16px; bottom: -20px; width: 44px; height: 44px; border-radius: 50%; background: var(--navy2); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(10,27,47,.25); }
-.scard .cimg { overflow: visible; } .scard .cimg img { border-radius: 10px 10px 0 0; } .scard .cbody { padding-top: 32px; }
-.scard:hover .cimg img, .icard:hover .cimg img, .office:hover img { transform: scale(1.06); }
-.scard .cimg { clip-path: inset(0 0 -30px 0 round 10px 10px 0 0); }
-.seccard { position: relative; padding: 0; min-height: 250px; overflow: hidden; border: 0; color: #fff; justify-content: flex-end; }
-.seccard > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-.seccard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,27,47,.05) 20%, rgba(10,27,47,.88) 100%); transition: background .3s; }
-.seccard .tcap { position: relative; z-index: 1; padding: 20px; }
+.scard .sico { width: 46px; height: 46px; border-radius: 50%; background: var(--navy2); color: #fff; display: grid; place-items: center; }
+.seccard { position: relative; padding: 0; min-height: 200px; overflow: hidden; border: 0; color: #fff; justify-content: flex-end; background: linear-gradient(150deg, var(--navy) 0%, var(--night) 100%); }
+.smark { position: absolute; right: -24px; top: -20px; line-height: 0; opacity: .1; } .smark svg { color: #fff; }
+.seccard .tcap { position: relative; padding: 20px; }
 .seccard .tcap svg { color: #e3cfa9; }
-.seccard h3 { color: #fff; margin: 8px 0 4px; } .seccard p { color: rgba(255,255,255,.82) !important; font-size: .86rem; margin: 0; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s, opacity .4s; }
-.seccard:hover > img { transform: scale(1.07); } .seccard:hover::after { background: linear-gradient(180deg, rgba(10,27,47,.2) 0%, rgba(10,27,47,.94) 100%); }
-.seccard:hover p, .seccard:focus p { max-height: 120px; opacity: 1; }
-.seccards.big .seccard { min-height: 300px; } .seccards.big .seccard p { max-height: none; opacity: 1; }
-@media (hover: none) { .seccard p { max-height: none; opacity: 1; } }
+.seccard h3 { color: #fff; margin: 8px 0 4px; } .seccard p { color: rgba(255,255,255,.82); font-size: .86rem; margin: 0; }
 .icard { padding: 0; overflow: hidden; transition: box-shadow .2s, transform .2s; }
 .icard:hover { box-shadow: 0 12px 30px rgba(10,27,47,.1); transform: translateY(-2px); }
-.icard .cbody { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-.office { border-top: 0; padding: 0 0 6px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(10,27,47,.06); }
-.office > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .6s; }
-.office > :not(img) { padding-left: 16px; padding-right: 16px; } .office .otype { margin-top: 14px; }
+.icard .cbody { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+.icard .gico { margin-bottom: 14px; }
+.office { border-top: 3px solid var(--navy); padding: 0 16px 10px; background: #fff; border-radius: 0 0 10px 10px; box-shadow: 0 1px 3px rgba(10,27,47,.1); }
+.office .otype { margin-top: 16px; }
 
-/* the firm, beside two photographs */
-.firmrow { align-items: center; }
-.framed { position: relative; margin: 0; padding: 0 0 60px 40px; }
-.framed img { border-radius: 10px; box-shadow: 0 24px 50px rgba(10,27,47,.18); }
-.framed .f2 { position: absolute; width: 55%; left: 0; bottom: 0; border: 6px solid #fff; }
-.framed::before { content: ""; position: absolute; right: -14px; top: -14px; width: 120px; height: 120px; border-top: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+/* the firm: heading beside the text */
+.firmrow { align-items: start; }
 
 /* how an engagement runs: a dark band with numbered steps */
-.steps { position: relative; color: #c9d5e2; background: linear-gradient(rgba(10,27,47,.94), rgba(10,27,47,.94)), var(--img) center/cover fixed var(--night); }
+.steps { position: relative; color: #c9d5e2; background: var(--night); }
 .steps h2 { color: #fff; }
 .stepline { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin: 34px 0 0; padding: 0; }
 .stepline li { counter-increment: s; position: relative; padding-top: 58px; font-size: .9rem; }
@@ -443,20 +431,18 @@ h2 { letter-spacing: -.01em; }
 .stepline li:last-child::after { display: none; }
 .stepline b { display: block; color: #fff; font-size: 1rem; margin-bottom: 6px; }
 @media (max-width: 1000px) { .stepline { grid-template-columns: 1fr 1fr; } .stepline li::after { display: none; } }
-@media (max-width: 640px) { .stepline { grid-template-columns: 1fr; } .framed { padding: 0 0 50px 20px; } .steps { background-attachment: scroll; } }
+@media (max-width: 640px) { .stepline { grid-template-columns: 1fr; } }
 
-/* the band before the footer, over a photograph */
-.band.photo { background: linear-gradient(rgba(10,27,47,.9), rgba(10,27,47,.9)), var(--img) center/cover var(--night); }
-.band.photo svg { color: var(--gold); }
-.credits summary { cursor: pointer; color: var(--navy); }
+/* the band before the footer */
+.band { background: var(--night); }
+.band svg { color: var(--gold); }
 
 /* sections rise into view as the page scrolls (only when the script runs; nothing is hidden without it) */
 .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
 .js .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hbg, .hin > *, .cue span { animation: none; }
+  .hin > *, .cue span { animation: none; }
   .js .rv { opacity: 1; transform: none; transition: none; }
-  .cimg img, .seccard > img, .office > img { transition: none; }
 }
 
 /* About: the practice at a glance, the peer review card and the practice areas (2026-12-14, from the firm profile) */
@@ -486,7 +472,7 @@ h2 { letter-spacing: -.01em; }
 .gintro { margin: 10px 0 0; max-width: 860px; }
 
 /* ICAI's CA India logo before the firm's name (2026-12-14, the CA's request): ICAI's own artwork, unchanged, on its
-   own white background (also over the home photograph), never recoloured; a separate image, not part of the name */
+   own white background (also over the dark opening screen), never recoloured; a separate image, not part of the name */
 .brand { display: flex; align-items: center; gap: 12px; }
 .hdr-ca { display: block; height: 42px; width: auto; background: #fff; padding: 2px; border-radius: 3px; flex: none; }
 @media (max-width: 640px) { .hdr-ca { height: 36px; } .brand { gap: 10px; } }
@@ -522,7 +508,7 @@ h2 { letter-spacing: -.01em; }
 .unote { margin-top: 16px; color: var(--mute); max-width: 900px; }
 @media (max-width: 860px) { .ucols { grid-template-columns: 1fr; } }
 
-/* Home: the right-hand "Live updates" panel in the opening screen (2026-12-15); headlines from content/updates.json */
+/* Home: the right-hand "Latest updates" panel in the opening screen (2026-12-15); headlines from content/updates.json */
 .hgrid.side { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 56px; align-items: center; }
 .uside { position: relative; background: rgba(10,27,47,.66); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 18px 20px 14px; color: #fff;
@@ -530,8 +516,6 @@ h2 { letter-spacing: -.01em; }
 .uhead { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.14); }
 .uhead b { font: 600 1.05rem/1 var(--sans); }
 .uhead span:last-child { margin-left: auto; font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; color: #e3cfa9; }
-.live { width: 9px; height: 9px; border-radius: 50%; background: #3ec27a; box-shadow: 0 0 0 0 rgba(62,194,122,.6); animation: pulse 2s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(62,194,122,.55); } 70% { box-shadow: 0 0 0 9px rgba(62,194,122,0); } 100% { box-shadow: 0 0 0 0 rgba(62,194,122,0); } }
 .uwin { height: 340px; overflow: hidden; position: relative; border-radius: 6px;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); }
@@ -555,7 +539,7 @@ h2 { letter-spacing: -.01em; }
   .uwin { height: 300px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .utrack, .live, .uside { animation: none; }
+  .utrack, .uside { animation: none; }
   .uwin { overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
   .ufeed[aria-hidden] { display: none; }
 }
@@ -576,7 +560,7 @@ h2 { letter-spacing: -.01em; }
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/">Home</a></li><li aria-current="page">Privacy notice and disclaimer</li></ol></div></nav>
 <section class="phero"><div class="wrap">
-  <p class="eyebrow">This website</p><h1>Privacy notice and disclaimer</h1><p class="lede">Last updated 14 December 2026.</p>
+  <p class="eyebrow">This website</p><h1>Privacy notice and disclaimer</h1><p class="lede">Last updated 15 December 2026.</p>
 </div></section><section class="sec"><div class="wrap narrow prose"><h2 id="who-is-responsible">Who is responsible</h2>
 <p>G A R P &amp; Associates, Chartered Accountants, 320/TF, C-1, Alpha-1 Krishna Apra Plaza, HDFC Bank, Greater Noida, Gautam Budh Nagar – 201308 ("the firm"), is responsible for personal data collected through www.garp.co.in, under the Digital Personal Data Protection Act, 2023.</p>
 <h2 id="what-is-collected-and-why">What is collected, and why</h2>
@@ -584,7 +568,7 @@ h2 { letter-spacing: -.01em; }
 <p>If you apply for a position by e-mail, your CV is used only for recruitment and is deleted one year after the position is filled, unless you join the firm.</p>
 <p>The website sets no cookies and uses no analytics or advertising tools. Your browser remembers that you accepted the notice shown on your first visit; that stays on your device. The site search and the compliance calendar run in your browser: what you search for and the calendar files you save are not sent to the firm.</p>
 <h2 id="where-it-is-processed">Where it is processed</h2>
-<p>The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts. The map and share links open Google Maps, LinkedIn or WhatsApp only when you choose them.</p>
+<p>The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts. The map links open Google Maps only when you choose them.</p>
 <h2 id="how-long-it-is-kept">How long it is kept</h2>
 <p>Enquiries that do not lead to an engagement are deleted within three years. Records of engagements are kept for as long as the law and the professional rules of the Institute of Chartered Accountants of India require.</p>
 <h2 id="your-rights">Your rights</h2>
@@ -592,7 +576,7 @@ h2 { letter-spacing: -.01em; }
 <h2 id="disclaimer">Disclaimer</h2>
 <p>The rules of the Institute of Chartered Accountants of India do not permit Chartered Accountants to advertise or solicit work. This website gives information about the firm to those who seek it; it is not an advertisement, solicitation or invitation.</p>
 <p>Nothing on this website, including the insights and the compliance calendar, is professional advice. Laws, forms and due dates change and may be extended; do not act on anything here without advice on your own facts. The firm accepts no liability for any loss arising from reliance on it. Writing to the firm through this website does not by itself create a professional relationship.</p>
-<p>Links to other websites are given for convenience; the firm is not responsible for their content.</p><h2 id="photographs">Photographs</h2><p>Photographs on this website are from <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a>, used under the <a href="https://unsplash.com/license" rel="noopener" target="_blank">Unsplash License</a>. They show places, buildings and objects; they are not photographs of the firm's offices, people or clients.</p><details class="credits"><summary>The photographs and their pages on Unsplash</summary><ul class="flist"><li><a href="https://unsplash.com/photos/a-body-of-water-with-a-city-in-the-background-nsunJX3Q9lg" rel="noopener" target="_blank">home-hero</a></li><li><a href="https://unsplash.com/photos/low-angle-photography-of-high-rise-building-pPxhM0CRzl4" rel="noopener" target="_blank">about</a></li><li><a href="https://unsplash.com/photos/hallway-between-glass-panel-doors-yWwob8kwOCk" rel="noopener" target="_blank">people</a></li><li><a href="https://unsplash.com/photos/macbook-air-beside-gold-colored-study-lamp-and-spiral-books-MNd-Rka1o0Q" rel="noopener" target="_blank">careers</a></li><li><a href="https://unsplash.com/photos/photo-of-library-with-turned-on-lights-sfL_QOnmy00" rel="noopener" target="_blank">insights</a></li><li><a href="https://unsplash.com/photos/open-monthly-planner-on-wooden-desk-FoKO4DpXamQ" rel="noopener" target="_blank">calendar</a></li><li><a href="https://unsplash.com/photos/modern-lobby-with-marble-reception-desk-and-plants-pt0nGH-NvoA" rel="noopener" target="_blank">contact</a></li><li><a href="https://unsplash.com/photos/chairs-beside-table-zCQsBI7ZltQ" rel="noopener" target="_blank">services-office</a></li><li><a href="https://unsplash.com/photos/aerial-view-of-city-buildings-during-daytime-LLK0mYl-lu0" rel="noopener" target="_blank">sectors</a></li><li><a href="https://unsplash.com/photos/a-close-up-of-a-stack-of-papers-3CLPBgNuX40" rel="noopener" target="_blank">svc-audit</a></li><li><a href="https://unsplash.com/photos/a-calculator-and-a-pen-sitting-on-top-of-a-piece-of-paper-Vs6ip7fsld8" rel="noopener" target="_blank">svc-tax</a></li><li><a href="https://unsplash.com/photos/oval-brown-wooden-conference-table-and-chairs-inside-conference-room-GWe0dlVD9e0" rel="noopener" target="_blank">svc-cfo</a></li><li><a href="https://unsplash.com/photos/graphs-of-performance-analytics-on-a-laptop-screen-JKUTrJ4vK00" rel="noopener" target="_blank">svc-mis</a></li><li><a href="https://unsplash.com/photos/the-bank-of-ornate-classical-columns-and-facade-714uXLBwczM" rel="noopener" target="_blank">svc-funding</a></li><li><a href="https://unsplash.com/photos/black-and-silver-laptop-computer-tR0jvlsmCuQ" rel="noopener" target="_blank">svc-accounting</a></li><li><a href="https://unsplash.com/photos/man-writing-on-paper-OQMZwNd3ThU" rel="noopener" target="_blank">svc-corporate</a></li><li><a href="https://unsplash.com/photos/a-large-machine-in-a-large-building-pWUyHVJgLhg" rel="noopener" target="_blank">sec-manufacturing</a></li><li><a href="https://unsplash.com/photos/grey-concrete-building-2_K82gx9Uk8" rel="noopener" target="_blank">sec-banking-public-sector</a></li><li><a href="https://unsplash.com/photos/black-electric-pylon-under-orange-clouds-during-daytime-Z_dnvde5wxc" rel="noopener" target="_blank">sec-energy-infrastructure</a></li><li><a href="https://unsplash.com/photos/grocery-store-aisle-with-stocked-shelves-rWMIbqmOxrY" rel="noopener" target="_blank">sec-fmcg-retail</a></li><li><a href="https://unsplash.com/photos/cable-network-M5tzZtFCOfs" rel="noopener" target="_blank">sec-media-technology</a></li><li><a href="https://unsplash.com/photos/electric-vehicle-charging-cable-plugged-into-car-xJLsHl0hIik" rel="noopener" target="_blank">sec-mobility-ev</a></li><li><a href="https://unsplash.com/photos/empty-hospital-corridor-with-benches-and-doors-Pk-KuizxQv8" rel="noopener" target="_blank">sec-healthcare</a></li><li><a href="https://unsplash.com/photos/several-tower-cranes-c9p30E94OUU" rel="noopener" target="_blank">sec-real-estate</a></li><li><a href="https://unsplash.com/photos/airplane-flying-over-high-rise-buildings-during-daytime-IfWy8BdCk_U" rel="noopener" target="_blank">off-greater-noida</a></li><li><a href="https://unsplash.com/photos/india-gate-war-memorial-in-new-delhi-XjKaPInYVCM" rel="noopener" target="_blank">off-new-delhi</a></li><li><a href="https://unsplash.com/photos/a-large-building-with-a-tower-and-a-clock-on-it-tEfOPZVRAJw" rel="noopener" target="_blank">off-pune</a></li><li><a href="https://unsplash.com/photos/taj-mahal-in-agra-at-sunset-sAB4BWrQ4Y4" rel="noopener" target="_blank">off-agra</a></li><li><a href="https://unsplash.com/photos/beige-dome-building-T0A4H155SxE" rel="noopener" target="_blank">off-indore</a></li><li><a href="https://unsplash.com/photos/a-close-up-of-a-calendar-on-a-table-r1CDF8HXgJY" rel="noopener" target="_blank">ins-tax</a></li><li><a href="https://unsplash.com/photos/a-pile-of-paper-with-a-lot-of-papers-on-top-of-it-0xfaLGdmtm4" rel="noopener" target="_blank">ins-gst</a></li><li><a href="https://unsplash.com/photos/stock-market-candlestick-chart-on-dark-screen-fiXLQXAhCfk" rel="noopener" target="_blank">ins-cma</a></li><li><a href="https://unsplash.com/photos/books-on-brown-wooden-shelf-Ft_Wn-K5YH8" rel="noopener" target="_blank">ins-company</a></li></ul></details></div></section>
+<p>Links to other websites are given for convenience; the firm is not responsible for their content.</p></div></section>
 </main>
 <footer class="foot">
   <div class="wrap fgrid">
@@ -649,10 +633,10 @@ h2 { letter-spacing: -.01em; }
     });
   });
 
-  // the header over the home photograph turns solid once the page scrolls
+  // the header over the opening screen turns solid once the page scrolls
   var top = document.querySelector('.top.over');
   if (top) { var hd = function () { top.classList.toggle('solid', window.scrollY > 40); }; hd(); window.addEventListener('scroll', hd, { passive: true }); }
-  // sections rise into view; figures under the home photograph count up (years such as 2013 are left as they are)
+  // sections rise into view; figures under the opening screen count up (years such as 2013 are left as they are)
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || !('IntersectionObserver' in window)) return;
   var count = function (b) {
@@ -668,7 +652,7 @@ h2 { letter-spacing: -.01em; }
       if (en.target.matches('.fact')) count(en.target.querySelector('b'));
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .framed, .srow, .panel, .gcard, .pa, .peer, .lgroup, .ucol').forEach(function (el) {
+  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .srow, .panel, .gcard, .pa, .peer, .lgroup, .ucol').forEach(function (el) {
     var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
     el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms'; io.observe(el);
   });

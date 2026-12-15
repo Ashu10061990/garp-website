@@ -7,7 +7,7 @@ order: 1
 experience: 37 years
 qualifications: Chartered Accountant
 ---
-Rajesh Garg is the firm's senior partner. Before joining the firm he spent much of his career in industry, most recently as Chief Financial Officer of Sikkim Power Transmission Limited.
+Rajesh Garg is the firm's senior partner. Before joining the firm he spent much of his career in industry, including as a chief financial officer.
 
 ## Areas of work
 

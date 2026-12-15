@@ -42,7 +42,7 @@ The firm prepares and certifies documents and analysis. It does not arrange loan
 
 - Information for factoring and bill discounting
 - TReDS registration and documentation
-- Supply chain finance arrangements
+- Information for supply chain finance limits
 
 ## Equity and Valuation
 
