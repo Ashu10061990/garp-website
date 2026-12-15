@@ -49,20 +49,13 @@ Preview before the pull request: `python3 -m http.server -d public 8080` and ope
 | A due date in the compliance calendar | `content/compliance-calendar.md` |
 | The privacy notice and disclaimer | `content/privacy.md` |
 | A government or regulator website on Useful links | `content/useful-links.md`: a line `- [Name](https://address): what it is for` under its group. Official sites only (ICAI allows links to government, regulators and professional bodies, never to a vendor or another firm); open the address first and change `checked:` to the date |
-| The "Latest from the tax departments" headlines | Nothing to edit: `tools/updates.py` collects them every morning into `content/updates.json` (never edit that file by hand) and the daily rebuild opens a pull request when they change; merge it to publish. To refresh now: `python3 tools/updates.py && python3 tools/build.py`. They show in the "Live updates" panel on the right of the home page's first screen and on Insights. Only official sources, never a private publisher's (ICAI) |
-| A stock photograph (banner or card) | `public/images/` and a row in `content/photos.md` (below) |
+| The "Latest from the tax departments" headlines | Nothing to edit: `tools/updates.py` collects them every morning into `content/updates.json` (never edit that file by hand) and the daily rebuild opens a pull request when they change; merge it to publish. To refresh now: `python3 tools/updates.py && python3 tools/build.py`. They show in the "Latest updates" panel on the right of the home page's first screen and on Insights. Only official sources, never a private publisher's (ICAI) |
 
-### Adding or changing a stock photograph
+### Photographs
 
-1. Only free photographs from https://unsplash.com (search with "Free" selected; never the "Unsplash+" ones), and
-   only places, buildings and objects: **no people**, so no one takes a model for the firm's staff or clients.
-2. Save two files in `public/images/`: `<name>.jpg` 1600×640 (the banner) and `<name>-card.jpg` 720×450 (the card),
-   under 400 KB each. From the photo's page, "Download" gives the original; any editor can crop it.
-3. Add the row `| <name> | https://unsplash.com/photos/<its page> |` to `content/photos.md`. The build stops if a
-   photograph is used but not listed there, or a file is missing.
-4. A service, sector or office uses `svc-<file name>`, `sec-<file name>` or `off-<file name>`; an insight names its
-   photograph with `image: <name>` (else it takes its practice area's).
-5. Photographs are cached for 30 days: to change one, give the new file a new name.
+Only passport-style photographs of the firm's own people (`public/photos/`). **No stock photographs, office pictures or
+other images**: ICAI's website advisory of 14 October 2020 does not allow them (see `docs/ICAI_RULES_AND_BRAND.md`).
+Banners and cards use a plain colour and a line icon, chosen by `icon:` in the service's or sector's file.
 
 ## How a content file is written
 

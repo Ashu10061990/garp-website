@@ -317,8 +317,8 @@ a.person:hover { border-color: var(--navy); box-shadow: 0 8px 24px rgba(12,37,65
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chev, .scard, .seccard { transition: none; } .scard:hover, .seccard:hover { transform: none; } }
 
-/* ---- photographs, colour and motion (2026-12-14). Photos: content/photos.md. Gold is an accent for rules,
-   eyebrows and buttons only, never on the firm's name (ICAI: the name stays plain, one colour). ---- */
+/* ---- colour and motion (2026-12-14; photographs removed 2026-12-15: ICAI allows only passport-style ones). Gold is an
+   accent for rules, eyebrows and buttons only, never on the firm's name (ICAI: the name stays plain, one colour). ---- */
 :root { --gold: #b8935a; --gold2: #9c7a45; --night: #0a1b2f; }
 .eyebrow { color: var(--gold2); }
 .eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--gold); vertical-align: middle; margin: -2px 10px 0 0; }
@@ -328,7 +328,7 @@ a.person:hover { border-color: var(--navy); box-shadow: 0 8px 24px rgba(12,37,65
 .btn.ghost.light { color: #fff; border-color: rgba(255,255,255,.7); background: transparent; } .btn.ghost.light:hover { background: rgba(255,255,255,.12); }
 h2 { letter-spacing: -.01em; }
 
-/* the header sits over the photograph on the home page, and turns solid on scroll */
+/* the header sits over the dark opening screen of the home page, and turns solid on scroll */
 .top.over { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; backdrop-filter: none; transition: background .3s, border-color .3s; }
 .top.over .firm, .top.over .firm span { color: #fff; }
 .top.over .burger span, .top.over .burger span::before, .top.over .burger span::after { background: #fff; }
@@ -348,10 +348,9 @@ h2 { letter-spacing: -.01em; }
   .top.over.solid .mainnav a.cta { color: #fff; }
 }
 
-/* the home photograph */
+/* the opening screen */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 90px; background: var(--night); border: 0; overflow: hidden; color: #fff; }
-.hbg { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,27,47,.92) 0%, rgba(10,27,47,.72) 45%, rgba(10,27,47,.25) 100%), var(--img) center/cover no-repeat; animation: kb 26s ease-out both; }
-@keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+.hbg { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 44px), repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, transparent 1px 44px), radial-gradient(900px 600px at 82% 18%, rgba(45,98,155,.55), transparent 70%), radial-gradient(700px 500px at 60% 110%, rgba(184,147,90,.16), transparent 70%), var(--night); }
 .hin { position: relative; }
 .hero .eyebrow { color: #e3cfa9; } .hero .eyebrow::before { background: var(--gold); }
 .hero h1 { color: #fff; font: 600 clamp(2.4rem, 6vw, 4.4rem)/1.08 var(--sans); max-width: 900px; }
@@ -363,7 +362,7 @@ h2 { letter-spacing: -.01em; }
 .cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: cue 1.8s infinite; }
 @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
-/* figures under the photograph */
+/* figures under the opening screen */
 .factband { background: var(--navy2); color: #c9d5e2; padding: 8px 0 26px; }
 .factband .facts { margin: 0 auto; border: 0; }
 @media (max-width: 640px) { .factband .fact:nth-child(odd) { border-left: 0; padding-left: 0; } }
@@ -374,48 +373,37 @@ h2 { letter-spacing: -.01em; }
 @media (max-width: 640px) { .factband .fact:nth-child(n+3) { border-top-color: rgba(255,255,255,.14); } }
 
 /* banners of the inner pages */
-.phero.photo { position: relative; color: #fff; border: 0; padding: 96px 0 84px; background: linear-gradient(100deg, rgba(10,27,47,.93) 0%, rgba(10,27,47,.78) 50%, rgba(10,27,47,.45) 100%), var(--img) center/cover no-repeat var(--night); }
-.phero.photo h1 { color: #fff; } .phero.photo .lede { color: rgba(255,255,255,.86); }
-.phero.photo .eyebrow, .phero.photo .eyebrow a { color: #e3cfa9; }
-.phero.photo .ameta, .phero.photo .ameta a { color: rgba(255,255,255,.8); }
-.phero.photo + .sec, .crumbs + .phero.photo { border-top: 0; }
+.phero.tone { position: relative; overflow: hidden; color: #fff; border: 0; padding: 72px 0 64px; background: repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 44px), repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, transparent 1px 44px), linear-gradient(100deg, var(--night) 0%, var(--navy) 100%); }
+.phero.tone .wrap { position: relative; }
+.pmark { position: absolute; right: max(20px, calc(50% - 580px)); top: 50%; transform: translateY(-50%); color: #fff; opacity: .09; line-height: 0; }
+@media (max-width: 860px) { .pmark { right: -50px; } }
+.phero.tone h1 { color: #fff; } .phero.tone .lede { color: rgba(255,255,255,.86); }
+.phero.tone .eyebrow, .phero.tone .eyebrow a { color: #e3cfa9; }
+.phero.tone .ameta, .phero.tone .ameta a { color: rgba(255,255,255,.8); }
+.phero.tone + .sec, .crumbs + .phero.tone { border-top: 0; }
 
-/* cards with photographs */
-.cimg { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--tint); }
-.cimg img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.scard { padding: 0; overflow: hidden; }
-.scard .cbody { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+/* cards: plain colour and line icons */
+.scard { padding: 22px; overflow: hidden; }
+.scard .cbody { display: flex; flex-direction: column; flex: 1; padding-top: 16px; }
 .scard h3 { margin-top: 0; }
-.scard .sico { position: absolute; left: 16px; bottom: -20px; width: 44px; height: 44px; border-radius: 50%; background: var(--navy2); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(10,27,47,.25); }
-.scard .cimg { overflow: visible; } .scard .cimg img { border-radius: 10px 10px 0 0; } .scard .cbody { padding-top: 32px; }
-.scard:hover .cimg img, .icard:hover .cimg img, .office:hover img { transform: scale(1.06); }
-.scard .cimg { clip-path: inset(0 0 -30px 0 round 10px 10px 0 0); }
-.seccard { position: relative; padding: 0; min-height: 250px; overflow: hidden; border: 0; color: #fff; justify-content: flex-end; }
-.seccard > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-.seccard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,27,47,.05) 20%, rgba(10,27,47,.88) 100%); transition: background .3s; }
-.seccard .tcap { position: relative; z-index: 1; padding: 20px; }
+.scard .sico { width: 46px; height: 46px; border-radius: 50%; background: var(--navy2); color: #fff; display: grid; place-items: center; }
+.seccard { position: relative; padding: 0; min-height: 200px; overflow: hidden; border: 0; color: #fff; justify-content: flex-end; background: linear-gradient(150deg, var(--navy) 0%, var(--night) 100%); }
+.smark { position: absolute; right: -24px; top: -20px; line-height: 0; opacity: .1; } .smark svg { color: #fff; }
+.seccard .tcap { position: relative; padding: 20px; }
 .seccard .tcap svg { color: #e3cfa9; }
-.seccard h3 { color: #fff; margin: 8px 0 4px; } .seccard p { color: rgba(255,255,255,.82) !important; font-size: .86rem; margin: 0; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s, opacity .4s; }
-.seccard:hover > img { transform: scale(1.07); } .seccard:hover::after { background: linear-gradient(180deg, rgba(10,27,47,.2) 0%, rgba(10,27,47,.94) 100%); }
-.seccard:hover p, .seccard:focus p { max-height: 120px; opacity: 1; }
-.seccards.big .seccard { min-height: 300px; } .seccards.big .seccard p { max-height: none; opacity: 1; }
-@media (hover: none) { .seccard p { max-height: none; opacity: 1; } }
+.seccard h3 { color: #fff; margin: 8px 0 4px; } .seccard p { color: rgba(255,255,255,.82); font-size: .86rem; margin: 0; }
 .icard { padding: 0; overflow: hidden; transition: box-shadow .2s, transform .2s; }
 .icard:hover { box-shadow: 0 12px 30px rgba(10,27,47,.1); transform: translateY(-2px); }
-.icard .cbody { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-.office { border-top: 0; padding: 0 0 6px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(10,27,47,.06); }
-.office > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .6s; }
-.office > :not(img) { padding-left: 16px; padding-right: 16px; } .office .otype { margin-top: 14px; }
+.icard .cbody { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+.icard .gico { margin-bottom: 14px; }
+.office { border-top: 3px solid var(--navy); padding: 0 16px 10px; background: #fff; border-radius: 0 0 10px 10px; box-shadow: 0 1px 3px rgba(10,27,47,.1); }
+.office .otype { margin-top: 16px; }
 
-/* the firm, beside two photographs */
-.firmrow { align-items: center; }
-.framed { position: relative; margin: 0; padding: 0 0 60px 40px; }
-.framed img { border-radius: 10px; box-shadow: 0 24px 50px rgba(10,27,47,.18); }
-.framed .f2 { position: absolute; width: 55%; left: 0; bottom: 0; border: 6px solid #fff; }
-.framed::before { content: ""; position: absolute; right: -14px; top: -14px; width: 120px; height: 120px; border-top: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+/* the firm: heading beside the text */
+.firmrow { align-items: start; }
 
 /* how an engagement runs: a dark band with numbered steps */
-.steps { position: relative; color: #c9d5e2; background: linear-gradient(rgba(10,27,47,.94), rgba(10,27,47,.94)), var(--img) center/cover fixed var(--night); }
+.steps { position: relative; color: #c9d5e2; background: var(--night); }
 .steps h2 { color: #fff; }
 .stepline { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin: 34px 0 0; padding: 0; }
 .stepline li { counter-increment: s; position: relative; padding-top: 58px; font-size: .9rem; }
@@ -424,20 +412,18 @@ h2 { letter-spacing: -.01em; }
 .stepline li:last-child::after { display: none; }
 .stepline b { display: block; color: #fff; font-size: 1rem; margin-bottom: 6px; }
 @media (max-width: 1000px) { .stepline { grid-template-columns: 1fr 1fr; } .stepline li::after { display: none; } }
-@media (max-width: 640px) { .stepline { grid-template-columns: 1fr; } .framed { padding: 0 0 50px 20px; } .steps { background-attachment: scroll; } }
+@media (max-width: 640px) { .stepline { grid-template-columns: 1fr; } }
 
-/* the band before the footer, over a photograph */
-.band.photo { background: linear-gradient(rgba(10,27,47,.9), rgba(10,27,47,.9)), var(--img) center/cover var(--night); }
-.band.photo svg { color: var(--gold); }
-.credits summary { cursor: pointer; color: var(--navy); }
+/* the band before the footer */
+.band { background: var(--night); }
+.band svg { color: var(--gold); }
 
 /* sections rise into view as the page scrolls (only when the script runs; nothing is hidden without it) */
 .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
 .js .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hbg, .hin > *, .cue span { animation: none; }
+  .hin > *, .cue span { animation: none; }
   .js .rv { opacity: 1; transform: none; transition: none; }
-  .cimg img, .seccard > img, .office > img { transition: none; }
 }
 
 /* About: the practice at a glance, the peer review card and the practice areas (2026-12-14, from the firm profile) */
@@ -467,7 +453,7 @@ h2 { letter-spacing: -.01em; }
 .gintro { margin: 10px 0 0; max-width: 860px; }
 
 /* ICAI's CA India logo before the firm's name (2026-12-14, the CA's request): ICAI's own artwork, unchanged, on its
-   own white background (also over the home photograph), never recoloured; a separate image, not part of the name */
+   own white background (also over the dark opening screen), never recoloured; a separate image, not part of the name */
 .brand { display: flex; align-items: center; gap: 12px; }
 .hdr-ca { display: block; height: 42px; width: auto; background: #fff; padding: 2px; border-radius: 3px; flex: none; }
 @media (max-width: 640px) { .hdr-ca { height: 36px; } .brand { gap: 10px; } }
@@ -503,7 +489,7 @@ h2 { letter-spacing: -.01em; }
 .unote { margin-top: 16px; color: var(--mute); max-width: 900px; }
 @media (max-width: 860px) { .ucols { grid-template-columns: 1fr; } }
 
-/* Home: the right-hand "Live updates" panel in the opening screen (2026-12-15); headlines from content/updates.json */
+/* Home: the right-hand "Latest updates" panel in the opening screen (2026-12-15); headlines from content/updates.json */
 .hgrid.side { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 56px; align-items: center; }
 .uside { position: relative; background: rgba(10,27,47,.66); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 18px 20px 14px; color: #fff;
@@ -511,8 +497,6 @@ h2 { letter-spacing: -.01em; }
 .uhead { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.14); }
 .uhead b { font: 600 1.05rem/1 var(--sans); }
 .uhead span:last-child { margin-left: auto; font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; color: #e3cfa9; }
-.live { width: 9px; height: 9px; border-radius: 50%; background: #3ec27a; box-shadow: 0 0 0 0 rgba(62,194,122,.6); animation: pulse 2s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(62,194,122,.55); } 70% { box-shadow: 0 0 0 9px rgba(62,194,122,0); } 100% { box-shadow: 0 0 0 0 rgba(62,194,122,0); } }
 .uwin { height: 340px; overflow: hidden; position: relative; border-radius: 6px;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); }
@@ -536,7 +520,7 @@ h2 { letter-spacing: -.01em; }
   .uwin { height: 300px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .utrack, .live, .uside { animation: none; }
+  .utrack, .uside { animation: none; }
   .uwin { overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
   .ufeed[aria-hidden] { display: none; }
 }

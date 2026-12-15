@@ -23,10 +23,10 @@
     });
   });
 
-  // the header over the home photograph turns solid once the page scrolls
+  // the header over the opening screen turns solid once the page scrolls
   var top = document.querySelector('.top.over');
   if (top) { var hd = function () { top.classList.toggle('solid', window.scrollY > 40); }; hd(); window.addEventListener('scroll', hd, { passive: true }); }
-  // sections rise into view; figures under the home photograph count up (years such as 2013 are left as they are)
+  // sections rise into view; figures under the opening screen count up (years such as 2013 are left as they are)
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || !('IntersectionObserver' in window)) return;
   var count = function (b) {
@@ -42,7 +42,7 @@
       if (en.target.matches('.fact')) count(en.target.querySelector('b'));
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .framed, .srow, .panel, .gcard, .pa, .peer, .lgroup, .ucol').forEach(function (el) {
+  document.querySelectorAll('.sec h2, .sechead, .scard, .seccard, .icard, .person, .office, .fact, .sub, .block, .stepline li, .srow, .panel, .gcard, .pa, .peer, .lgroup, .ucol').forEach(function (el) {
     var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
     el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms'; io.observe(el);
   });

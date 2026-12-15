@@ -16,4 +16,4 @@ Mukul Singhal leads the firm's direct and indirect tax practice.
 - Tax audit and financial advisory
 - Outsourced accounting and compliance for small and medium businesses
 
-He works with individuals, small and medium enterprises and large companies.
+He works with individuals, firms and companies.

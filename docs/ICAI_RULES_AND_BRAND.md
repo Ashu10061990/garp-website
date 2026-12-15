@@ -33,7 +33,7 @@ Sources:
   are encouraged to use it on websites; do not change the design, colours or white background; do not rotate,
   tilt, crop, shrink out of proportion or distort it. Since 2026-12-14 (PR #14, at the CA's request) it also sits
   in the header before the firm's name, as members print it beside the name on letterheads: a separate image on its
-  own white background (also over the home page's photograph), never merged with the name into one mark; the name
+  own white background (also over the home page's dark opening screen), never merged with the name into one mark; the name
   stays in plain type. It is also in the footer's "Regulator" column. Never recolour it to match the site or put it
   on navy without its white background.
 - A registered trademark of a device mark for the firm would collide with the logo ban; no ICAI text on
@@ -87,11 +87,27 @@ Also on the site since the revamp: a notice on first visit that the site is for 
 advertisement or solicitation (as PKF Sridhar & Santhanam do), a privacy notice for the enquiry form (DPDP Act,
 2023), and no client names. The 2026 Code allows client names only with each client's written permission.
 
-Photographs (2026-12-14, PR #12): the site uses stock photographs of cities, buildings and objects from Unsplash
-to look like the firms surveyed below, which open on a photograph or a video. They never show people (a model
-could be taken for the firm's staff or a client, which would be misleading), never show a building as if it were
-the firm's office, and the privacy page says they are stock images. The firm's name stays in plain white or navy
-type over them; gold is used only for lines and buttons.
+Corrections of 2026-12-15 (PR #23), after the site was read again against the sources above. Volume I of the 2026 Code
+was still not read (ICAI login), so this is not a clearance by ICAI:
+
+- **Photographs: passport style only.** The 2020 advisory, item 4, prohibits "photographs other than passport style";
+  the 2026 FAQs (ch. 8 Q23, para 3.3.9) add only galleries of professional events. The stock photographs added on
+  2026-12-14 (PR #12) were wrongly recorded here as acceptable; they are removed. Do not add any again.
+- **Certificate courses are not named.** ICAI's certificate courses may not be mentioned on stationery, though its
+  diplomas may (2026 FAQs ch. 7 Q8), and the 2020 advisory, item 22, bars "any other certification or accreditation"
+  on a website. The list on the About page is removed, diplomas included, to be safe. Peer review status may be shown
+  (2026 FAQs ch. 8 Q5).
+- **No debt collection.** A CA in practice cannot work as a collection or recovery agent (2026 FAQs, "Management
+  Consultancy and Other Services"). Say "receivables reports" or "legal advice on unpaid dues".
+- **No subjective or client-type claims** (advisory item 12): "large business houses", "multinational groups", "the
+  qualified team" and a partner's former employer by name are removed.
+- **No links to commercial companies** (advisory item 10): the LinkedIn and WhatsApp share buttons are removed. The
+  office map links (Google Maps) stay, as a way to find the address: to confirm.
+
+Only the firm can confirm (open on 2026-12-15): that each of the five offices is in the separate charge of a member of
+ICAI (Section 27 of the CA Act; failure is misconduct; 2020 Code, para 2.12); that the firm's name, partners and
+addresses match ICAI's records (para 3.3.18), Indore and Pune in particular; and that the advocate's profile is
+allowed by the Bar Council's rules. Then ask ICAI's Ethical Standards Board about the site and keep its reply.
 
 ## 4. What large firms' sites do (survey of 20, 2026-12-14)
 

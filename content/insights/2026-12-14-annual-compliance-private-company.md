@@ -3,7 +3,6 @@ title: A private company's year in company law filings
 date: 2026-12-14
 type: Checklist
 summary: The meetings, returns and forms a private limited company files in a year under the Companies Act, 2013, in date order, for a year ending 31 March.
-image: ins-company
 services: corporate
 ---
 A private company's annual compliance is mostly predictable: the same meetings and forms each year, timed from the end of the financial year and from the annual general meeting. This checklist assumes a financial year ending 31 March and an AGM held on 30 September. Additional forms apply to particular events (a change of director, an allotment of shares, a charge), each within its own time limit.

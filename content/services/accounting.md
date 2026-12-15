@@ -26,7 +26,7 @@ For a business without its own accounts team, or whose team is stretched, the fi
 
 - Vendor invoices checked against orders and receipts
 - Payment schedules and vendor ledger reconciliations
-- Customer invoicing and collection follow-up
+- Customer invoicing and receivables reports
 - Ageing reports
 
 ## Financial Statements
