@@ -261,7 +261,7 @@ def tel(n):
     return "tel:" + re.sub(r"[^+0-9]", "", n)
 
 
-NAV_ITEMS = [("/about/", "About"), ("/services/", "Services"), ("/sectors/", "Sectors"), ("/insights/", "Insights"),
+NAV_ITEMS = [("/", "Home"), ("/about/", "About"), ("/services/", "Services"), ("/sectors/", "Sectors"), ("/insights/", "Insights"),
              ("/people/", "People"), ("/careers/", "Careers"),
              ("/useful-links/", "Useful links")]
 
@@ -515,7 +515,7 @@ def home():
     ld = {"@context": "https://schema.org", "@type": "AccountingService", "name": FIRM_TEXT, "url": SITE + "/",
           "email": FIRMF["email"], "telephone": FIRMF["phone"], "foundingDate": FIRMF["established"],
           "address": {"@type": "PostalAddress", "streetAddress": OFFICES[0]["address"].replace(";", ","), "addressCountry": "IN"}}
-    return page("/", f"{FIRM} · Chartered Accountants", FIRMF["lede"], "\n\n".join(parts), jsonld=ld, over=True)
+    return page("/", f"{FIRM} · Chartered Accountants", FIRMF["lede"], "\n\n".join(parts), active="/", jsonld=ld, over=True)
 
 
 GLANCE_ICONS = {"offices": "pin", "audit": "audit", "partner-led engagements": "building", "representation": "bank",

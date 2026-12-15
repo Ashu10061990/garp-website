@@ -180,8 +180,9 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
   .offices { grid-template-columns: repeat(3, 1fr); }
   .two { grid-template-columns: 1fr; gap: 32px; }
 }
-/* the phone menu from 1000 px down: below that the eight links, the search and Contact no longer fit on one line */
-@media (max-width: 1000px) {
+/* the phone menu from 1080 px down: below that the menu and the firm's name no longer fit on one line. The
+   .top.over colours further down start at 1081 px: keep the two together */
+@media (max-width: 1080px) {
   .burger { display: block; width: 40px; height: 40px; cursor: pointer; position: relative; }
   .burger span, .burger span::before, .burger span::after { position: absolute; left: 9px; width: 22px; height: 2px; background: var(--ink); content: ""; }
   .burger span { top: 19px; } .burger span::before { top: -7px; left: 0; } .burger span::after { top: 7px; left: 0; }
@@ -351,7 +352,7 @@ h2 { letter-spacing: -.01em; }
 .top.over { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; backdrop-filter: none; transition: background .3s, border-color .3s; }
 .top.over .firm, .top.over .firm span { color: #fff; }
 .top.over .burger span, .top.over .burger span::before, .top.over .burger span::after { background: #fff; }
-@media (min-width: 861px) {
+@media (min-width: 1081px) {
   .top.over .mainnav > li > a { color: rgba(255,255,255,.88); }
   .top.over .mainnav > li > a:hover, .top.over .mainnav > li > a[aria-current] { background: rgba(255,255,255,.12); color: #fff; }
   .top.over .mainnav a.cta { background: var(--gold); }
@@ -361,7 +362,7 @@ h2 { letter-spacing: -.01em; }
 .top.over.solid .burger span, .top.over.solid .burger span::before, .top.over.solid .burger span::after,
 .top.over:has(.navt:checked) .burger span, .top.over:has(.navt:checked) .burger span::before, .top.over:has(.navt:checked) .burger span::after { background: var(--ink); }
 .top.over:has(.navt:checked) .firm { color: var(--ink); } .top.over:has(.navt:checked) .firm span { color: var(--mute); }
-@media (min-width: 861px) {
+@media (min-width: 1081px) {
   .top.over.solid .mainnav > li > a { color: var(--ink2); }
   .top.over.solid .mainnav > li > a:hover { background: var(--tint); color: var(--navy); }
   .top.over.solid .mainnav a.cta { color: #fff; }
@@ -552,7 +553,7 @@ h2 { letter-spacing: -.01em; }
     <div class="brand"><img class="hdr-ca" src="/ca-india.svg" width="128" height="100" alt="CA India, the logo of the Institute of Chartered Accountants of India">
       <a class="firm" href="/">G A R P &amp; Associates<span>Chartered Accountants</span></a></div>
     <input type="checkbox" id="navt" class="navt" aria-label="Menu"><label for="navt" class="burger" aria-hidden="true"><span></span></label>
-    <nav aria-label="Main"><ul class="mainnav"><li><a href="/about/">About</a></li><li class="has-menu"><a href="/services/">Services</a><ul class="menu"><li><a href="/services/audit/">Audit &amp; Assurance</a></li><li><a href="/services/tax/">Direct &amp; Indirect Tax</a></li><li><a href="/services/cfo/">CFO Services</a></li><li><a href="/services/mis/">MIS &amp; Financial Reporting</a></li><li><a href="/services/funding/">Funding &amp; Credit Documentation</a></li><li><a href="/services/accounting/">Outsourced Accounting &amp; Payroll</a></li><li><a href="/services/corporate/">Corporate Law &amp; Secretarial</a></li><li class="menu-all"><a href="/services/">All services</a></li></ul></li><li><a href="/sectors/">Sectors</a></li><li><a href="/insights/">Insights</a></li><li><a href="/people/" aria-current="page">People</a></li><li><a href="/careers/">Careers</a></li><li><a href="/useful-links/">Useful links</a></li>
+    <nav aria-label="Main"><ul class="mainnav"><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li class="has-menu"><a href="/services/">Services</a><ul class="menu"><li><a href="/services/audit/">Audit &amp; Assurance</a></li><li><a href="/services/tax/">Direct &amp; Indirect Tax</a></li><li><a href="/services/cfo/">CFO Services</a></li><li><a href="/services/mis/">MIS &amp; Financial Reporting</a></li><li><a href="/services/funding/">Funding &amp; Credit Documentation</a></li><li><a href="/services/accounting/">Outsourced Accounting &amp; Payroll</a></li><li><a href="/services/corporate/">Corporate Law &amp; Secretarial</a></li><li class="menu-all"><a href="/services/">All services</a></li></ul></li><li><a href="/sectors/">Sectors</a></li><li><a href="/insights/">Insights</a></li><li><a href="/people/" aria-current="page">People</a></li><li><a href="/careers/">Careers</a></li><li><a href="/useful-links/">Useful links</a></li>
       <li><a class="navsearch" href="/search/" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a></li>
       <li><a class="cta" href="/contact/">Contact</a></li></ul></nav>
   </div>
