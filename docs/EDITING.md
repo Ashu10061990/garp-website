@@ -49,6 +49,7 @@ Preview before the pull request: `python3 -m http.server -d public 8080` and ope
 | A due date in the compliance calendar | `content/compliance-calendar.md` |
 | The privacy notice and disclaimer | `content/privacy.md` |
 | A government or regulator website on Useful links | `content/useful-links.md`: a line `- [Name](https://address): what it is for` under its group. Official sites only (ICAI allows links to government, regulators and professional bodies, never to a vendor or another firm); open the address first and change `checked:` to the date |
+| The "Latest from the tax departments" headlines | Nothing to edit: `tools/updates.py` collects them every morning into `content/updates.json` (never edit that file by hand) and the daily rebuild opens a pull request when they change; merge it to publish. To refresh now: `python3 tools/updates.py && python3 tools/build.py`. Only official sources, never a private publisher's (ICAI) |
 | A stock photograph (banner or card) | `public/images/` and a row in `content/photos.md` (below) |
 
 ### Adding or changing a stock photograph

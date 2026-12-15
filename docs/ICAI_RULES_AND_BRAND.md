@@ -68,6 +68,10 @@ services (audit and attest services may only be "pull", which a website is); sec
 newsletters; job and articleship openings; links to ICAI, government and regulators' sites; peer review status;
 a client login.
 
+The "Latest from the tax departments" panel (2026-12-15) is within "links to government and regulators' sites":
+only the departments' own headlines, dated, each linking to the official text, with no comment, no claim about the
+firm and no private publisher's content. Do not add a commercial news source (Taxmann, TaxGuru, a law portal) to it.
+
 Not permitted, so removed or reworded:
 
 | On the old site | Why | Now |
