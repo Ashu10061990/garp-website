@@ -8,7 +8,7 @@ How to add an insight, an opening, a person or a service: docs/EDITING.md. ICAI'
 docs/ICAI_RULES_AND_BRAND.md (read them before adding a claim). The firm's name is always set in plain type: a
 decorative name counts as a logo under ICAI's rules. Python 3.9+, standard library only.
 
-public/photos/, public/images/ (stock photographs, listed in content/photos.md) and public/ca-india.svg are kept as
+public/photos/ and public/ca-india.svg are kept as
 they are; everything else in public/ is written by this script.
 """
 import datetime
