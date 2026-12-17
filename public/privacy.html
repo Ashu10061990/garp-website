@@ -561,15 +561,16 @@ h2 { letter-spacing: -.01em; }
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/">Home</a></li><li aria-current="page">Privacy notice and disclaimer</li></ol></div></nav>
 <section class="phero"><div class="wrap">
-  <p class="eyebrow">This website</p><h1>Privacy notice and disclaimer</h1><p class="lede">Last updated 15 December 2026.</p>
+  <p class="eyebrow">This website</p><h1>Privacy notice and disclaimer</h1><p class="lede">Last updated 17 December 2026.</p>
 </div></section><section class="sec"><div class="wrap narrow prose"><h2 id="who-is-responsible">Who is responsible</h2>
 <p>G A R P &amp; Associates, Chartered Accountants, 320/TF, C-1, Alpha-1 Krishna Apra Plaza, HDFC Bank, Greater Noida, Gautam Budh Nagar – 201308 ("the firm"), is responsible for personal data collected through www.garp.co.in, under the Digital Personal Data Protection Act, 2023.</p>
 <h2 id="what-is-collected-and-why">What is collected, and why</h2>
 <p>Only what you type into the enquiry form: your name, organisation, e-mail address, phone number, the subject and your message. The firm uses it to reply to your enquiry and, if you become a client, to keep a record of how the engagement began. It is not used for marketing and is not sold or shared, except as required by law.</p>
 <p>If you apply for a position by e-mail, your CV is used only for recruitment and is deleted one year after the position is filled, unless you join the firm.</p>
-<p>The website sets no cookies and uses no analytics or advertising tools. Your browser remembers that you accepted the notice shown on your first visit; that stays on your device. The site search and the compliance calendar run in your browser: what you search for and the calendar files you save are not sent to the firm.</p>
+<p>The website sets no cookies and uses no advertising tools or outside analytics such as Google Analytics. Your browser remembers that you accepted the notice shown on your first visit; that stays on your device.</p>
+<p>The firm counts how its pages are used. When a page opens, a short message records the page, the website you came from (its name only), whether the screen is a phone, tablet or computer, the hour, any campaign label in the link you followed, and whether this is the first page of a visit or a first visit from that browser. Your browser keeps two markers for that last point; they hold no number that identifies you. Only totals for each day are kept: no name, no identifier and no internet address, so the firm cannot tell from them who visited. The site search and the compliance calendar run in your browser: what you search for and the calendar files you save are not sent to the firm.</p>
 <h2 id="where-it-is-processed">Where it is processed</h2>
-<p>The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts. The map links open Google Maps only when you choose them.</p>
+<p>The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The same company keeps the page counts for the firm, also in Mumbai. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts. The map links open Google Maps only when you choose them.</p>
 <h2 id="how-long-it-is-kept">How long it is kept</h2>
 <p>Enquiries that do not lead to an engagement are deleted within three years. Records of engagements are kept for as long as the law and the professional rules of the Institute of Chartered Accountants of India require.</p>
 <h2 id="your-rights">Your rights</h2>
@@ -657,6 +658,26 @@ h2 { letter-spacing: -.01em; }
     var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
     el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms'; io.observe(el);
   });
+})();
+(function () {
+  if (!/^(www\.)?garp\.co\.in$/.test(location.hostname) || navigator.webdriver) return;
+  var v = 0, n = 0, c = '', d = 'desktop', path = location.pathname, ref = '';
+  try {
+    if (!sessionStorage.getItem('garp-visit')) { sessionStorage.setItem('garp-visit', '1'); v = 1; }
+    if (!localStorage.getItem('garp-seen')) { localStorage.setItem('garp-seen', '1'); n = 1; }
+  } catch (x) { v = 1; }
+  try {
+    var q = new URLSearchParams(location.search), src = q.get('utm_source');
+    if (src) { c = [src, q.get('utm_medium') || '', q.get('utm_campaign') || ''].join('|').toLowerCase().slice(0, 80); }
+    if (document.referrer) ref = new URL(document.referrer).hostname;
+    var w = Math.min(window.innerWidth || 1e9, screen.width || 1e9);
+    d = w < 768 ? 'phone' : w < 1100 && matchMedia('(pointer: coarse)').matches ? 'tablet' : 'desktop';
+  } catch (x) {}
+  var canon = document.querySelector('link[rel=canonical]');
+  if (canon && /\/404\.html$/.test(canon.href)) path = '/404' + (/^\/[\w\/.\-]{1,100}$/.test(path) ? path : '/other');
+  var url = 'https://keiritech.com/api/track', body = JSON.stringify({ p: 'garp', path: path, ref: ref, v: v, n: n, d: d, c: c });
+  try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return; } catch (x) {}
+  try { fetch(url, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'content-type': 'text/plain' }, body: body }).catch(function () {}); } catch (x) {}
 })();
 
 </script>
