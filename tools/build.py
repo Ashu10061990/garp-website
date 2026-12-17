@@ -368,7 +368,7 @@ def page(path, title, desc, body, active="", trail=None, extra_js="", jsonld=Non
 {footer()}
 {GATE}
 <script>
-{JS}{extra_js}
+{JS}{TRACK}{extra_js}
 </script>
 </body>
 </html>
@@ -1013,6 +1013,7 @@ REG = registration()
 CSS = (TOOLS / "site.css").read_text()
 JS = (TOOLS / "site.js").read_text()
 FORM_JS = (TOOLS / "form.js").read_text()
+TRACK = re.sub(r"(?m)^\s*//.*\n", "", (TOOLS / "track.js").read_text())   # its notes stay in tools/, not on the pages
 GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search", "useful-links")
 
 

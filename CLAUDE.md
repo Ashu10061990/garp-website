@@ -14,6 +14,7 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 | `tools/build.py` | Builds `public/` from `content/` (Python 3.9+, standard library only, its own small Markdown reader). Checks that every `services`, `sectors`, `contacts`, `author`, `icon` and `photo` named in a content file exists. Banners and cards are plain navy with a line icon: a service's or sector's own `icon:`, an insight's first practice area's (`phero(tone=…)`, `insight_icon()`). `--check` fails if `public/` is not what the content builds. Deletes and rewrites the generated folders on every run |
 | `tools/site.css`, `tools/site.js` | The stylesheet and the script every page carries inline (the notice on entry, the phone menu, "Copy link"; since 2026-12-14, PR #12: the header over the home page's dark opening screen turning solid on scroll, sections rising into view, the figures counting up; all off under reduced motion, nothing hidden without the script). Gold (`--gold`) is for rules, eyebrows and buttons only, never the firm's name |
 | `tools/form.js`, `tools/insights.js`, `tools/calendar.js`, `tools/search.js` | Inline on one page each: the contact form; the Insights filters (search, type, practice area, year, kept in the address); the calendar (twelve months from the current one, a law filter, an `.ics` file per month, made in the browser); the site search (reads `/search-index.json`) |
+| `tools/track.js` | The firm's own count of visits (since 2026-12-17), inline on every page without its comments: one message per page opened to Keiri Tech's counter, `POST https://keiritech.com/api/track` with `p: 'garp'` (the keiritech repo, `api/src/routes/track.mjs`). Only www.garp.co.in sends it. Read at https://keiritech.com/traffic?site=garp by a Keiri Tech admin |
 | `docs/EDITING.md` | How the firm adds an insight, an opening or a person through GitHub, and how each content file is written |
 | `docs/ICAI_RULES_AND_BRAND.md` | What ICAI allows on the website, why the firm has no logo, the options for a brand name, and the 20 firm sites surveyed. **Read it before adding a claim, a logo or a new section** |
 | `infra/aws/site.sh` | Creates and publishes the AWS side: Route 53 zone, ACM certificate, S3 bucket `garp-site-<account>`, CloudFront distribution (comment `garp.co.in website`), edge function `garp-edge`, publish role `garp-site-publish`; `upload`, `cutover`, `rollback` |
@@ -83,7 +84,11 @@ hosting; where it conflicts with this file on infrastructure, the handbook wins.
 ## Data it reads and writes
 The contact form's fields (name, organisation, e-mail, phone, service, message) are sent to Keiri Tech's data API,
 stored there (DynamoDB, `COL#siteEnquiries`, `kind: garp`) and mailed to office@garp.co.in; `privacy.html` says
-so. No cookies, no analytics; localStorage keeps only the visitor's acceptance of the notice. `tools/updates.py`
+so. No cookies and no outside analytics. The firm's own count (`tools/track.js`, 2026-12-17) sends the page's path, the
+referring site's host, the kind of device, the utm tags and whether it is a first page or a first visit; Keiri Tech's data
+API keeps daily totals only (`TRAFFIC#garp / <day>`), no name, id or IP address. If what it sends changes, change
+`content/privacy.md` in the same pull request. localStorage keeps the acceptance of the notice and `garp-seen`;
+sessionStorage keeps `garp-visit`. Never show a visitor counter on the site. `tools/updates.py`
 reads two public government pages each morning (on GitHub's machine, not the visitor's) and writes
 `content/updates.json`; the visitor's browser only follows the links.
 
@@ -98,6 +103,8 @@ reads two public government pages each morning (on GitHub's machine, not the vis
 - The official headlines: `python3 tools/updates.py` (prints how many items each source gave, or why it could not
   read one), then build and look at the panel on `/` and `/insights/#official`; every link must open the
   government's page or PDF.
+- The count: the route's tests are in keiritech (`cd api && node --test test/track.test.mjs`). A local preview sends
+  nothing; on the live site open a page and look for it on https://keiritech.com/traffic?site=garp.
 - The form: the route's tests are in keiritech (`cd api && node --test test/enquiries.test.mjs`). Locally the page
   posts to the live API, which refuses `localhost` (no CORS): you see the fallback e-mail link. On the live site,
   send one enquiry and check it reaches office@garp.co.in.
@@ -135,6 +142,7 @@ Newest first. Columns: date · change · files · what users notice · pull requ
 
 | Date | Change | Files | What users notice | PR |
 |---|---|---|---|---|
+| 2026-12-17 | feat(site): the firm's own count of visits | `tools/track.js` (new), `tools/build.py` (`TRACK`), `content/privacy.md`, `public/` (rebuilt), `CLAUDE.md` | Nothing on the pages looks different. The privacy notice explains the count (daily totals, no name, identifier or internet address). The figures (pages, where visits came from, devices, hours, addresses not found, enquiries by subject) are on keiritech.com/traffic, garp.co.in tab, for the admin. Needs keiritech's pull request live first | PR #26 |
 | 2026-12-15 | feat(site): Home in the top menu | `tools/build.py` (`NAV_ITEMS`; the home page marked as current), `tools/site.css` (the menu button from 1080 px down; the home header's white menu text from 1081 px up), `public/` (rebuilt), `CLAUDE.md` | The menu starts with Home, on computers and phones. Screens 1001 to 1080 px wide now get the menu button, because the longer menu ran into the firm's name there. On the home page at 861 to 1000 px the opened menu had white text on white; it is readable now | PR #24 |
 | 2026-12-15 | fix(site): ICAI website rules — stock photographs, certificate courses, debt-collection wording, subjective claims and the LinkedIn / WhatsApp buttons removed | `public/images/` and `content/photos.md` (removed), `tools/build.py` (`phero(tone=…)`, `insight_icon`, the photo code removed), `tools/site.css`, `tools/site.js`, `content/firm.md`, `content/people/` (five), `content/services/accounting.md`, `funding.md`, `content/sectors/banking-public-sector.md`, `content/insights/*.md` (`image:` removed), `content/privacy.md`, `public/` (rebuilt), `docs/ICAI_RULES_AND_BRAND.md`, `docs/EDITING.md`, `CLAUDE.md` | Banners and cards are plain navy with line icons; only the firm's own people are shown in photographs. The About page no longer lists certificate courses; people and services are described in neutral words; the panel is called "Latest updates"; an insight is shared by e-mail or by copying its link | PR #23 |
 | 2026-12-15 | feat(site): the official updates in a "Live updates" panel on the right of the home page's opening screen | `tools/build.py` (`updates_side`, the hero as text and panel; the two-column section left the home page), `tools/site.css` (`.hgrid.side`, `.uside`, `.uwin`, `.ufeed`), `public/` (rebuilt), `CLAUDE.md` | The first screen of www.garp.co.in has a dark glass panel on the right, "Live updates" with a green live dot, listing the latest income-tax and GST headlines, each tagged and dated, scrolling slowly upwards (it stops under the mouse) with a link to all updates; on a phone it sits under the buttons. The two-column block lower down the home page is gone; Insights keeps it | PR #21 |

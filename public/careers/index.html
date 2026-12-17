@@ -650,6 +650,26 @@ h2 { letter-spacing: -.01em; }
     el.classList.add('rv'); el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms'; io.observe(el);
   });
 })();
+(function () {
+  if (!/^(www\.)?garp\.co\.in$/.test(location.hostname) || navigator.webdriver) return;
+  var v = 0, n = 0, c = '', d = 'desktop', path = location.pathname, ref = '';
+  try {
+    if (!sessionStorage.getItem('garp-visit')) { sessionStorage.setItem('garp-visit', '1'); v = 1; }
+    if (!localStorage.getItem('garp-seen')) { localStorage.setItem('garp-seen', '1'); n = 1; }
+  } catch (x) { v = 1; }
+  try {
+    var q = new URLSearchParams(location.search), src = q.get('utm_source');
+    if (src) { c = [src, q.get('utm_medium') || '', q.get('utm_campaign') || ''].join('|').toLowerCase().slice(0, 80); }
+    if (document.referrer) ref = new URL(document.referrer).hostname;
+    var w = Math.min(window.innerWidth || 1e9, screen.width || 1e9);
+    d = w < 768 ? 'phone' : w < 1100 && matchMedia('(pointer: coarse)').matches ? 'tablet' : 'desktop';
+  } catch (x) {}
+  var canon = document.querySelector('link[rel=canonical]');
+  if (canon && /\/404\.html$/.test(canon.href)) path = '/404' + (/^\/[\w\/.\-]{1,100}$/.test(path) ? path : '/other');
+  var url = 'https://keiritech.com/api/track', body = JSON.stringify({ p: 'garp', path: path, ref: ref, v: v, n: n, d: d, c: c });
+  try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return; } catch (x) {}
+  try { fetch(url, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'content-type': 'text/plain' }, body: body }).catch(function () {}); } catch (x) {}
+})();
 
 (function () {
   var h = location.hash && document.querySelector('details.job' + location.hash); if (h) h.open = true;
