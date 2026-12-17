@@ -667,7 +667,7 @@ h2 { letter-spacing: -.01em; }
   });
 })();
 (function () {
-  if (!/^(www\.)?garp\.co\.in$/.test(location.hostname) || navigator.webdriver) return;
+  if (!/^(www\.)?garp\.co\.in$/.test(location.hostname) || navigator.webdriver || location.pathname === '/traffic/') return;
   var v = 0, n = 0, c = '', d = 'desktop', path = location.pathname, ref = '';
   try {
     if (!sessionStorage.getItem('garp-visit')) { sessionStorage.setItem('garp-visit', '1'); v = 1; }
