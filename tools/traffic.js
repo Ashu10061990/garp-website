@@ -107,7 +107,7 @@
     return '<span class="tf-seg" role="group">' + opts.map(function (o) { return '<button type="button" data-' + name + '="' + o[0] + '" aria-pressed="' + (String(o[0]) === String(on)) + '">' + o[1] + '</button>'; }).join('') + '</span>';
   }
   function draw() {
-    var p = data.products[0] || { views: 0, visits: 0, newVisitors: 0, days: {}, pages: [], refs: [], devices: {}, hours: {}, camps: [] }, q = data.enquiries, ds = dayList();
+    var p = data.products[0] || { views: 0, visits: 0, newVisitors: 0, days: {}, pages: [], refs: [], devices: {}, hours: {}, camps: [], cities: [], states: [] }, q = data.enquiries, ds = dayList();
     var lost = p.pages.filter(function (x) { return x[0].indexOf('/404/') === 0; }), pages = p.pages.filter(function (x) { return lost.indexOf(x) < 0; });
     var known = p.refs.reduce(function (s, r) { return s + r[1]; }, 0), dev = { phone: 'Phone', tablet: 'Tablet', desktop: 'Computer' }, devs = Object.keys(dev).map(function (k) { return [k, p.devices[k] || 0]; });
     var refs = p.refs.map(function (r) { return [esc(source(r[0])), fmt(r[1]), pct(r[1], p.visits)]; });
@@ -118,6 +118,9 @@
         '<button type="button" class="btn ghost" id="tf-csv">Download CSV</button><button type="button" class="btn ghost" id="tf-out">Sign out</button></div>' +
       '<div class="tf-tiles">' + tile(fmt(p.views), 'page views') + tile(fmt(p.visits), 'visits') + tile(fmt(p.newVisitors), 'first-time visitors') + tile(p.visits ? (p.views / p.visits).toFixed(1) : '0', 'pages a visit') + tile(fmt(q.total), 'enquiries from the form') + '</div>' +
       '<h2>' + METRICS[metric] + ', day by day</h2>' + bars(ds.map(function (d) { return (p.days[d] || {})[metric] || 0; }), ds.map(day), Math.ceil(ds.length / 7)) +
+      '<h2>Where visitors are</h2><div class="tf-two tf-near"><div><h3>States</h3>' + table(['State', 'Visits', 'Share'], (p.states || []).map(function (x) { return [esc(x[0]), fmt(x[1]), pct(x[1], p.visits)]; }), 'Counted from 18 December 2026.') +
+        '</div><div><h3>Cities</h3>' + table(['City', 'Visits', 'Share'], (p.cities || []).map(function (x) { return [esc(x[0]), fmt(x[1]), pct(x[1], p.visits)]; }), 'Counted from 18 December 2026.') + '</div></div>' +
+      '<p class="small">From the internet connection, so a phone on mobile data can show the city of its network rather than where the person is. Some connections give the state but not the city.</p>' +
       '<div class="tf-two"><div><h3>Pages</h3>' + table(['Page', 'Views', 'Share'], pages.map(function (x) { return ['<a href="' + esc(x[0] === '/privacy' ? '/privacy.html' : x[0] === '/' ? '/' : x[0] + '/') + '">' + esc(x[0]) + '</a>', fmt(x[1]), pct(x[1], p.views)]; }), 'Nothing counted in this period.') +
         (lost.length ? '<h3>Addresses not found</h3>' + table(['Address', 'Views'], lost.map(function (x) { return [esc(x[0].slice(4)), fmt(x[1])]; })) : '') + '</div>' +
         '<div><h3>Where visits came from</h3>' + table(['Source', 'Visits', 'Share'], refs, 'No visit in this period.') +
@@ -132,7 +135,7 @@
     $('tf-csv').onclick = function () {
       var rows = [['day', 'page_views', 'visits', 'first_time_visitors', 'enquiries']];
       ds.forEach(function (d) { var x = p.days[d] || {}; rows.push([d, x.views || 0, x.visits || 0, x.newVisitors || 0, q.days[d] || 0]); });
-      [[['page', 'views'], p.pages], [['source', 'visits'], p.refs], [['label', 'visits'], p.camps], [['device', 'views'], devs], [['hour_ist', 'views'], hours.map(function (k) { return [k, p.hours[k] || 0]; })], [['enquiry_subject', 'enquiries'], q.topics]]
+      [[['page', 'views'], p.pages], [['source', 'visits'], p.refs], [['label', 'visits'], p.camps], [['state', 'visits'], p.states || []], [['city', 'visits'], p.cities || []], [['device', 'views'], devs], [['hour_ist', 'views'], hours.map(function (k) { return [k, p.hours[k] || 0]; })], [['enquiry_subject', 'enquiries'], q.topics]]
         .forEach(function (l) { rows.push([], l[0]); rows = rows.concat(l[1]); });
       // a cell that starts like a formula is kept as text: addresses and labels come from outside
       var cell = function (v) { v = String(v); if (/^[=+@\-\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
