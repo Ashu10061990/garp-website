@@ -14,6 +14,7 @@
 .tf-bars em { position: absolute; top: calc(100% + 5px); left: 0; font: 400 .74rem/1 var(--sans); color: var(--mute); white-space: nowrap; }
 .tf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin: 28px 0; }
 .tf-two > div { min-width: 0; }
+.tf-two.tf-near { margin: 0 0 8px; }
 #tf h3 { margin: 26px 0 8px; }
 .tf-t { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .tf-t th, .tf-t td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
