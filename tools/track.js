@@ -2,10 +2,10 @@
 // (POST https://keiritech.com/api/track, api/src/routes/track.mjs in the keiritech repo): the page's path, the host of
 // the site the visitor came from, the kind of device, the campaign tags of a shared link, and whether this is the
 // first page of a visit (sessionStorage) and of a browser that has not been here before (localStorage). No cookie, no
-// id, nothing typed or about the person; privacy.md says so. The figures are read on https://keiritech.com/traffic?site=garp.
+// id, nothing typed or about the person; privacy.md says so. The figures are read on /traffic/ (tools/traffic.js), which is not counted itself.
 // Only the live site counts: a local preview sends nothing.
 (function () {
-  if (!/^(www\.)?garp\.co\.in$/.test(location.hostname) || navigator.webdriver) return;
+  if (!/^(www\.)?garp\.co\.in$/.test(location.hostname) || navigator.webdriver || location.pathname === '/traffic/') return;
   var v = 0, n = 0, c = '', d = 'desktop', path = location.pathname, ref = '';
   try {
     if (!sessionStorage.getItem('garp-visit')) { sessionStorage.setItem('garp-visit', '1'); v = 1; }

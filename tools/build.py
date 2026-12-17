@@ -333,7 +333,7 @@ def crumbs(trail):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol>{items}</ol></div></nav>'
 
 
-def page(path, title, desc, body, active="", trail=None, extra_js="", jsonld=None, kind="website", over=False, image=None):
+def page(path, title, desc, body, active="", trail=None, extra_js="", jsonld=None, kind="website", over=False, image=None, private=False):
     """A whole page. path: its address, such as '/services/audit/'."""
     full = title if title.startswith(FIRM) else f"{title} · {FIRM}"
     d = e(plain(desc, 300))
@@ -343,7 +343,7 @@ def page(path, title, desc, body, active="", trail=None, extra_js="", jsonld=Non
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{full}</title>
+<title>{full}</title>{NOINDEX if private else ''}
 <meta name="description" content="{d}">
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="{kind}">
@@ -978,6 +978,14 @@ def privacy():
                 body, trail=[("Privacy notice and disclaimer", None)])
 
 
+def traffic():
+    """The firm's own traffic figures, behind a sign-in: in no menu, sitemap or search index, and noindex."""
+    css, js = (TOOLS / "traffic.css").read_text(), strip_notes((TOOLS / "traffic.js").read_text())
+    body = phero("For the firm", "Website traffic", "How this website is used. Daily totals only; nobody is identified.") + \
+        f'<style>{css}</style><section class="sec"><div class="wrap" id="tf"><noscript><p>This page needs JavaScript.</p></noscript></div></section>'
+    return page("/traffic/", "Website traffic", "For the firm only.", body, extra_js="\n" + js, private=True)
+
+
 def not_found():
     body = phero("Page not found", "This page is not here", "It may have moved when the website was rebuilt in December 2026. Search the site, or start from one of these.") + '''
 <section class="sec"><div class="wrap"><ul class="chips big"><li><a href="/services/">Services</a></li><li><a href="/insights/">Insights</a></li>
@@ -1003,7 +1011,7 @@ def search_index():
 
 
 def sitemap(paths):
-    urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in paths if p not in ("/404.html", "/search/"))
+    urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in paths if p not in ("/404.html", "/search/", "/traffic/"))
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
 
 
@@ -1013,8 +1021,16 @@ REG = registration()
 CSS = (TOOLS / "site.css").read_text()
 JS = (TOOLS / "site.js").read_text()
 FORM_JS = (TOOLS / "form.js").read_text()
-TRACK = re.sub(r"(?m)^\s*//.*\n", "", (TOOLS / "track.js").read_text())   # its notes stay in tools/, not on the pages
-GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search", "useful-links")
+NOINDEX = '\n<meta name="robots" content="noindex, nofollow">'
+
+
+def strip_notes(js):
+    """A script without its comment lines: the notes stay in tools/, not on the pages."""
+    return re.sub(r"(?m)^\s*//.*\n", "", js)
+
+
+TRACK = strip_notes((TOOLS / "track.js").read_text())
+GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search", "useful-links", "traffic")
 
 
 def build(out):
@@ -1022,7 +1038,7 @@ def build(out):
     pages = {"/": home(), "/about/": about(), "/services/": services_index(), "/sectors/": sectors_index(),
              "/people/": people_index(), "/insights/": insights_index(), "/careers/": careers_page(),
              "/compliance-calendar/": calendar_page(), "/contact/": contact_page(), "/search/": search_page(),
-             "/useful-links/": useful_links(), "/privacy.html": privacy(), "/404.html": not_found()}
+             "/useful-links/": useful_links(), "/privacy.html": privacy(), "/404.html": not_found(), "/traffic/": traffic()}
     pages.update({f"/services/{s['slug']}/": service_page(s) for s in SERVICES})
     pages.update({f"/sectors/{s['slug']}/": sector_page(s) for s in SECTORS})
     pages.update({f"/people/{p['slug']}/": person_page(p) for p in PEOPLE})
