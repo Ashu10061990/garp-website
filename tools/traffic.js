@@ -106,6 +106,16 @@
   function seg(name, opts, on) {
     return '<span class="tf-seg" role="group">' + opts.map(function (o) { return '<button type="button" data-' + name + '="' + o[0] + '" aria-pressed="' + (String(o[0]) === String(on)) + '">' + o[1] + '</button>'; }).join('') + '</span>';
   }
+  function when(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '';
+    return d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+  function enquiryList(l) {
+    return '<h2>Enquiries received</h2><p class="small">From the contact form, newest first. Each was also mailed to office@garp.co.in; the message is in that mail.</p>' +
+      table(['Received (IST)', 'Name', 'Organisation', 'E-mail', 'Phone', 'Subject'], (l || []).map(function (e) {
+        return [esc(when(e.at)), esc(e.name), esc(e.company || '-'), e.email ? '<a href="mailto:' + esc(e.email) + '">' + esc(e.email) + '</a>' : '-', e.phone ? '<a href="tel:' + esc(e.phone.replace(/[^\d+]/g, '')) + '">' + esc(e.phone) + '</a>' : '-', esc(e.topic || 'No subject chosen')];
+      }), 'No enquiry in this period.').replace('class="tf-t"', 'class="tf-t tf-enq"');
+  }
   function draw() {
     var p = data.products[0] || { views: 0, visits: 0, newVisitors: 0, days: {}, pages: [], refs: [], devices: {}, hours: {}, camps: [], cities: [], states: [] }, q = data.enquiries, ds = dayList();
     var lost = p.pages.filter(function (x) { return x[0].indexOf('/404/') === 0; }), pages = p.pages.filter(function (x) { return lost.indexOf(x) < 0; });
@@ -127,6 +137,7 @@
         '<h3>Links with a label</h3>' + table(['Label', 'Visits'], p.camps.map(function (x) { return [esc(x[0].split('|').filter(Boolean).join(' · ')), fmt(x[1])]; }), 'None in this period.') +
         '<h3>Devices</h3>' + table(['Device', 'Views', 'Share'], devs.map(function (x) { return [dev[x[0]], fmt(x[1]), pct(x[1], p.views)]; })) +
         '<h3>Enquiries by subject</h3>' + table(['Subject', 'Enquiries'], q.topics.map(function (x) { return [esc(x[0]), fmt(x[1])]; }), 'No enquiry in this period.') + '</div></div>' +
+      enquiryList(q.list) +
       '<h3>Hour of the day (IST), page views</h3>' + bars(hours.map(function (k) { return p.hours[k] || 0; }), hours.map(function (k) { return k + ':00'; }), 3) +
       '<p class="small">' + day(data.from) + ' to ' + day(data.to) + ' ' + data.to.slice(0, 4) + '. A visit is the first page of a browser session; a first-time visitor is a browser not seen before. Counted since 17 December 2026. Some browsers block the count, so the true figures are a little higher. Nobody is identified.</p>';
     [].forEach.call(box.querySelectorAll('[data-days]'), function (b) { b.onclick = function () { days = +b.dataset.days; load(); }; });
