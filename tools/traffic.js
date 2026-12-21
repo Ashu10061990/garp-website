@@ -5,8 +5,8 @@
 // ends when the tab is closed or on Sign out. The page is in no menu, sitemap or search index, and is marked noindex.
 (function () {
   var COGNITO = 'https://cognito-idp.ap-south-1.amazonaws.com/', CLIENT = '2fh794t0g11d1411s1fs8i196d';
-  var REPORT = 'https://keiritech.com/api/track/report', KEY = 'garp-traffic';
-  var $ = function (id) { return document.getElementById(id); }, box = $('tf'), days = 30, metric = 'visits', data = null, S = null, seq = 0;
+  var REPORT = 'https://keiritech.com/api/track/report', VISITS = 'https://keiritech.com/api/track/visits', KEY = 'garp-traffic';
+  var $ = function (id) { return document.getElementById(id); }, box = $('tf'), days = 30, metric = 'visits', data = null, log = null, find = '', open = {}, S = null, seq = 0;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var fmt = function (n) { return Number(n || 0).toLocaleString('en-IN'); };
   var pct = function (n, t) { return t ? Math.round(100 * n / t) + '%' : '0%'; };
@@ -32,7 +32,7 @@
     S = { id: a.IdToken, refresh: a.RefreshToken || refresh, exp: Date.now() + (a.ExpiresIn || 3600) * 1000 };
     try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (x) {}
   }
-  function drop() { S = null; data = null; try { sessionStorage.removeItem(KEY); } catch (x) {} }
+  function drop() { S = null; data = null; log = null; try { sessionStorage.removeItem(KEY); } catch (x) {} }
   function token() {
     if (!S) return Promise.reject(fail('Please sign in again.', 'SIGNIN'));
     if (S.exp - Date.now() > 60000) return Promise.resolve(S.id);
@@ -73,14 +73,22 @@
   function load() {
     var mine = ++seq;
     box.innerHTML = '<p class="small">Loading the last ' + days + ' days…</p>';
+    var visits;
     token().then(function (t) {
+      // the visits one by one (at most 30 days); the rest of the page does not wait on them or fail with them
+      visits = fetch(VISITS + '?site=garp&limit=800&days=' + Math.min(30, days), { headers: { authorization: 'Bearer ' + t }, credentials: 'omit' })
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
       return fetch(REPORT + '?site=garp&days=' + days, { headers: { authorization: 'Bearer ' + t }, credentials: 'omit' }).catch(function () { throw fail('Could not load the figures. Check your connection and try again.'); });
     }).then(function (r) {
       if (r.status === 401) throw fail('Your sign-in has ended. Please sign in again.', 'SIGNIN');
       if (r.status === 403) throw fail('This account may not see the figures. Sign in with the administrator account.', 'SIGNIN');
       if (!r.ok) throw fail('Could not load the figures. Please try again.');
       return r.json();
-    }).then(function (j) { if (mine === seq) { data = j; draw(); } }).catch(function (e) {
+    }).then(function (j) {
+      if (mine !== seq) return;
+      data = j; log = undefined; draw();
+      return visits.then(function (l) { if (mine === seq) { log = l; drawLog(); } });
+    }).catch(function (e) {
       if (mine !== seq) return;
       if (e.code === 'SIGNIN') { drop(); return signInForm(e.message); }
       box.innerHTML = '<p class="form-status err" role="alert">' + esc(e.message) + '</p><p><button class="btn" type="button" id="tf-again">Try again</button></p>';
@@ -116,6 +124,53 @@
         return [esc(when(e.at)), esc(e.name), esc(e.company || '-'), e.email ? '<a href="mailto:' + esc(e.email) + '">' + esc(e.email) + '</a>' : '-', e.phone ? '<a href="tel:' + esc(e.phone.replace(/[^\d+]/g, '')) + '">' + esc(e.phone) + '</a>' : '-', esc(e.topic || 'No subject chosen')];
       }), 'No enquiry in this period.').replace('class="tf-t"', 'class="tf-t tf-enq"');
   }
+  // every visit (2026-12-21): the pages in order and what was done on each; a visitor is a random id, never a name
+  var DEVICE = { phone: 'Phone', tablet: 'Tablet', desktop: 'Computer' };
+  function stay(v) { return v.acts.reduce(function (s, a) { return s + (a.n === 'leave' ? parseInt(a.x, 10) || 0 : 0); }, 0); }
+  function dur(s) { return !s ? '-' : s < 60 ? s + ' s' : s < 3600 ? Math.floor(s / 60) + ' min ' + s % 60 + ' s' : (s / 3600).toFixed(1) + ' h'; }
+  function from(v) { return v.camp ? v.camp.split('|').filter(Boolean).join(' · ') : v.ref ? source(v.ref) : 'Direct or not known'; }
+  function done(v) { return v.acts.filter(function (a) { return a.n !== 'leave'; }); }
+  function named(v) { return 'Visitor ' + (v.visitor || v.vid).slice(-4); }
+  function steps(v) {
+    var by = {}, out = [], used = {};
+    v.acts.forEach(function (a) { (by[a.p] = by[a.p] || []).push(a); });
+    v.pages.forEach(function (g) { out.push([g.t, '<b>' + esc(g.p) + '</b>']); if (!used[g.p]) { used[g.p] = 1; add(g.p); } });
+    Object.keys(by).forEach(function (p) { if (!used[p]) { out.push([by[p][0].t, '<b>' + esc(p) + '</b>']); add(p); } });
+    function add(p) { (by[p] || []).forEach(function (a) { out.push(['', (a.n === 'leave' ? esc(a.x) : a.n === 'submit' ? 'Sent the form' : 'Clicked ' + esc(a.x))]); }); }
+    return '<ol class="tf-steps">' + out.map(function (s) { return '<li' + (s[0] ? '' : ' class="did"') + '>' + (s[0] ? '<span>' + esc(new Date(s[0]).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' })) + '</span> ' : '') + s[1] + '</li>'; }).join('') + '</ol>';
+  }
+  function drawLog() {
+    var el = $('tf-log'); if (!el) return;
+    if (!log) { el.innerHTML = '<h2>Visits, one by one</h2><p class="small">' + (log === undefined ? 'Loading…' : 'The visits could not be loaded. Refresh the page to try again.') + '</p>'; return; }
+    var V = log.visits, times = {}, stays = V.map(stay).filter(Boolean), sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    V.forEach(function (v) { if (v.visitor) times[v.visitor] = (times[v.visitor] || 0) + 1; });
+    var tile = function (n, t) { return '<div><b>' + n + '</b><span>' + t + '</span></div>'; };
+    el.innerHTML = '<h2>Visits, one by one</h2><p class="small">' + fmt(V.length) + (V.length >= log.limit ? ' newest visits' : ' visits') + ' in the last ' + log.days + ' days. Click a visit for its pages and what was done on each.</p>' +
+      '<div class="tf-tiles">' + tile(fmt(V.length), 'visits logged') + tile(fmt(V.filter(function (v) { return done(v).length; }).length), 'did something on a page') +
+      tile(V.length ? (sum(V.map(function (v) { return v.pages.length; })) / V.length).toFixed(1) : '0', 'pages a visit') + tile(dur(stays.length ? Math.round(sum(stays) / stays.length) : 0), 'a visit, on average') +
+      tile(fmt(Object.keys(times).filter(function (k) { return times[k] > 1; }).length), 'browsers that came back') + '</div>' +
+      '<div class="form-group"><label for="tf-find">Filter</label><input id="tf-find" type="search" placeholder="A page, a source, a place, a button…"></div><div id="tf-rows"></div>' +
+      '<p class="small">Logged since 21 December 2026 and kept for 180 days. A visitor is a random code kept in the browser, never a name. Many visits from abroad with no time and no action are programs that read websites, not people.</p>';
+    $('tf-find').value = find;
+    $('tf-find').oninput = function () { find = this.value; rows(); };
+    rows();
+    function rows() {
+      var q = find.trim().toLowerCase(), hit = V.filter(function (v) {
+        return !q || [named(v), DEVICE[v.device], v.city, v.state, from(v)].concat(v.pages.map(function (g) { return g.p; }), v.acts.map(function (a) { return a.x; })).join(' ').toLowerCase().indexOf(q) >= 0;
+      }), some = hit.slice(0, 300);
+      $('tf-rows').innerHTML = '<p class="small" role="status">' + fmt(hit.length) + ' found' + (hit.length > 300 ? ', the newest 300 shown' : '') + '</p><table class="tf-t tf-enq tf-v"><thead><tr>' +
+        ['Began (IST)', 'Who', 'Came from', 'Device', 'Place', 'Pages', 'Stayed', 'Actions'].map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + some.map(function (v, i) {
+          var cell = function (h, x) { return '<td data-h="' + h + '">' + x + '</td>'; }, last = v.pages[v.pages.length - 1];
+          return '<tr><td><button type="button" data-i="' + i + '" aria-expanded="' + !!open[v.vid] + '">' + esc(when(v.start)) + '</button></td>' +
+            cell('Who', esc(named(v)) + (times[v.visitor] > 1 ? ' <em>' + times[v.visitor] + ' visits</em>' : '') + (v.newVisitor ? ' <em>first time</em>' : '')) + cell('Came from', esc(from(v))) + cell('Device', DEVICE[v.device] || '-') + cell('Place', esc(v.city || v.state || '-')) +
+            cell('Pages', v.pages.length ? '<b>' + v.pages.length + '</b> ' + esc(v.pages[0].p) + (v.pages.length > 1 ? ' → ' + esc(last.p) : '') : '-') + cell('Stayed', dur(stay(v))) + cell('Actions', fmt(done(v).length)) + '</tr>' +
+            (open[v.vid] ? '<tr class="tf-open"><td colspan="8">' + steps(v) + '</td></tr>' : '');
+        }).join('') + (some.length ? '' : '<tr><td colspan="8" class="small">' + (V.length ? 'No visit matches the filter.' : 'No visit logged yet.') + '</td></tr>') + '</tbody></table>';
+      [].forEach.call($('tf-rows').querySelectorAll('button'), function (b) {
+        b.closest('tr').onclick = function () { var v = some[b.dataset.i], i = b.dataset.i; open[v.vid] = !open[v.vid]; rows(); $('tf-rows').querySelector('[data-i="' + i + '"]').focus({ preventScroll: true }); };
+      });
+    }
+  }
   function draw() {
     var p = data.products[0] || { views: 0, visits: 0, newVisitors: 0, days: {}, pages: [], refs: [], devices: {}, hours: {}, camps: [], cities: [], states: [] }, q = data.enquiries, ds = dayList();
     var lost = p.pages.filter(function (x) { return x[0].indexOf('/404/') === 0; }), pages = p.pages.filter(function (x) { return lost.indexOf(x) < 0; });
@@ -137,17 +192,20 @@
         '<h3>Links with a label</h3>' + table(['Label', 'Visits'], p.camps.map(function (x) { return [esc(x[0].split('|').filter(Boolean).join(' · ')), fmt(x[1])]; }), 'None in this period.') +
         '<h3>Devices</h3>' + table(['Device', 'Views', 'Share'], devs.map(function (x) { return [dev[x[0]], fmt(x[1]), pct(x[1], p.views)]; })) +
         '<h3>Enquiries by subject</h3>' + table(['Subject', 'Enquiries'], q.topics.map(function (x) { return [esc(x[0]), fmt(x[1])]; }), 'No enquiry in this period.') + '</div></div>' +
-      enquiryList(q.list) +
+      enquiryList(q.list) + '<div id="tf-log"></div>' +
       '<h3>Hour of the day (IST), page views</h3>' + bars(hours.map(function (k) { return p.hours[k] || 0; }), hours.map(function (k) { return k + ':00'; }), 3) +
-      '<p class="small">' + day(data.from) + ' to ' + day(data.to) + ' ' + data.to.slice(0, 4) + '. A visit is the first page of a browser session; a first-time visitor is a browser not seen before. Counted since 17 December 2026. Some browsers block the count, so the true figures are a little higher. Nobody is identified.</p>';
+      '<p class="small">' + day(data.from) + ' to ' + day(data.to) + ' ' + data.to.slice(0, 4) + '. A visit is the first page of a browser session; a first-time visitor is a browser not seen before. Counted since 17 December 2026. Some browsers block the count, so the true figures are a little higher. No visitor is named; only an enquiry carries a name.</p>';
     [].forEach.call(box.querySelectorAll('[data-days]'), function (b) { b.onclick = function () { days = +b.dataset.days; load(); }; });
     [].forEach.call(box.querySelectorAll('[data-metric]'), function (b) { b.onclick = function () { metric = b.dataset.metric; draw(); }; });
+    drawLog();
     $('tf-out').onclick = function () { var r = S && S.refresh; drop(); signInForm(); if (r) cognito('RevokeToken', { ClientId: CLIENT, Token: r }).catch(function () {}); };
     $('tf-csv').onclick = function () {
       var rows = [['day', 'page_views', 'visits', 'first_time_visitors', 'enquiries']];
       ds.forEach(function (d) { var x = p.days[d] || {}; rows.push([d, x.views || 0, x.visits || 0, x.newVisitors || 0, q.days[d] || 0]); });
       [[['page', 'views'], p.pages], [['source', 'visits'], p.refs], [['label', 'visits'], p.camps], [['state', 'visits'], p.states || []], [['city', 'visits'], p.cities || []], [['device', 'views'], devs], [['hour_ist', 'views'], hours.map(function (k) { return [k, p.hours[k] || 0]; })], [['enquiry_subject', 'enquiries'], q.topics]]
         .forEach(function (l) { rows.push([], l[0]); rows = rows.concat(l[1]); });
+      rows.push([], ['visit_began', 'visitor', 'first_time', 'came_from', 'device', 'place', 'pages', 'seconds_in_view', 'actions']);
+      ((log && log.visits) || []).forEach(function (v) { rows.push([when(v.start), named(v), v.newVisitor, from(v), DEVICE[v.device] || '', v.city || v.state, v.pages.map(function (g) { return g.p; }).join(' > '), stay(v), done(v).length]); });
       // a cell that starts like a formula is kept as text: addresses and labels come from outside
       var cell = function (v) { v = String(v); if (/^[=+@\-\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(function (r) { return r.map(cell).join(','); }).join('\n')], { type: 'text/csv' }));

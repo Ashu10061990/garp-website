@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-18
+updated: 2026-12-21
 ---
 ## Who is responsible
 
@@ -13,11 +13,13 @@ If you apply for a position by e-mail, your CV is used only for recruitment and 
 
 The website sets no cookies and uses no advertising tools or outside analytics such as Google Analytics. Your browser remembers that you accepted the notice shown on your first visit; that stays on your device.
 
-The firm counts how its pages are used. When a page opens, a short message records the page, the website you came from (its name only), whether the screen is a phone, tablet or computer, the city and state your internet connection appears to be in (worked out by Amazon Web Services from the connection; the address itself is not kept), the hour, any campaign label in the link you followed, and whether this is the first page of a visit or a first visit from that browser. Your browser keeps two markers for that last point; they hold no number that identifies you. Only totals for each day are kept: no name, no identifier and no internet address, so the firm cannot tell from them who visited. The site search and the compliance calendar run in your browser: what you search for and the calendar files you save are not sent to the firm.
+The firm counts how its pages are used. When a page opens, a short message records the page, the website you came from (its name only), whether the screen is a phone, tablet or computer, the city and state your internet connection appears to be in (worked out by Amazon Web Services from the connection; the address itself is not kept), the hour, any campaign label in the link you followed, and whether this is the first page of a visit or a first visit from that browser. The firm keeps the totals for each day.
+
+Since 21 December 2026 the firm also keeps a log of each visit for 180 days, to see which pages are useful: the pages opened, in order and when, the links and buttons clicked (their labels), whether a form was sent, how long each page was in view and how far it was scrolled, with the device, city and state, and source described above. To tell one visit from the next, your browser keeps two random codes in its own storage, one for the visit and one for the browser, so that a browser that returns is recognised as the same one. The codes are made at random and say nothing about you, and they are gone when you clear this site's data in your browser. The log holds no name, no internet address and nothing you typed, and the firm does not try to work out who a visitor is. The site search and the compliance calendar run in your browser: what you search for and the calendar files you save are not sent to the firm, though the log notes that a button was clicked.
 
 ## Where it is processed
 
-The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The same company keeps the page counts for the firm, also in Mumbai. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts. The map links open Google Maps only when you choose them.
+The form is delivered by Keiri Tech's enquiry service, which stores the enquiry on Amazon Web Services in Mumbai and e-mails it to office@garp.co.in, on the firm's behalf and only for that purpose. The same company keeps the page counts and the log of visits for the firm, also in Mumbai. The website itself is served by Amazon Web Services; the fonts are loaded from Google Fonts. The map links open Google Maps only when you choose them.
 
 ## How long it is kept
 

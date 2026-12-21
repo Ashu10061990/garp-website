@@ -981,7 +981,7 @@ def privacy():
 def traffic():
     """The firm's own traffic figures, behind a sign-in: in no menu, sitemap or search index, and noindex."""
     css, js = (TOOLS / "traffic.css").read_text(), strip_notes((TOOLS / "traffic.js").read_text())
-    body = phero("For the firm", "Website traffic", "How this website is used. Daily totals only; nobody is identified.") + \
+    body = phero("For the firm", "Website traffic", "How this website is used. No visitor is named.") + \
         f'<style>{css}</style><section class="sec"><div class="wrap" id="tf"><noscript><p>This page needs JavaScript.</p></noscript></div></section>'
     return page("/traffic/", "Website traffic", "For the firm only.", body, extra_js="\n" + js, private=True)
 
