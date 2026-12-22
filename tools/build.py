@@ -461,12 +461,12 @@ def home():
     side = updates_side()
     parts = [f'''<section class="hero">
   <div class="hbg" aria-hidden="true"></div>
-  <div class="wrap hgrid{' side' if side else ''}"><div class="hin">
+  <div class="wrap hgrid side{' two' if side else ''}"><div class="hin">
     <p class="eyebrow">Chartered Accountants · established {e(FIRMF["established"])}</p>
     <h1>{FIRM}</h1>
     <p class="lede">{inline(FIRMF["lede"])}</p>
     <p class="btns"><a class="btn gold" href="/services/">Practice areas</a><a class="btn ghost light" href="/contact/">Contact the firm</a></p>
-  </div>{side}</div>
+  </div>{due_side()}{side}</div>
   <a class="cue" href="#firm" aria-label="Scroll to the firm"><span></span></a>
 </section>
 
@@ -507,8 +507,7 @@ def home():
 </div></section>
 
 <section class="sec band"><div class="wrap bandgrid">
-  <div>{icon("cal", 28)}<h2>Coming due</h2><div id="cdue"><p>Monthly, quarterly and annual due dates under income tax, GST, labour laws and company law, month by month, to add to your own calendar.</p></div>
-    <p class="small cdnote">Extensions are read from the official notice pages every morning. Check the notice before relying on a date.</p>
+  <div>{icon("cal", 28)}<h2>Compliance calendar</h2><p>Monthly, quarterly and annual due dates under income tax, GST, labour laws and company law, month by month, to add to your own calendar.</p>
     <p><a class="btn gold" href="/compliance-calendar/">Open the calendar</a></p></div>
   <div>{icon("building", 28)}<h2>Careers and articleship</h2><p>{careers} in the firm's offices.</p>
     <p><a class="btn ghost light" href="/careers/">Careers</a></p></div>
@@ -751,6 +750,16 @@ def updates_side(n=12):
     </div>
     <p class="ufoot">From {names}. <a href="/insights/#official">All updates</a></p>
   </aside>'''
+
+
+def due_side():
+    """The home page's 'Coming due' panel beside 'Latest updates' (2026-12-22): the next due dates from today, drawn in
+    the browser by tools/comingdue.js from the calendar's data, with the extension labels of the daily watch."""
+    return """<aside class="uside dside" aria-labelledby="dside-h">
+    <p class="uhead"><b id="dside-h">Coming due</b><span>Compliance calendar</span></p>
+    <div id="cdue"><p class="dfall">Monthly, quarterly and annual due dates under income tax, GST, PF and ESI and company law.</p></div>
+    <p class="ufoot">Extensions read daily from official notices; check the notice before relying on a date. <a href="/compliance-calendar/">Full calendar</a></p>
+  </aside>"""
 
 
 def insights_index():
