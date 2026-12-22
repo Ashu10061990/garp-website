@@ -507,7 +507,8 @@ def home():
 </div></section>
 
 <section class="sec band"><div class="wrap bandgrid">
-  <div>{icon("cal", 28)}<h2>Compliance calendar</h2><p>Monthly, quarterly and annual due dates under income tax, GST, labour laws and company law, month by month, to add to your own calendar.</p>
+  <div>{icon("cal", 28)}<h2>Coming due</h2><div id="cdue"><p>Monthly, quarterly and annual due dates under income tax, GST, labour laws and company law, month by month, to add to your own calendar.</p></div>
+    <p class="small cdnote">Extensions are read from the official notice pages every morning. Check the notice before relying on a date.</p>
     <p><a class="btn gold" href="/compliance-calendar/">Open the calendar</a></p></div>
   <div>{icon("building", 28)}<h2>Careers and articleship</h2><p>{careers} in the firm's offices.</p>
     <p><a class="btn ghost light" href="/careers/">Careers</a></p></div>
@@ -515,7 +516,8 @@ def home():
     ld = {"@context": "https://schema.org", "@type": "AccountingService", "name": FIRM_TEXT, "url": SITE + "/",
           "email": FIRMF["email"], "telephone": FIRMF["phone"], "foundingDate": FIRMF["established"],
           "address": {"@type": "PostalAddress", "streetAddress": OFFICES[0]["address"].replace(";", ","), "addressCountry": "IN"}}
-    return page("/", f"{FIRM} · Chartered Accountants", FIRMF["lede"], "\n\n".join(parts), active="/", jsonld=ld, over=True)
+    return page("/", f"{FIRM} · Chartered Accountants", FIRMF["lede"], "\n\n".join(parts), active="/", jsonld=ld, over=True,
+                extra_js=calendar_js("comingdue.js"))
 
 
 GLANCE_ICONS = {"offices": "pin", "audit": "audit", "partner-led engagements": "building", "representation": "bank",
@@ -940,6 +942,12 @@ def useful_links():
     return page("/useful-links/", LINKS["title"], LINKS["summary"], body, active="/useful-links/", trail=[("Useful links", None)])
 
 
+def calendar_js(script):
+    """The calendar's data (CAL rows, CALX confirmed extensions, CALW flags) and the script that draws it."""
+    return ("\nvar CAL = " + json.dumps(calendar_rows(), ensure_ascii=False) + ";\nvar CALX = " + json.dumps(calendar_extensions(), ensure_ascii=False) +
+            ";\nvar CALW = " + json.dumps(calendar_watch()[0], ensure_ascii=False) + ";\n" + (TOOLS / script).read_text())
+
+
 def calendar_page():
     rows = calendar_rows()
     intro = CALENDAR["body"].split("\n|", 1)[0].strip()
@@ -963,8 +971,7 @@ def calendar_page():
   <div id="cal" class="cal" aria-live="polite"><noscript><p>Turn on JavaScript to see the calendar month by month.</p></noscript></div>
   <div class="prose small calnote">{md(intro)}<p>Dates as the law stood on {nice(date_of(CALENDAR, "as_of"))}. {checked_note}</p><p>The portals where these are filed and paid are in <a href="/useful-links/">Useful links</a>.</p></div>
 </div></section>'''
-    js = ("\nvar CAL = " + json.dumps(rows, ensure_ascii=False) + ";\nvar CALX = " + json.dumps(calendar_extensions(), ensure_ascii=False) +
-          ";\nvar CALW = " + json.dumps(flags, ensure_ascii=False) + ";\n" + (TOOLS / "calendar.js").read_text())
+    js = calendar_js("calendar.js")
     return page("/compliance-calendar/", "Compliance calendar", "Statutory due dates for income tax, TDS, GST, PF, ESI and company law, month by month.",
                 body, trail=[("Compliance calendar", None)], extra_js=js)
 
