@@ -294,6 +294,10 @@ a.person:hover { border-color: var(--navy); box-shadow: 0 8px 24px rgba(12,37,65
 .cday b { display: block; font: 600 1.5rem/1.1 var(--serif); color: var(--navy); letter-spacing: 0; }
 .cw strong { display: block; color: var(--ink); font-weight: 600; } .cw em { font-style: normal; font-size: .86rem; color: var(--mute); }
 .claw { color: var(--navy); font-weight: 600; }
+.cnote { display: block; margin-top: 6px; font-size: .84rem; color: var(--ink); line-height: 1.5; } .cnote a { white-space: nowrap; }
+.cext, .cflag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; margin-right: 4px; }
+.cext { background: #e7f1ea; color: #1f5f35; } .cflag { background: #fbefd9; color: #7a4b00; }
+.callist li.moved .cday b { text-decoration: line-through; text-decoration-thickness: 2px; }
 .calnote { margin-top: 28px; }
 .searchbox input { width: 100%; font: 400 1.15rem/1.3 var(--sans); padding: 16px 18px; border: 1px solid #c8d1db; border-radius: 10px; }
 .searchbox input:focus { outline: 2px solid var(--navy); border-color: var(--navy); }

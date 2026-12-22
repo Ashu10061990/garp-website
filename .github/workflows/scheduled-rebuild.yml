@@ -5,6 +5,9 @@
 # tools/build.py with today's date in IST. If public/ changes, it opens a pull request with the rebuilt
 # pages for the owner to merge: nothing goes live without a merge, as for every other change. If nothing changed,
 # or such a pull request is already open, it does nothing.
+# Since 2026-12-22 (the CA: "Yes, build it", for the due-date watch) tools/updates.py also reads the official notice
+# pages for extended due dates and writes the clear ones into content/compliance-calendar.md's Extensions table; the
+# pull request then names the date change in its title and body, and merging it is the firm's confirmation.
 # Needs the repository setting Settings → Actions → General → "Allow GitHub Actions to create and approve pull
 # requests". A pull request opened by this workflow does not start the "Publish website" checks by itself (GitHub
 # does not run workflows for its own token's pull requests); its merge publishes as usual.
@@ -41,13 +44,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add public content/updates.json
-          git commit -m "chore(site): scheduled rebuild for $day"
+          ext="$(git diff -U0 content/compliance-calendar.md | grep '^+| 20' | sed 's/^+//' || true)"
+          title="chore(site): scheduled rebuild for $day"
+          if [ -n "$ext" ]; then title="Due date extended, to confirm: $(echo "$ext" | head -1 | cut -d'|' -f3 | cut -c1-60 | sed 's/^ *//;s/ *$//') ($day)"; fi
+          git add public content/updates.json content/compliance-calendar.md
+          git commit -m "$title"
           git push origin "$branch"
           gh label create scheduled-rebuild --color BFD4F2 --description "Daily rebuild of the site" 2>/dev/null || true
           gh pr create --base main --head "$branch" --label scheduled-rebuild \
-            --title "chore(site): scheduled rebuild for $day" \
-            --body "The pages built today differ from main because of a date (an insight whose date has come, an opening that has closed, the peer review line after its expiry) or because the Income Tax Department or the GST Council has published something new (the \"Latest from the tax departments\" panel; content/updates.json). Changed files:
+            --title "$title" \
+            --body "$(if [ -n "$ext" ]; then printf '%s\n\n%s\n\n%s\n%s\n%s\n\n%s\n\n' \
+              '**A due date is extended.** The daily job found an official notice that extends a date of the compliance calendar. Merging this pull request shows the new date on the site as confirmed by the firm.' \
+              'Before merging, open the notice and check the form, the period, who it applies to and the new date:' \
+              '| Due date | What falls due | Extended to | Notice | Link |' '|---|---|---|---|---|' "$ext" \
+              'If anything is wrong, do not merge: correct or delete the row in content/compliance-calendar.md (section Extensions) on this branch, or close the pull request.'; fi)The pages built today differ from main because of a date (an insight whose date has come, an opening that has closed, the peer review line after its expiry) or because the Income Tax Department or the GST Council has published something new (the \"Latest from the tax departments\" panel; content/updates.json). Changed files:
 
           $(git diff --stat HEAD~1 HEAD -- public | tail -20)
 

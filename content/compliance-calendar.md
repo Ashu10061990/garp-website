@@ -2,6 +2,9 @@
 # One row per due date. Months: "Every month" or three-letter month names separated by commas. Day: a number
 # (a day past the end of a short month becomes its last day). Law: the filter on the page. Check every date against
 # the notifications before changing as_of.
+# An "## Extensions" section may follow the table: | Due date | What falls due | Extended to | Notice | Link |, one row per
+# date extended by a notice (dates like 2027-01-31; "What falls due" copied exactly from the table). The daily job
+# (tools/updates.py) adds rows from official notices; merging its pull request confirms them. Rows can be edited by hand.
 as_of: 2026-12-14
 ---
 The dates assume a financial year ending on 31 March and an annual general meeting held on 30 September; company law dates that run from the meeting move with it. A due date falling on a holiday is not moved here. Governments often extend dates by notification: check the portal or write to the firm before relying on a date.

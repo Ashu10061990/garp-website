@@ -313,6 +313,10 @@ a.person:hover { border-color: var(--navy); box-shadow: 0 8px 24px rgba(12,37,65
 .cday b { display: block; font: 600 1.5rem/1.1 var(--serif); color: var(--navy); letter-spacing: 0; }
 .cw strong { display: block; color: var(--ink); font-weight: 600; } .cw em { font-style: normal; font-size: .86rem; color: var(--mute); }
 .claw { color: var(--navy); font-weight: 600; }
+.cnote { display: block; margin-top: 6px; font-size: .84rem; color: var(--ink); line-height: 1.5; } .cnote a { white-space: nowrap; }
+.cext, .cflag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; margin-right: 4px; }
+.cext { background: #e7f1ea; color: #1f5f35; } .cflag { background: #fbefd9; color: #7a4b00; }
+.callist li.moved .cday b { text-decoration: line-through; text-decoration-thickness: 2px; }
 .calnote { margin-top: 28px; }
 .searchbox input { width: 100%; font: 400 1.15rem/1.3 var(--sans); padding: 16px 18px; border: 1px solid #c8d1db; border-radius: 10px; }
 .searchbox input:focus { outline: 2px solid var(--navy); border-color: var(--navy); }
@@ -569,7 +573,7 @@ h2 { letter-spacing: -.01em; }
     <label><span>Law</span><select id="claw"><option value="">All laws</option><option>Company law</option><option>GST</option><option>Income tax</option><option>LLP</option><option>PF and ESI</option></select></label>
   </form>
   <div id="cal" class="cal" aria-live="polite"><noscript><p>Turn on JavaScript to see the calendar month by month.</p></noscript></div>
-  <div class="prose small calnote"><p>The dates assume a financial year ending on 31 March and an annual general meeting held on 30 September; company law dates that run from the meeting move with it. A due date falling on a holiday is not moved here. Governments often extend dates by notification: check the portal or write to the firm before relying on a date.</p><p>Dates as the law stood on 14 December 2026. Extensions announced later are not shown.</p><p>The portals where these are filed and paid are in <a href="/useful-links/">Useful links</a>.</p></div>
+  <div class="prose small calnote"><p>The dates assume a financial year ending on 31 March and an annual general meeting held on 30 September; company law dates that run from the meeting move with it. A due date falling on a holiday is not moved here. Governments often extend dates by notification: check the portal or write to the firm before relying on a date.</p><p>Dates as the law stood on 14 December 2026. Every morning the official notice pages of GST portal, Income-tax e-filing portal, EPFO and ESIC are read for notices that extend a due date (last read on 22 December 2026). A date marked <b>extended</b> has been confirmed by the firm against the notice; a date marked <b>extension notified</b> has a notice that the firm has not yet confirmed for everyone: read it before relying on the date. Not read: <a href="https://www.mca.gov.in/content/mca/global/en/notifications-tender/news-updates/latest-news.html" target="_blank" rel="noopener noreferrer">Ministry of Corporate Affairs: latest news</a> (the site could not be reached); <a href="https://incometaxindia.gov.in/Pages/communications/circulars.aspx" target="_blank" rel="noopener noreferrer">Income Tax Department: CBDT circulars</a> (the site refuses automated readers).</p><p>The portals where these are filed and paid are in <a href="/useful-links/">Useful links</a>.</p></div>
 </div></section>
 </main>
 <footer class="foot">
@@ -708,9 +712,14 @@ h2 { letter-spacing: -.01em; }
 })();
 
 var CAL = [{"m": "Jan, Feb, Mar, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec", "d": 7, "w": "Deposit of tax deducted at source (TDS) in the previous month", "l": "Income tax", "a": "Every deductor"}, {"m": "Apr", "d": 30, "w": "Deposit of TDS deducted in March", "l": "Income tax", "a": "Every deductor"}, {"m": "Every month", "d": 7, "w": "Deposit of tax collected at source (TCS) in the previous month", "l": "Income tax", "a": "Every collector"}, {"m": "Jun, Sep, Dec, Mar", "d": 15, "w": "Advance tax instalment for the tax year (15%, 45%, 75% and 100% of the estimated tax)", "l": "Income tax", "a": "Taxpayers whose tax for the year is ₹10,000 or more"}, {"m": "Jul, Oct, Jan", "d": 15, "w": "Quarterly TCS statement for the previous quarter", "l": "Income tax", "a": "Every collector"}, {"m": "May", "d": 15, "w": "Quarterly TCS statement for January to March", "l": "Income tax", "a": "Every collector"}, {"m": "Jul, Oct, Jan", "d": 31, "w": "Quarterly TDS statement for the previous quarter", "l": "Income tax", "a": "Every deductor"}, {"m": "May", "d": 31, "w": "Quarterly TDS statement for January to March", "l": "Income tax", "a": "Every deductor"}, {"m": "Aug, Nov, Feb", "d": 15, "w": "TDS certificates for payments other than salary, for the previous quarter", "l": "Income tax", "a": "Every deductor"}, {"m": "Jun", "d": 15, "w": "TDS certificates for January to March, and annual salary TDS certificates to employees", "l": "Income tax", "a": "Every deductor and employer"}, {"m": "Jul", "d": 31, "w": "Income tax return for the previous year, where the accounts need not be audited (check the date that applies to your return form)", "l": "Income tax", "a": "Individuals, HUFs and others not liable to audit"}, {"m": "Sep", "d": 30, "w": "Tax audit report for the previous year", "l": "Income tax", "a": "Businesses and professionals liable to tax audit"}, {"m": "Oct", "d": 31, "w": "Income tax return for the previous year, where the accounts are audited", "l": "Income tax", "a": "Companies, and others liable to audit"}, {"m": "Oct", "d": 31, "w": "Accountant's report on international and specified domestic transactions (transfer pricing)", "l": "Income tax", "a": "Taxpayers with such transactions"}, {"m": "Nov", "d": 30, "w": "Income tax return for the previous year, where a transfer pricing report is required", "l": "Income tax", "a": "Taxpayers with such transactions"}, {"m": "Dec", "d": 31, "w": "Last date for a belated or revised income tax return for the previous year", "l": "Income tax", "a": "All taxpayers"}, {"m": "Every month", "d": 10, "w": "GSTR-7 (TDS under GST) and GSTR-8 (TCS by e-commerce operators) for the previous month", "l": "GST", "a": "Deductors and e-commerce operators"}, {"m": "Every month", "d": 11, "w": "GSTR-1, details of outward supplies, for the previous month", "l": "GST", "a": "Monthly filers"}, {"m": "May, Jun, Aug, Sep, Nov, Dec, Feb, Mar", "d": 13, "w": "Invoice Furnishing Facility (IFF) for the previous month, optional", "l": "GST", "a": "Quarterly filers under QRMP"}, {"m": "Jan, Apr, Jul, Oct", "d": 13, "w": "GSTR-1 for the previous quarter", "l": "GST", "a": "Quarterly filers under QRMP"}, {"m": "Every month", "d": 20, "w": "GSTR-3B, summary return and payment, for the previous month", "l": "GST", "a": "Monthly filers"}, {"m": "May, Jun, Aug, Sep, Nov, Dec, Feb, Mar", "d": 25, "w": "Payment of tax for the previous month in PMT-06", "l": "GST", "a": "Quarterly filers under QRMP"}, {"m": "Jan, Apr, Jul, Oct", "d": 22, "w": "GSTR-3B for the previous quarter", "l": "GST", "a": "Quarterly filers in the States of the first group"}, {"m": "Jan, Apr, Jul, Oct", "d": 24, "w": "GSTR-3B for the previous quarter", "l": "GST", "a": "Quarterly filers in the States of the second group"}, {"m": "Jan, Apr, Jul, Oct", "d": 18, "w": "CMP-08, statement and payment for the previous quarter", "l": "GST", "a": "Composition taxpayers"}, {"m": "Apr", "d": 30, "w": "GSTR-4, annual return for the previous year", "l": "GST", "a": "Composition taxpayers"}, {"m": "Nov", "d": 30, "w": "Last date to claim input tax credit on invoices of the previous financial year", "l": "GST", "a": "Registered persons"}, {"m": "Dec", "d": 31, "w": "GSTR-9 annual return and GSTR-9C reconciliation statement for the previous year", "l": "GST", "a": "Registered persons above the turnover limits"}, {"m": "Every month", "d": 15, "w": "Provident fund and ESI contributions for the previous month, with the electronic challan-cum-return", "l": "PF and ESI", "a": "Covered employers"}, {"m": "Apr", "d": 30, "w": "MSME-1, half-yearly return of dues to micro and small enterprises (October to March)", "l": "Company law", "a": "Companies with such dues outstanding over 45 days"}, {"m": "Oct", "d": 31, "w": "MSME-1, half-yearly return of dues to micro and small enterprises (April to September)", "l": "Company law", "a": "Companies with such dues outstanding over 45 days"}, {"m": "Jun", "d": 30, "w": "DPT-3, return of deposits and outstanding loans as on 31 March", "l": "Company law", "a": "Companies (other than government companies)"}, {"m": "Sep", "d": 30, "w": "Annual general meeting for the previous year", "l": "Company law", "a": "Companies other than one person companies"}, {"m": "Oct", "d": 14, "w": "ADT-1, notice of appointment of the auditor (15 days from the meeting)", "l": "Company law", "a": "Companies appointing or re-appointing an auditor"}, {"m": "Oct", "d": 30, "w": "AOC-4, financial statements (30 days from the meeting)", "l": "Company law", "a": "Companies"}, {"m": "Nov", "d": 29, "w": "MGT-7 or MGT-7A, annual return (60 days from the meeting)", "l": "Company law", "a": "Companies"}, {"m": "May", "d": 30, "w": "Form 11, annual return of the LLP", "l": "LLP", "a": "Limited liability partnerships"}, {"m": "Oct", "d": 30, "w": "Form 8, statement of account and solvency", "l": "LLP", "a": "Limited liability partnerships"}];
+var CALX = [];
+var CALW = [];
 // Compliance calendar: CAL (written in by tools/build.py from content/compliance-calendar.md) is one row per due
 // date: m = "Every month" or month names ("Jun, Sep, Dec, Mar"), d = day, w = what, l = law, a = applies to.
 // Shows twelve months from this one; each month can be saved as an .ics file for Outlook or Google Calendar.
+// CALX: due dates extended by a notice and confirmed by the firm ({w, due, to, n, u}): the date says "extended to",
+// and the item also appears on its new date (the .ics file carries the new date only). CALW: notices found by the
+// daily job that extend a date but are not confirmed for everyone ({w, due, to, some, src, on, t, u}): a flag.
 (function () {
   var NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var ms = document.getElementById('cmonth'), law = document.getElementById('claw'), box = document.getElementById('cal');
@@ -720,21 +729,33 @@ var CAL = [{"m": "Jan, Feb, Mar, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec", "d": 7
     o.value = d.getFullYear() + '-' + d.getMonth(); o.textContent = NAMES[d.getMonth()] + ' ' + d.getFullYear(); ms.appendChild(o);
   }
   var p = new URLSearchParams(location.search); if (p.get('law')) law.value = p.get('law');
+  function iso(y, mo, d) { return y + '-' + pad(mo + 1) + '-' + pad(d); }
+  function nice(s) { var p = s.split('-'); return +p[2] + ' ' + NAMES[+p[1] - 1].slice(0, 3) + ' ' + p[0]; }
   function due(y, mo) {
-    var last = new Date(y, mo + 1, 0).getDate(), short = NAMES[mo].slice(0, 3);
-    return CAL.filter(function (r) {
+    var last = new Date(y, mo + 1, 0).getDate(), short = NAMES[mo].slice(0, 3), byW = {};
+    CAL.forEach(function (r) { byW[r.w] = r; });
+    var list = CAL.filter(function (r) {
       return (r.m === 'Every month' || r.m.split(/\s*,\s*/).indexOf(short) >= 0) && (!law.value || r.l === law.value);
-    }).map(function (r) { return { day: Math.min(r.d, last), r: r }; }).sort(function (a, b) { return a.day - b.day; });
+    }).map(function (r) {
+      var day = Math.min(r.d, last), at = iso(y, mo, day);
+      return { day: day, r: r, ext: CALX.filter(function (x) { return x.w === r.w && x.due === at; })[0],
+        flags: CALW.filter(function (x) { return x.w === r.w && x.due === at; }) };
+    });
+    CALX.forEach(function (x) {
+      var r = byW[x.w];
+      if (r && x.to.slice(0, 7) === iso(y, mo, 1).slice(0, 7) && (!law.value || r.l === law.value)) list.push({ day: +x.to.slice(8), r: r, moved: x });
+    });
+    return list.sort(function (a, b) { return a.day - b.day; });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ics(y, mo, list) {
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//garp.co.in//compliance calendar//EN', 'CALSCALE:GREGORIAN'];
-    list.forEach(function (x, i) {
+    list.filter(function (x) { return !x.ext; }).forEach(function (x, i) {
       var dt = y + pad(mo + 1) + pad(x.day), nx = new Date(y, mo, x.day + 1);
       L.push('BEGIN:VEVENT', 'UID:' + dt + '-' + i + '@garp.co.in', 'DTSTAMP:' + dt + 'T000000Z', 'DTSTART;VALUE=DATE:' + dt,
         'DTEND;VALUE=DATE:' + nx.getFullYear() + pad(nx.getMonth() + 1) + pad(nx.getDate()),
-        'SUMMARY:' + (x.r.l + ': ' + x.r.w).replace(/[,;]/g, '\\$&'), 'DESCRIPTION:' + ('Applies to: ' + x.r.a + '. Check for extensions before relying on this date. www.garp.co.in/compliance-calendar/').replace(/[,;]/g, '\\$&'),
+        'SUMMARY:' + (x.r.l + ': ' + x.r.w + (x.moved ? ' (extended)' : '')).replace(/[,;]/g, '\\$&'), 'DESCRIPTION:' + ('Applies to: ' + x.r.a + '. ' + (x.moved ? 'Extended from ' + nice(x.moved.due) + ': ' + x.moved.u + ' ' : (x.flags && x.flags.length ? 'An extension has been notified: ' + x.flags[0].u + ' ' : '')) + 'Check for extensions before relying on this date. www.garp.co.in/compliance-calendar/').replace(/[,;]/g, '\\$&'),
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Due tomorrow', 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT');
     });
     L.push('END:VCALENDAR');
@@ -745,9 +766,16 @@ var CAL = [{"m": "Jan, Feb, Mar, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec", "d": 7
     var h = '<div class="calhead"><h2>' + NAMES[mo] + ' ' + y + '</h2>' + (list.length ? '<a class="btn ghost" download="due-dates-' + y + '-' + pad(mo + 1) + '.ics" href="' + ics(y, mo, list) + '">Add to calendar (.ics)</a>' : '') + '</div>';
     if (!list.length) h += '<p>Nothing falls due under the chosen law this month.</p>';
     else h += '<ol class="callist">' + list.map(function (x) {
-      var past = new Date(y, mo, x.day) < today;
-      return '<li' + (past ? ' class="past"' : '') + '><span class="cday"><b>' + x.day + '</b>' + NAMES[mo].slice(0, 3) + '</span><span class="cw"><strong>' + esc(x.r.w) +
-        '</strong><em><span class="claw">' + esc(x.r.l) + '</span> · ' + esc(x.r.a) + '</em></span></li>';
+      var past = new Date(y, mo, x.day) < today, note = '';
+      function link(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + '</a>'; }
+      if (x.ext) note = '<span class="cext">Extended to ' + nice(x.ext.to) + '</span> ' + link(x.ext.u, 'Read the notice');
+      else if (x.moved) note = '<span class="cext">Extended</span> from ' + nice(x.moved.due) + '. ' + link(x.moved.u, 'Read the notice');
+      else if (x.flags.length) note = x.flags.map(function (f) {
+        return '<span class="cflag">Extension notified</span> ' + esc(f.src.split(':')[0]) + ', ' + nice(f.on) +
+          (f.some ? ' (may not apply to everyone listed here)' : f.to ? ' (to ' + nice(f.to) + ', not yet confirmed)' : '') + '. ' + link(f.u, 'Read the notice');
+      }).join('<br>');
+      return '<li class="' + (past ? 'past' : '') + (x.ext ? ' moved' : '') + '"><span class="cday"><b>' + x.day + '</b>' + NAMES[mo].slice(0, 3) + '</span><span class="cw"><strong>' + esc(x.r.w) +
+        '</strong><em><span class="claw">' + esc(x.r.l) + '</span> · ' + esc(x.r.a) + '</em>' + (note ? '<small class="cnote">' + note + '</small>' : '') + '</span></li>';
     }).join('') + '</ol>';
     box.innerHTML = h;
   }
