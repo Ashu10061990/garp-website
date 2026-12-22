@@ -262,7 +262,7 @@ def tel(n):
 
 
 NAV_ITEMS = [("/", "Home"), ("/about/", "About"), ("/services/", "Services"), ("/sectors/", "Sectors"), ("/insights/", "Insights"),
-             ("/people/", "People"), ("/careers/", "Careers"),
+             ("/people/", "G A R P Team"), ("/careers/", "Careers"),
              ("/useful-links/", "Useful links")]
 
 
@@ -300,7 +300,7 @@ def footer():
       <p><a href="{tel(FIRMF["phone"])}">{e(FIRMF["phone"])}</a> · <a href="mailto:{e(FIRMF["email"])}">{e(FIRMF["email"])}</a></p></div>
     <div><p class="fh">Services</p><ul class="flist">{svc}</ul></div>
     <div><p class="fh">The firm</p><ul class="flist"><li><a href="/about/">About</a></li><li><a href="/sectors/">Sectors</a></li>
-      <li><a href="/people/">People</a></li><li><a href="/insights/">Insights</a></li><li><a href="/compliance-calendar/">Compliance calendar</a></li>
+      <li><a href="/people/">G A R P Team</a></li><li><a href="/insights/">Insights</a></li><li><a href="/compliance-calendar/">Compliance calendar</a></li>
       <li><a href="/useful-links/">Useful links</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
       <li><a href="/privacy.html">Privacy notice</a></li><li><a href="/privacy.html#disclaimer">Disclaimer</a></li></ul></div>
     <div><p class="fh">Regulator</p>
@@ -493,7 +493,7 @@ def home():
 </div></section>
 
 <section class="sec alt"><div class="wrap">
-  {head2("People", "Partners", "/people/", "All people")}
+  {head2("G A R P Team", "Partners", "/people/", "All people")}
   <div class="people">{"".join(person_card(p) for p in PARTNERS)}</div>
 </div></section>''')
     if latest:
@@ -573,7 +573,7 @@ def about():
   <ol class="stepline">{steps_html}</ol>
 </div></section>
 ''' if steps else "") + f'''<section class="sec"><div class="wrap narrow prose">{blocks}</div></section>
-<section class="sec alt"><div class="wrap">{head2("People", "Partners", "/people/", "All people")}
+<section class="sec alt"><div class="wrap">{head2("G A R P Team", "Partners", "/people/", "All people")}
   <div class="people">{"".join(person_card(p) for p in PARTNERS)}</div>
   {f'<h2 class="h2b">The team</h2><div class="people">{"".join(person_card(p) for p in team)}</div>' if team else ""}</div></section>
 <section class="sec"><div class="wrap">{head2("Offices", "Where the firm works", "/contact/", "Contact")}
@@ -658,10 +658,10 @@ def sector_page(s):
 
 
 def people_index():
-    body = phero("People", "Partners and team", f"{len(PARTNERS)} partners lead the firm's engagements, with a team in audit, tax, finance, company law and advisory. Open a profile for areas of work and the practice areas each person leads.", tone="building") + f'''
+    body = phero("G A R P Team", "Partners and team", f"{len(PARTNERS)} partners lead the firm's engagements, with a team in audit, tax, finance, company law and advisory. Open a profile for areas of work and the practice areas each person leads.", tone="building") + f'''
 <section class="sec"><div class="wrap"><h2>Partners</h2><div class="people">{"".join(person_card(p) for p in PARTNERS)}</div>
 <h2 class="h2b">Team</h2><div class="people">{"".join(person_card(p) for p in TEAM)}</div></div></section>'''
-    return page("/people/", "People", f"Partners and team of {FIRM_TEXT}.", body, active="/people/", trail=[("People", None)])
+    return page("/people/", "G A R P Team", f"Partners and team of {FIRM_TEXT}.", body, active="/people/", trail=[("G A R P Team", None)])
 
 
 def person_page(p):
@@ -685,7 +685,7 @@ def person_page(p):
     ld = {"@context": "https://schema.org", "@type": "Person", "name": p["title"], "jobTitle": p["role"],
           "worksFor": {"@type": "AccountingService", "name": FIRM_TEXT}, "image": f"{SITE}/photos/{p['photo']}"}
     return page(f"/people/{p['slug']}/", p["title"], f"{p['title']}, {p['role']}, {FIRM_TEXT}. " + plain(p["body"], 200), body,
-                active="/people/", trail=[("People", "/people/"), (p["title"], None)], jsonld=ld, kind="profile")
+                active="/people/", trail=[("G A R P Team", "/people/"), (p["title"], None)], jsonld=ld, kind="profile")
 
 
 # ------------------------------------------------------------------------------------------------ official updates
@@ -1057,7 +1057,7 @@ def traffic():
 def not_found():
     body = phero("Page not found", "This page is not here", "It may have moved when the website was rebuilt in December 2026. Search the site, or start from one of these.") + '''
 <section class="sec"><div class="wrap"><ul class="chips big"><li><a href="/services/">Services</a></li><li><a href="/insights/">Insights</a></li>
-<li><a href="/people/">People</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/search/">Search</a></li></ul></div></section>'''
+<li><a href="/people/">G A R P Team</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="/search/">Search</a></li></ul></div></section>'''
     return page("/404.html", "Page not found", "Page not found.", body)
 
 
