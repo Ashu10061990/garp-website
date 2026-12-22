@@ -540,23 +540,32 @@ h2 { letter-spacing: -.01em; }
 .ufoot { margin: 12px 0 0; font-size: .76rem; color: rgba(255,255,255,.66); }
 .ufoot a { color: rgba(255,255,255,.85); } .ufoot a:last-child { color: #e3cfa9; font-weight: 600; white-space: nowrap; }
 /* "Coming due" beside it (2026-12-22): the next due dates, drawn by tools/comingdue.js */
-.hgrid.side.two { grid-template-columns: minmax(0, 1fr) 330px 360px; gap: 28px; align-items: start; }
-.hgrid.side.two .uwin { height: 438px; }       /* level with "Coming due" beside it */
-.hgrid.side.two .hin { align-self: center; padding-right: 20px; }
+.hgrid.side.two { grid-template-columns: minmax(0, 1fr) 260px 280px; gap: 20px; align-items: start; }
+.hgrid.side.two .hin { align-self: center; padding-right: 28px; }
+.hgrid.side.two .lede { max-width: none; font-size: clamp(1.05rem, 1.45vw, 1.24rem); }
+/* the two panels compact beside the introduction (2026-12-22, the CA: smaller panels, a larger introduction) */
+.hgrid.side.two .uside { padding: 14px 15px 10px; border-radius: 12px; }
+.hgrid.side.two .uhead { margin-bottom: 8px; padding-bottom: 9px; gap: 8px; }
+.hgrid.side.two .uhead b { font-size: .92rem; } .hgrid.side.two .uhead span:last-child { font-size: .62rem; }
+.hgrid.side.two .uwin { height: 423px; }       /* level with "Coming due" beside it */
+.hgrid.side.two .ufeed li { padding: 9px 2px; } .hgrid.side.two .ufeed a { font-size: .8rem; line-height: 1.4; margin-top: 3px; }
+.hgrid.side.two .utag { font-size: .58rem; padding: 1px 5px; margin-right: 6px; } .hgrid.side.two .ufeed time { font-size: .68rem; }
+.hgrid.side.two .ufoot { margin-top: 8px; font-size: .68rem; line-height: 1.45; }
 .dside { animation-delay: .35s; }
 .cdue { list-style: none; margin: 0; padding: 0; }
-.cdue li { display: grid; grid-template-columns: 46px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); align-items: start; }
+.cdue li { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.1); align-items: start; }
 .cdue li:first-child { padding-top: 2px; }
-.cdd { text-align: center; font-size: .64rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 3px 0; }
-.cdd b { display: block; font: 600 1.1rem/1.1 var(--serif); color: #fff; letter-spacing: 0; }
-.cdue strong { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #fff; font-weight: 600; font-size: .86rem; line-height: 1.4; }
-.cdue em { font-style: normal; font-size: .74rem; color: rgba(255,255,255,.62); } .cdue a { color: #f0dcb8; }
-.dside .cext, .dside .cflag { font-size: .6rem; padding: 1px 5px; }
+.cdd { text-align: center; font-size: .58rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 3px 0; }
+.cdd b { display: block; font: 600 1rem/1.1 var(--serif); color: #fff; letter-spacing: 0; }
+.cdue strong { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #fff; font-weight: 600; font-size: .78rem; line-height: 1.35; }
+.cdue em { font-style: normal; font-size: .68rem; color: rgba(255,255,255,.62); } .cdue a { color: #f0dcb8; }
+.dside .cext, .dside .cflag { font-size: .55rem; padding: 1px 4px; }
 .dfall { font-size: .9rem; color: rgba(255,255,255,.8); }
-@media (max-width: 1240px) {
+@media (max-width: 1100px) {
   .hgrid.side.two { grid-template-columns: 1fr 1fr; }
   .hgrid.side.two .hin { grid-column: 1 / -1; padding-right: 0; }
   .hgrid.side.two .uside { max-width: none; }
+  .hgrid.side.two .uwin { height: 320px; }
 }
 @media (max-width: 760px) { .hgrid.side.two { grid-template-columns: 1fr; } }
 @media (max-width: 1020px) {
