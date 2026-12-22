@@ -850,7 +850,7 @@ def careers_page():
 
 def calendar_rows():
     rows = []
-    for line in CALENDAR["body"].splitlines():
+    for line in CALENDAR["body"].split("\n## Extensions", 1)[0].splitlines():
         if not line.strip().startswith("|"):
             continue
         c = [x.strip() for x in line.strip().strip("|").split("|")]
@@ -860,6 +860,47 @@ def calendar_rows():
             raise SystemExit(f"{CALENDAR['file']}: day '{c[1]}' must be a number ({line.strip()})")
         rows.append({"m": c[0], "d": int(c[1]), "w": c[2], "l": c[3], "a": c[4]})
     return rows
+
+
+def calendar_extensions():
+    """The 'Extensions' table at the end of content/compliance-calendar.md: due dates extended by a notice and confirmed
+    by the firm (the daily job adds a row; it is live once the pull request is merged). Each row's 'What falls due' must
+    be a row of the main table and its due date one of that row's dates."""
+    if "\n## Extensions" not in CALENDAR["body"]:
+        return []
+    rows = {r["w"]: r for r in calendar_rows()}
+    out = []
+    for line in CALENDAR["body"].split("\n## Extensions", 1)[1].splitlines():
+        c = [x.strip() for x in line.strip().strip("|").split("|")] if line.strip().startswith("|") else []
+        if len(c) != 5 or c[0].lower() == "due date" or all(re.fullmatch(r":?-+:?", x) for x in c):
+            continue
+        try:
+            due, to = datetime.date.fromisoformat(c[0]), datetime.date.fromisoformat(c[2])
+        except ValueError:
+            raise SystemExit(f"{CALENDAR['file']}: Extensions: dates are written like 2026-12-31 ({line.strip()})")
+        r = rows.get(c[1])
+        if not r:
+            raise SystemExit(f"{CALENDAR['file']}: Extensions: '{c[1]}' is not a row of the calendar's table (copy it exactly)")
+        last = ((due.replace(day=1) + datetime.timedelta(days=32)).replace(day=1) - datetime.timedelta(days=1)).day
+        if not (r["m"] == "Every month" or f"{due:%b}" in lst(r["m"])) or due.day != min(r["d"], last):
+            raise SystemExit(f"{CALENDAR['file']}: Extensions: {c[0]} is not a due date of '{c[1]}'")
+        if to <= due or not c[4].startswith("https://"):
+            raise SystemExit(f"{CALENDAR['file']}: Extensions: the new date must be after {c[0]} and the link an https address ({line.strip()})")
+        out.append({"w": c[1], "due": c[0], "to": c[2], "n": c[3], "u": c[4]})
+    return out
+
+
+def calendar_watch():
+    """What the daily job found (content/updates.json, 'watch'): notices that extend a due date but are not in the
+    Extensions table — no clear new date, or only for some taxpayers — shown as a flag on that date, with the link."""
+    w = UPDATES.get("watch", {})
+    have = {(x["w"], x["due"]) for x in calendar_extensions()}
+    names = {r["w"] for r in calendar_rows()}
+    flags = [{"w": x["w"], "due": x["due"], "to": x.get("to", ""), "some": bool(x.get("partial")), "src": x["source"],
+              "on": x["notice"], "t": x["title"], "u": x["url"]}
+             for x in w.get("notices", []) if x["w"] in names and (x["w"], x["due"]) not in have
+             and x["due"] >= (TODAY - datetime.timedelta(days=31)).isoformat()]
+    return flags, w.get("checked", {})
 
 
 LINK_ICONS = {"income tax": "tax", "gst, customs and foreign trade": "cart", "provident fund, esi and labour": "accounting",
@@ -903,6 +944,16 @@ def calendar_page():
     rows = calendar_rows()
     intro = CALENDAR["body"].split("\n|", 1)[0].strip()
     laws = sorted({r["l"] for r in rows})
+    flags, checked = calendar_watch()
+    ok = [x for x in checked.values() if x.get("checked") and not x.get("error")]
+    bad = [x for x in checked.values() if x.get("error")]
+    last = max((x["checked"] for x in ok), default="")
+    checked_note = ("Every morning the official notice pages of " + " and ".join(", ".join(e(x["name"].split(":")[0]) for x in ok).rsplit(", ", 1)) +
+                    " are read for notices that extend a due date" + (f" (last read on {nice(datetime.date.fromisoformat(last))})" if last else "") +
+                    ". A date marked <b>extended</b> has been confirmed by the firm against the notice; a date marked "
+                    "<b>extension notified</b> has a notice that the firm has not yet confirmed for everyone: read it before relying on the date." +
+                    (" Not read: " + "; ".join(f'<a href="{e(x["page"])}" target="_blank" rel="noopener noreferrer">{e(x["name"])}</a> ({e(x["error"].split(": ", 1)[-1])})' for x in bad) + "." if bad else "")
+                    ) if checked else "Extensions announced later are not shown."
     body = phero("Tools", "Compliance calendar", "Statutory due dates month by month: income tax and TDS, GST, PF and ESI, and company law. Choose a month to see what falls due in it.", tone="cal") + f'''
 <section class="sec"><div class="wrap">
   <form class="filters" onsubmit="return false">
@@ -910,9 +961,10 @@ def calendar_page():
     <label><span>Law</span><select id="claw"><option value="">All laws</option>{"".join(f"<option>{e(x)}</option>" for x in laws)}</select></label>
   </form>
   <div id="cal" class="cal" aria-live="polite"><noscript><p>Turn on JavaScript to see the calendar month by month.</p></noscript></div>
-  <div class="prose small calnote">{md(intro)}<p>Dates as the law stood on {nice(date_of(CALENDAR, "as_of"))}. Extensions announced later are not shown.</p><p>The portals where these are filed and paid are in <a href="/useful-links/">Useful links</a>.</p></div>
+  <div class="prose small calnote">{md(intro)}<p>Dates as the law stood on {nice(date_of(CALENDAR, "as_of"))}. {checked_note}</p><p>The portals where these are filed and paid are in <a href="/useful-links/">Useful links</a>.</p></div>
 </div></section>'''
-    js = "\nvar CAL = " + json.dumps(rows, ensure_ascii=False) + ";\n" + (TOOLS / "calendar.js").read_text()
+    js = ("\nvar CAL = " + json.dumps(rows, ensure_ascii=False) + ";\nvar CALX = " + json.dumps(calendar_extensions(), ensure_ascii=False) +
+          ";\nvar CALW = " + json.dumps(flags, ensure_ascii=False) + ";\n" + (TOOLS / "calendar.js").read_text())
     return page("/compliance-calendar/", "Compliance calendar", "Statutory due dates for income tax, TDS, GST, PF, ESI and company law, month by month.",
                 body, trail=[("Compliance calendar", None)], extra_js=js)
 
