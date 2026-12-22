@@ -317,6 +317,12 @@ a.person:hover { border-color: var(--navy); box-shadow: 0 8px 24px rgba(12,37,65
 .cnote { display: block; margin-top: 6px; font-size: .84rem; color: var(--ink); line-height: 1.5; } .cnote a { white-space: nowrap; }
 .cext, .cflag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; margin-right: 4px; }
 .cext { background: #e7f1ea; color: #1f5f35; } .cflag { background: #fbefd9; color: #7a4b00; }
+.cdue { list-style: none; margin: 16px 0 10px; padding: 0; }
+.cdue li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.12); align-items: start; }
+.cdd { text-align: center; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: #9fb6cf; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 4px 0; }
+.cdd b { display: block; font: 600 1.2rem/1.1 var(--serif); color: #fff; letter-spacing: 0; }
+.cdue strong { display: block; color: #fff; font-weight: 600; font-size: .95rem; } .cdue em { font-style: normal; font-size: .8rem; color: #9fb6cf; }
+.cdue a { color: #fff; } .cdnote { color: #9fb6cf; }
 .callist li.moved .cday b { text-decoration: line-through; text-decoration-thickness: 2px; }
 .calnote { margin-top: 28px; }
 .searchbox input { width: 100%; font: 400 1.15rem/1.3 var(--sans); padding: 16px 18px; border: 1px solid #c8d1db; border-radius: 10px; }
