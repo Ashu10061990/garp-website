@@ -44,6 +44,7 @@ Preview before the pull request: `python3 -m http.server -d public 8080` and ope
 | A practice area | `content/services/<name>.md` |
 | A sector | `content/sectors/<name>.md` |
 | A person | `content/people/<name>.md`, and the photo in `public/photos/` |
+| A professional event and its photographs | `content/events/` — copy `_template.md`; see "Professional events" below |
 | An office | `content/offices/<name>.md` |
 | The firm's facts, FRN, peer review, phone, e-mail, About text | `content/firm.md` |
 | A due date in the compliance calendar | `content/compliance-calendar.md` |
@@ -53,9 +54,26 @@ Preview before the pull request: `python3 -m http.server -d public 8080` and ope
 
 ### Photographs
 
-Only passport-style photographs of the firm's own people (`public/photos/`). **No stock photographs, office pictures or
-other images**: ICAI's website advisory of 14 October 2020 does not allow them (see `docs/ICAI_RULES_AND_BRAND.md`).
+Passport-style photographs of the firm's own people (`public/photos/`), and photographs of professional events (below).
+**No stock photographs, office pictures, outings, festivals, AI-made pictures or other images** (see
+`docs/ICAI_RULES_AND_BRAND.md`).
 Banners and cards use a plain colour and a line icon, chosen by `icon:` in the service's or sector's file.
+
+### Professional events
+
+ICAI allows a gallery of professional events the firm organised, or where a partner gave a lecture, and no other event
+(para 3.3.9). The page `/events/` and the links to it (the footer, the G A R P Team page, search) appear by themselves
+with the first event, and disappear with the last.
+
+1. Ask everyone who can be recognised. Leave out children, client papers and screens. Remember that this repository is
+   public: a photograph is public as soon as it is pushed, before the merge.
+2. Prepare the photographs: `python3 tools/event_photos.py 2027-01-15-gst-training ~/Downloads/a.jpg ~/Downloads/b.jpg`.
+   It turns them upright, makes them small, removes the place and phone details, and prints the lines for step 3.
+   (Or give the photographs to Claude Code: "add this event to the garp site".)
+3. Copy `content/events/_template.md` to `content/events/2027-01-15-gst-training.md`, fill it in and paste the lines
+   under `## Photographs`, with a factual caption for each.
+4. Build and open a pull request as above. The build stops if the event is neither `organised` nor a partner's
+   `lecture`, if `consent: yes` is missing, or if a photograph is too large or still carries hidden details.
 
 ## How a content file is written
 

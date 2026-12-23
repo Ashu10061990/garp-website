@@ -1,0 +1,18 @@
+.evs { display: grid; gap: 56px; }
+.ev h2 { margin-bottom: .3em; }
+.ev .evmeta { margin: 0 0 10px; font-size: .88rem; color: var(--mute); }
+.ev .evsum { margin: 0 0 20px; color: var(--ink2); max-width: 760px; }
+.evg { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.evg a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--tint); }
+.evg img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+.evg p { margin: 8px 0 0; font-size: .86rem; line-height: 1.45; color: var(--ink2); }
+.evg a:focus-visible, .evbox button:focus-visible { outline: 3px solid #c9a24b; outline-offset: 2px; }
+.evbox { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: rgba(8, 20, 36, .95); color: #fff; }
+.evbox figure { margin: 0; height: 100%; padding: 64px 72px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; }
+.evbox img { min-height: 0; max-width: 100%; flex: 0 1 auto; object-fit: contain; }
+.evbox figcaption { font-size: .92rem; text-align: center; }
+.evbox button { position: absolute; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: rgba(8,20,36,.7); color: #fff; font: 400 1.4rem/1 var(--sans); cursor: pointer; }
+.evx { top: 12px; right: 14px; } .evp { left: 14px; top: calc(50% - 22px); } .evn { right: 14px; top: calc(50% - 22px); }
+@media (max-width: 860px) { .evg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .evg { gap: 12px; } .evbox figure { padding: 64px 12px 76px; } .evp, .evn { top: auto; bottom: 18px; } .evp { left: calc(50% - 56px); } .evn { right: calc(50% - 56px); } }
+@media (max-width: 420px) { .evg { grid-template-columns: 1fr; } }
