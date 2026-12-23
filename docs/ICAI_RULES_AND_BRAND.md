@@ -93,6 +93,11 @@ was still not read (ICAI login), so this is not a clearance by ICAI:
 - **Photographs: passport style only.** The 2020 advisory, item 4, prohibits "photographs other than passport style";
   the 2026 FAQs (ch. 8 Q23, para 3.3.9) add only galleries of professional events. The stock photographs added on
   2026-12-14 (PR #12) were wrongly recorded here as acceptable; they are removed. Do not add any again.
+  Read again on 2026-12-23: the FAQ allows passport-style photographs of the firm's people and a "photo gallery of
+  professional event(s) organized by the firm ... or any professional events where lectures are delivered by the
+  partners". So `/events/` (PR #35) takes those events only. Not on the website: the office or its entrance (real or
+  AI-made; a made-up picture could also mislead), outings and festivals. The same FAQs allow photographs of cultural
+  programmes and festivals on the firm's social media page, if they do not advertise or solicit.
 - **Certificate courses are not named.** ICAI's certificate courses may not be mentioned on stationery, though its
   diplomas may (2026 FAQs ch. 7 Q8), and the 2020 advisory, item 22, bars "any other certification or accreditation"
   on a website. The list on the About page is removed, diplomas included, to be safe. Peer review status may be shown
@@ -141,7 +146,7 @@ BDO, Deloitte, KPMG).
   e-mail; offices with a map link; site search; and a compliance calendar with calendar (.ics) files, which only
   BDO offers, as a PDF.
 - Not taken, because ICAI's website guidelines do not allow them on a CA firm's own site: rankings and awards,
-  empanelment badges, testimonials and ratings, client logos or counts ("2,500+ clients"), photo and event galleries,
+  empanelment badges, testimonials and ratings, client logos or counts ("2,500+ clients"), galleries of anything but professional events,
   CSR pages, press and media pages, "Why us" blocks, international network badges unless the network's ICAI
   registration allows them, ISO badges, fees or "free consultation", government scheme logos, and newsletters
   mailed to people who did not ask for them.

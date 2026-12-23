@@ -8,7 +8,7 @@ How to add an insight, an opening, a person or a service: docs/EDITING.md. ICAI'
 docs/ICAI_RULES_AND_BRAND.md (read them before adding a claim). The firm's name is always set in plain type: a
 decorative name counts as a logo under ICAI's rules. Python 3.9+, standard library only.
 
-public/photos/ and public/ca-india.svg are kept as
+public/photos/ (with the event photographs in photos/events/) and public/ca-india.svg are kept as
 they are; everything else in public/ is written by this script.
 """
 import datetime
@@ -186,6 +186,8 @@ OPENINGS = [m for m in load("careers", ("title", "kind", "office", "posted"))
 OPENINGS.sort(key=lambda m: m["posted"], reverse=True)
 CALENDAR = parse(CONTENT / "compliance-calendar.md")
 LINKS = parse(CONTENT / "useful-links.md")
+EVENTS = [m for m in load("events", ("title", "date", "place", "basis", "summary")) if date_of(m) <= TODAY]
+EVENTS.sort(key=lambda m: (m["date"], m["title"]), reverse=True)
 SVC = {m["slug"]: m for m in SERVICES}
 SEC = {m["slug"]: m for m in SECTORS}
 PPL = {m["slug"]: m for m in PEOPLE}
@@ -210,6 +212,53 @@ def check_refs():
             raise SystemExit(f"{m['file']}: photo public/photos/{m['photo']} does not exist")
         if m.get("icon") and m["icon"] not in ICONS:
             raise SystemExit(f"{m['file']}: icon '{m['icon']}' is not one of: {', '.join(sorted(ICONS))}")
+
+
+EVENT_PHOTO = re.compile(r"^- ([\w.-]+\.jpe?g):\s*(\S.*)$")
+EVENT_MAX = 900_000
+
+
+def jpeg_info(path):
+    """(width, height, has hidden details such as the place) of a JPEG, read from its headers."""
+    b, i, hidden = path.read_bytes(), 2, False
+    if b[:2] != b"\xff\xd8":
+        raise SystemExit(f"{path.relative_to(ROOT)} is not a JPEG photograph")
+    while i + 9 < len(b) and b[i] == 0xFF:
+        mark, size = b[i + 1], int.from_bytes(b[i + 2:i + 4], "big")
+        hidden = hidden or mark in (0xE1, 0xED)              # Exif / XMP, IPTC
+        if 0xC0 <= mark <= 0xCF and mark not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big"), hidden
+        i += 2 + size
+    raise SystemExit(f"{path.relative_to(ROOT)} cannot be read")
+
+
+def event_photos(m):
+    """An event's photographs, [(file, caption, width, height)]. Stops the build on anything ICAI's para 3.3.9 does not
+    allow, on a missing consent and on a file still carrying a phone's hidden details (the repo and site are public)."""
+    if m["basis"] not in ("organised", "lecture"):
+        raise SystemExit(f"{m['file']}: basis: must be 'organised' (a professional event of the firm) or 'lecture' (by a partner); "
+                         "ICAI allows no other photographs (docs/ICAI_RULES_AND_BRAND.md)")
+    if m["basis"] == "lecture" and m.get("speaker") not in {p["slug"] for p in PARTNERS}:
+        raise SystemExit(f"{m['file']}: speaker: a lecture needs a partner's file name from content/people/")
+    if m.get("consent", "").lower() != "yes":
+        raise SystemExit(f"{m['file']}: consent: write 'yes' once everyone who can be recognised has agreed")
+    out = []
+    for line in section_of(m["body"], "Photographs").splitlines():
+        if not line.strip():
+            continue
+        g = EVENT_PHOTO.match(line.strip())
+        if not g:
+            raise SystemExit(f"{m['file']}: expected '- photo.jpg: what it shows', found {line!r}")
+        f = PUB / "photos" / "events" / g.group(1)
+        if not f.exists():
+            raise SystemExit(f"{m['file']}: public/photos/events/{g.group(1)} does not exist")
+        w, h, hidden = jpeg_info(f)
+        if hidden or f.stat().st_size > EVENT_MAX:
+            raise SystemExit(f"{m['file']}: {g.group(1)} is too large or carries hidden details (place, phone): run tools/event_photos.py")
+        out.append((g.group(1), g.group(2).strip(), w, h))
+    if not out:
+        raise SystemExit(f"{m['file']}: no photographs under '## Photographs'")
+    return out
 
 
 def registration():
@@ -300,7 +349,7 @@ def footer():
       <p><a href="{tel(FIRMF["phone"])}">{e(FIRMF["phone"])}</a> · <a href="mailto:{e(FIRMF["email"])}">{e(FIRMF["email"])}</a></p></div>
     <div><p class="fh">Services</p><ul class="flist">{svc}</ul></div>
     <div><p class="fh">The firm</p><ul class="flist"><li><a href="/about/">About</a></li><li><a href="/sectors/">Sectors</a></li>
-      <li><a href="/people/">G A R P Team</a></li><li><a href="/insights/">Insights</a></li><li><a href="/compliance-calendar/">Compliance calendar</a></li>
+      <li><a href="/people/">G A R P Team</a></li><li><a href="/insights/">Insights</a></li>{'<li><a href="/events/">Professional events</a></li>' if EVENTS else ''}<li><a href="/compliance-calendar/">Compliance calendar</a></li>
       <li><a href="/useful-links/">Useful links</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
       <li><a href="/privacy.html">Privacy notice</a></li><li><a href="/privacy.html#disclaimer">Disclaimer</a></li></ul></div>
     <div><p class="fh">Regulator</p>
@@ -660,7 +709,7 @@ def sector_page(s):
 def people_index():
     body = phero("G A R P Team", "Partners and team", f"{len(PARTNERS)} partners lead the firm's engagements, with a team in audit, tax, finance, company law and advisory. Open a profile for areas of work and the practice areas each person leads.", tone="building") + f'''
 <section class="sec"><div class="wrap"><h2>Partners</h2><div class="people">{"".join(person_card(p) for p in PARTNERS)}</div>
-<h2 class="h2b">Team</h2><div class="people">{"".join(person_card(p) for p in TEAM)}</div></div></section>'''
+<h2 class="h2b">Team</h2><div class="people">{"".join(person_card(p) for p in TEAM)}</div>{'<p class="btns"><a class="btn ghost" href="/events/">Professional events</a></p>' if EVENTS else ''}</div></section>'''
     return page("/people/", "G A R P Team", f"Partners and team of {FIRM_TEXT}.", body, active="/people/", trail=[("G A R P Team", None)])
 
 
@@ -935,6 +984,26 @@ def link_groups():
     return out
 
 
+def events_page():
+    """Professional events and their photographs (ICAI, para 3.3.9). Built only when content/events/ has an event."""
+    def one(m):
+        d = date_of(m)
+        who = PPL.get(m.get("speaker", "")) if m["basis"] == "lecture" else None
+        basis = f'Lecture by <a href="/people/{who["slug"]}/">{e(who["title"])}</a>' if who else "Organised by the firm"
+        pics = "".join(f'''<li><a href="/photos/events/{e(f)}"><img src="/photos/events/{e(f)}" alt="{e(c)}" loading="lazy" width="{w}" height="{h}"></a><p>{e(c)}</p></li>'''
+                       for f, c, w, h in event_photos(m))
+        return f'''<section class="ev" id="{m["slug"]}"><h2>{e(m["title"])}</h2>
+  <p class="evmeta"><time datetime="{d.isoformat()}">{nice(d)}</time> · {e(m["place"])} · {basis}</p>
+  <p class="evsum">{e(m["summary"])}</p><ul class="evg">{pics}</ul></section>'''
+    body = "<style>\n" + (TOOLS / "events.css").read_text() + "</style>\n" + phero(
+        "Professional events", "Professional events", "Photographs of professional events organised by the firm, and of events where its partners gave a lecture.", tone="cal") + f'''
+<section class="sec"><div class="wrap evs">{"".join(one(m) for m in EVENTS)}</div></section>
+<dialog class="evbox" id="evbox" aria-label="Photograph"><figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="evx" aria-label="Close">&times;</button><button type="button" class="evp" aria-label="Previous photograph">&lsaquo;</button><button type="button" class="evn" aria-label="Next photograph">&rsaquo;</button></dialog>'''
+    return page("/events/", "Professional events", f"Professional events organised by {FIRM_TEXT}, and lectures by its partners.", body,
+                active="/events/", trail=[("Professional events", None)], extra_js=strip_notes((TOOLS / "events.js").read_text()))
+
+
 def useful_links():
     groups = link_groups()
     toc = "".join(f'<li><a href="#{slugify(h)}">{e(h)}</a></li>' for h, _ in groups)
@@ -1074,6 +1143,7 @@ def search_index():
     items += [{"t": s["title"], "u": f"/sectors/{s['slug']}/", "k": "Sector", "x": s["summary"] + " " + plain(s["body"], 2000)} for s in SECTORS]
     items += [{"t": p["title"], "u": f"/people/{p['slug']}/", "k": "Person", "x": p["role"] + " " + plain(p["body"], 1000)} for p in PEOPLE]
     items += [{"t": m["title"], "u": f"/insights/{m['slug']}/", "k": m["type"], "x": m["summary"] + " " + plain(m["body"], 4000)} for m in INSIGHTS]
+    items += [{"t": m["title"], "u": f"/events/#{m['slug']}", "k": "Event", "x": m["summary"] + " " + m["place"]} for m in EVENTS]
     items += [{"t": m["title"], "u": f"/careers/#{m['slug']}", "k": "Opening", "x": m["kind"] + " " + m["office"] + " " + plain(m["body"], 600)} for m in OPENINGS]
     return json.dumps(items, ensure_ascii=False, separators=(",", ":"))
 
@@ -1098,7 +1168,7 @@ def strip_notes(js):
 
 
 TRACK = strip_notes((TOOLS / "track.js").read_text())
-GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search", "useful-links", "traffic")
+GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search", "useful-links", "traffic", "events")
 
 
 def build(out):
@@ -1111,6 +1181,8 @@ def build(out):
     pages.update({f"/sectors/{s['slug']}/": sector_page(s) for s in SECTORS})
     pages.update({f"/people/{p['slug']}/": person_page(p) for p in PEOPLE})
     pages.update({f"/insights/{m['slug']}/": insight_page(m) for m in INSIGHTS})
+    if EVENTS:                               # no event yet: no page, no links to it
+        pages["/events/"] = events_page()
     files = {("index.html" if p == "/" else p.strip("/") + "/index.html" if p.endswith("/") else p.lstrip("/")): h for p, h in pages.items()}
     files["search-index.json"] = search_index()
     files["sitemap.xml"] = sitemap(pages)
