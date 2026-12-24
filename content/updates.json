@@ -5,7 +5,7 @@
    "label": "Income tax",
    "name": "Income Tax Department, e-filing portal: latest news",
    "page": "https://www.incometax.gov.in/iec/foportal/latest-news",
-   "collected": "2026-12-22",
+   "collected": "2026-12-24",
    "error": "",
    "items": [
     {
@@ -54,7 +54,7 @@
    "label": "GST",
    "name": "GST Council: what's new",
    "page": "https://gstcouncil.gov.in/what-s-new",
-   "collected": "2026-12-22",
+   "collected": "2026-12-24",
    "error": "",
    "items": [
     {
@@ -90,38 +90,38 @@
    "gst-portal": {
     "name": "GST portal: news and updates",
     "page": "https://www.gst.gov.in/newsandupdates",
-    "checked": "2026-12-22",
+    "checked": "2026-12-24",
     "error": ""
    },
    "income-tax": {
     "name": "Income-tax e-filing portal: latest news",
     "page": "https://www.incometax.gov.in/iec/foportal/latest-news",
-    "checked": "2026-12-22",
+    "checked": "2026-12-24",
     "error": ""
    },
    "epfo": {
     "name": "EPFO: circulars",
     "page": "https://www.epfo.gov.in/circulars/",
     "checked": "2026-12-22",
-    "error": ""
+    "error": "2026-12-24: the site refuses automated readers"
    },
    "esic": {
     "name": "ESIC: circulars",
     "page": "https://www.esic.gov.in/circulars",
     "checked": "2026-12-22",
-    "error": ""
+    "error": "2026-12-24: the site could not be reached"
    },
    "mca": {
     "name": "Ministry of Corporate Affairs: latest news",
     "page": "https://www.mca.gov.in/content/mca/global/en/notifications-tender/news-updates/latest-news.html",
     "checked": "",
-    "error": "2026-12-22: the site could not be reached"
+    "error": "2026-12-24: the site refuses automated readers"
    },
    "cbdt": {
     "name": "Income Tax Department: CBDT circulars",
     "page": "https://incometaxindia.gov.in/Pages/communications/circulars.aspx",
     "checked": "",
-    "error": "2026-12-22: the site refuses automated readers"
+    "error": "2026-12-24: the site refuses automated readers"
    }
   },
   "notices": []
