@@ -8,10 +8,11 @@ How to add an insight, an opening, a person or a service: docs/EDITING.md. ICAI'
 docs/ICAI_RULES_AND_BRAND.md (read them before adding a claim). The firm's name is always set in plain type: a
 decorative name counts as a logo under ICAI's rules. Python 3.9+, standard library only.
 
-public/photos/ (with the event photographs in photos/events/) and public/ca-india.svg are kept as
-they are; everything else in public/ is written by this script.
+public/photos/ (with the event photographs in photos/events/), public/ca-india.svg and public/files/ (the checklists
+as PDF, written by tools/checklist_pdf.py) are kept as they are; everything else in public/ is written by this script.
 """
 import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -130,6 +131,7 @@ def md(text):
         if LIST_ITEM.match(lines[i]):
             flush()
             ordered = bool(re.match(r"\s*\d", lines[i]))
+            star = lines[i].lstrip().startswith("* ")
             items = []
             while i < len(lines) and (LIST_ITEM.match(lines[i]) or (items and lines[i].startswith("  ") and lines[i].strip())):
                 m = LIST_ITEM.match(lines[i])
@@ -139,7 +141,8 @@ def md(text):
                     items[-1] += " " + lines[i].strip()
                 i += 1
             tag = "ol" if ordered else "ul"
-            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>"); continue
+            cls = ' class="plain"' if star else ""        # "* " items are notes; in a checklist only "- " items get a box
+            out.append(f"<{tag}{cls}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>"); continue
         if s.startswith(">"):
             flush(); q = []
             while i < len(lines) and lines[i].strip().startswith(">"):
@@ -188,6 +191,7 @@ CALENDAR = parse(CONTENT / "compliance-calendar.md")
 LINKS = parse(CONTENT / "useful-links.md")
 EVENTS = [m for m in load("events", ("title", "date", "place", "basis", "summary")) if date_of(m) <= TODAY]
 EVENTS.sort(key=lambda m: (m["date"], m["title"]), reverse=True)
+DOWNLOADS = sorted(load("downloads", ("title", "summary", "order", "icon", "checked")), key=lambda m: int(m["order"]))
 SVC = {m["slug"]: m for m in SERVICES}
 SEC = {m["slug"]: m for m in SECTORS}
 PPL = {m["slug"]: m for m in PEOPLE}
@@ -311,7 +315,7 @@ def tel(n):
 
 
 NAV_ITEMS = [("/", "Home"), ("/about/", "About"), ("/services/", "Services"), ("/sectors/", "Sectors"), ("/insights/", "Insights"),
-             ("/people/", "G A R P Team"), ("/careers/", "Careers"),
+             ("/downloads/", "Downloads"), ("/people/", "G A R P Team"), ("/careers/", "Careers"),
              ("/useful-links/", "Useful links")]
 
 
@@ -350,7 +354,7 @@ def footer():
     <div><p class="fh">Services</p><ul class="flist">{svc}</ul></div>
     <div><p class="fh">The firm</p><ul class="flist"><li><a href="/about/">About</a></li><li><a href="/sectors/">Sectors</a></li>
       <li><a href="/people/">G A R P Team</a></li><li><a href="/insights/">Insights</a></li>{'<li><a href="/events/">Professional events</a></li>' if EVENTS else ''}<li><a href="/compliance-calendar/">Compliance calendar</a></li>
-      <li><a href="/useful-links/">Useful links</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
+      <li><a href="/downloads/">Downloads</a></li><li><a href="/useful-links/">Useful links</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
       <li><a href="/privacy.html">Privacy notice</a></li><li><a href="/privacy.html#disclaimer">Disclaimer</a></li></ul></div>
     <div><p class="fh">Regulator</p>
       <!-- ICAI's CA India logo exactly as ICAI issues it (public/ca-india.svg, from its own file): white background,
@@ -1004,6 +1008,49 @@ def events_page():
                 active="/events/", trail=[("Professional events", None)], extra_js=strip_notes((TOOLS / "events.js").read_text()))
 
 
+def checklist_stamp(m):
+    """What a checklist's PDF was made from; tools/checklist_pdf.py writes it into the PDF's keywords."""
+    return "src-" + hashlib.sha256("\n".join((m["title"], m["summary"], m["checked"], m["body"])).encode()).hexdigest()[:16]
+
+
+def checklist_pdf(m):
+    """The address and size in KB of a checklist's PDF. Stops the build if it was not made from the present text."""
+    f = PUB / "files" / f"{m['slug']}.pdf"
+    if not f.exists() or checklist_stamp(m).encode() not in f.read_bytes():
+        raise SystemExit(f"{m['file']}: public/files/{f.name} is missing or older than the text: run python3 tools/checklist_pdf.py")
+    return f"/files/{f.name}", max(1, round(f.stat().st_size / 1024))
+
+
+def downloads_index():
+    rows = "".join(f'''<li><span class="sico">{icon(m["icon"], 22)}</span>
+  <div><h2><a href="/downloads/{m["slug"]}/">{e(m["title"])}</a></h2><p>{e(m["summary"])}</p></div>
+  <p class="dlb"><a class="btn" href="{checklist_pdf(m)[0]}" download aria-label="Download PDF: {e(m["title"])}">Download PDF</a><a class="textlink" href="/downloads/{m["slug"]}/" aria-label="Read on this page: {e(m["title"])}">Read online</a></p></li>''' for m in DOWNLOADS)
+    desc = "Checklists of the registrations a business needs and the documents to keep ready for each, by type of entity."
+    body = phero("Downloads", "Checklists to download", desc, tone="corporate") + f'''
+<section class="sec"><div class="wrap"><ul class="dlist">{rows}</ul>
+  <p class="small lnote">General information, not advice on any particular case. Rules, forms, fees and limits change; each checklist carries the date it was last checked. Confirm on the official portal, in the <a href="/useful-links/">useful links</a>, before applying.</p></div></section>'''
+    return page("/downloads/", "Downloads", desc, body, active="/downloads/", trail=[("Downloads", None)])
+
+
+def download_page(m):
+    url, kb = checklist_pdf(m)
+    intro, secs = sections(m["body"])
+    toc = "".join(f'<li><a href="#{slugify(h)}">{e(h)}</a></li>' for h, _ in secs)
+    text = "".join(f'<h2 id="{slugify(h)}">{e(h)}</h2>\n{md(b)}\n' for h, b in secs)
+    btn = f'<a class="btn{{}}" href="{url}" download>Download PDF ({kb} KB)</a>'
+    checked = nice(date_of(m, "checked"))
+    body = phero('<a href="/downloads/">Downloads</a> · Checklist', e(m["title"]), e(m["summary"]),
+                 f'<p class="ameta">Checked on {checked}</p><p class="btns">{btn.format(" light")}</p>', tone=m["icon"]) + f'''
+<section class="sec"><div class="wrap withside">
+  <div class="prose checks">{md(intro)}
+{text}<p class="small lnote">General information as on {checked}, not advice on any particular case. The officer or portal may ask for more. Confirm the current form, fee and limit on the official portal before applying.</p></div>
+  <aside class="side"><div class="panel"><h3>On this page</h3><ul class="toc">{toc}</ul>{btn.format(" full")}</div>
+    <div class="panel"><h3>Other checklists</h3><ul class="toc">{"".join(f'<li><a href="/downloads/{x["slug"]}/">{e(x["title"])}</a></li>' for x in DOWNLOADS if x is not m)}</ul></div></aside>
+</div></section>'''
+    return page(f"/downloads/{m['slug']}/", m["title"], m["summary"], body, active="/downloads/",
+                trail=[("Downloads", "/downloads/"), (m["title"], None)])
+
+
 def useful_links():
     groups = link_groups()
     toc = "".join(f'<li><a href="#{slugify(h)}">{e(h)}</a></li>' for h, _ in groups)
@@ -1143,6 +1190,7 @@ def search_index():
     items += [{"t": s["title"], "u": f"/sectors/{s['slug']}/", "k": "Sector", "x": s["summary"] + " " + plain(s["body"], 2000)} for s in SECTORS]
     items += [{"t": p["title"], "u": f"/people/{p['slug']}/", "k": "Person", "x": p["role"] + " " + plain(p["body"], 1000)} for p in PEOPLE]
     items += [{"t": m["title"], "u": f"/insights/{m['slug']}/", "k": m["type"], "x": m["summary"] + " " + plain(m["body"], 4000)} for m in INSIGHTS]
+    items += [{"t": m["title"], "u": f"/downloads/{m['slug']}/", "k": "Checklist", "x": "download checklist documents " + m["summary"] + " " + plain(m["body"], 4000)} for m in DOWNLOADS]
     items += [{"t": m["title"], "u": f"/events/#{m['slug']}", "k": "Event", "x": m["summary"] + " " + m["place"]} for m in EVENTS]
     items += [{"t": m["title"], "u": f"/careers/#{m['slug']}", "k": "Opening", "x": m["kind"] + " " + m["office"] + " " + plain(m["body"], 600)} for m in OPENINGS]
     return json.dumps(items, ensure_ascii=False, separators=(",", ":"))
@@ -1168,7 +1216,7 @@ def strip_notes(js):
 
 
 TRACK = strip_notes((TOOLS / "track.js").read_text())
-GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search", "useful-links", "traffic", "events")
+GENERATED_DIRS = ("about", "services", "sectors", "people", "insights", "careers", "compliance-calendar", "contact", "search", "useful-links", "traffic", "events", "downloads")
 
 
 def build(out):
@@ -1181,6 +1229,8 @@ def build(out):
     pages.update({f"/sectors/{s['slug']}/": sector_page(s) for s in SECTORS})
     pages.update({f"/people/{p['slug']}/": person_page(p) for p in PEOPLE})
     pages.update({f"/insights/{m['slug']}/": insight_page(m) for m in INSIGHTS})
+    pages["/downloads/"] = downloads_index()
+    pages.update({f"/downloads/{m['slug']}/": download_page(m) for m in DOWNLOADS})
     if EVENTS:                               # no event yet: no page, no links to it
         pages["/events/"] = events_page()
     files = {("index.html" if p == "/" else p.strip("/") + "/index.html" if p.endswith("/") else p.lstrip("/")): h for p, h in pages.items()}
