@@ -314,8 +314,8 @@ def tel(n):
     return "tel:" + re.sub(r"[^+0-9]", "", n)
 
 
-NAV_ITEMS = [("/", "Home"), ("/about/", "About"), ("/services/", "Services"), ("/sectors/", "Sectors"), ("/insights/", "Insights"),
-             ("/downloads/", "Downloads"), ("/people/", "G A R P Team"), ("/careers/", "Careers"),
+NAV_ITEMS = [("/", "Home"), ("/about/", "About"), ("/people/", "G A R P Team"), ("/services/", "Services"), ("/sectors/", "Sectors"),
+             ("/insights/", "Insights"), ("/careers/", "Careers"), ("/downloads/", "Downloads"),
              ("/useful-links/", "Useful links")]
 
 
@@ -352,9 +352,9 @@ def footer():
       <p>{" · ".join(e(o["title"]) for o in OFFICES)}</p>
       <p><a href="{tel(FIRMF["phone"])}">{e(FIRMF["phone"])}</a> · <a href="mailto:{e(FIRMF["email"])}">{e(FIRMF["email"])}</a></p></div>
     <div><p class="fh">Services</p><ul class="flist">{svc}</ul></div>
-    <div><p class="fh">The firm</p><ul class="flist"><li><a href="/about/">About</a></li><li><a href="/sectors/">Sectors</a></li>
-      <li><a href="/people/">G A R P Team</a></li><li><a href="/insights/">Insights</a></li>{'<li><a href="/events/">Professional events</a></li>' if EVENTS else ''}<li><a href="/compliance-calendar/">Compliance calendar</a></li>
-      <li><a href="/downloads/">Downloads</a></li><li><a href="/useful-links/">Useful links</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact and offices</a></li>
+    <div><p class="fh">The firm</p><ul class="flist"><li><a href="/about/">About</a></li><li><a href="/people/">G A R P Team</a></li>
+      <li><a href="/sectors/">Sectors</a></li><li><a href="/insights/">Insights</a></li>{'<li><a href="/events/">Professional events</a></li>' if EVENTS else ''}<li><a href="/compliance-calendar/">Compliance calendar</a></li>
+      <li><a href="/careers/">Careers</a></li><li><a href="/downloads/">Downloads</a></li><li><a href="/useful-links/">Useful links</a></li><li><a href="/contact/">Contact and offices</a></li>
       <li><a href="/privacy.html">Privacy notice</a></li><li><a href="/privacy.html#disclaimer">Disclaimer</a></li></ul></div>
     <div><p class="fh">Regulator</p>
       <!-- ICAI's CA India logo exactly as ICAI issues it (public/ca-india.svg, from its own file): white background,
