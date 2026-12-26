@@ -119,6 +119,11 @@ show the same partners in charge, firm name, partners and addresses (para 3.3.18
 that the advocate's profile is allowed by the Bar Council's rules. Then ask ICAI's Ethical Standards Board about the
 site and keep its reply.
 
+Checklists to download (`/downloads/`, 2026-12-26) are knowledge-sharing material, as articles are: the rules, forms and
+official fees only, with the date checked and the "general information" note; no firm's fee, no invitation to engage the
+firm, the firm's name in plain type and no logo on the PDFs. The trademark checklist does not offer the service (a
+Chartered Accountant is not a trade marks agent by that qualification alone).
+
 ## 4. What large firms' sites do (survey of 20, 2026-12-14)
 
 Deloitte, EY, KPMG, Grant Thornton Bharat, Walker Chandiok, BDO India, MSKA, Forvis Mazars, RSM India, Nangia,

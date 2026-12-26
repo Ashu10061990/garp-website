@@ -46,6 +46,7 @@ Preview before the pull request: `python3 -m http.server -d public 8080` and ope
 | A person | `content/people/<name>.md`, and the photo in `public/photos/` |
 | A professional event and its photographs | `content/events/` — copy `_template.md`; see "Professional events" below |
 | An office | `content/offices/<name>.md` |
+| A checklist on Downloads | `content/downloads/<name>.md`: `- ` is an item to tick, `* ` a note; change `checked:` to the day you read the rules. Then `python3 tools/checklist_pdf.py` (needs `pip install reportlab`) and `python3 tools/build.py`. Sources: `docs/CHECKLIST_SOURCES.md` |
 | The firm's facts, FRN, peer review, phone, e-mail, About text | `content/firm.md` |
 | A due date in the compliance calendar | `content/compliance-calendar.md` |
 | The privacy notice and disclaimer | `content/privacy.md` |

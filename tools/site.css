@@ -161,9 +161,9 @@ h4 { font: 600 1rem/1.35 var(--sans); margin: 0 0 .4em; color: var(--ink); }
   .offices { grid-template-columns: repeat(3, 1fr); }
   .two { grid-template-columns: 1fr; gap: 32px; }
 }
-/* the phone menu from 1080 px down: below that the menu and the firm's name no longer fit on one line. The
-   .top.over colours further down start at 1081 px: keep the two together */
-@media (max-width: 1080px) {
+/* the phone menu from 1180 px down: below that the menu and the firm's name no longer fit on one line. The
+   .top.over colours further down start at 1181 px: keep the two together */
+@media (max-width: 1180px) {
   .burger { display: block; width: 40px; height: 40px; cursor: pointer; position: relative; }
   .burger span, .burger span::before, .burger span::after { position: absolute; left: 9px; width: 22px; height: 2px; background: var(--ink); content: ""; }
   .burger span { top: 19px; } .burger span::before { top: -7px; left: 0; } .burger span::after { top: 7px; left: 0; }
@@ -337,7 +337,7 @@ h2 { letter-spacing: -.01em; }
 .top.over { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; backdrop-filter: none; transition: background .3s, border-color .3s; }
 .top.over .firm, .top.over .firm span { color: #fff; }
 .top.over .burger span, .top.over .burger span::before, .top.over .burger span::after { background: #fff; }
-@media (min-width: 1081px) {
+@media (min-width: 1181px) {
   .top.over .mainnav > li > a { color: rgba(255,255,255,.88); }
   .top.over .mainnav > li > a:hover, .top.over .mainnav > li > a[aria-current] { background: rgba(255,255,255,.12); color: #fff; }
   .top.over .mainnav a.cta { background: var(--gold); }
@@ -347,7 +347,7 @@ h2 { letter-spacing: -.01em; }
 .top.over.solid .burger span, .top.over.solid .burger span::before, .top.over.solid .burger span::after,
 .top.over:has(.navt:checked) .burger span, .top.over:has(.navt:checked) .burger span::before, .top.over:has(.navt:checked) .burger span::after { background: var(--ink); }
 .top.over:has(.navt:checked) .firm { color: var(--ink); } .top.over:has(.navt:checked) .firm span { color: var(--mute); }
-@media (min-width: 1081px) {
+@media (min-width: 1181px) {
   .top.over.solid .mainnav > li > a { color: var(--ink2); }
   .top.over.solid .mainnav > li > a:hover { background: var(--tint); color: var(--navy); }
   .top.over.solid .mainnav a.cta { color: #fff; }
@@ -558,3 +558,18 @@ h2 { letter-spacing: -.01em; }
   .uwin { overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
   .ufeed[aria-hidden] { display: none; }
 }
+
+/* Downloads (2026-12-26): the list of checklists, and a checklist's items with a box to tick */
+.dlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.dlist > li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 20px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; background: #fff; }
+.dlist h2 { font-size: 1.2rem; margin: 0 0 4px; } .dlist h2 a { color: var(--navy2); text-decoration: none; } .dlist h2 a:hover { text-decoration: underline; }
+.dlist p { margin: 0; font-size: .92rem; color: var(--ink2); }
+.dlist .dlb { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.checks > ul:not(.plain) { list-style: none; padding-left: 0; }
+.checks > ul:not(.plain) > li { position: relative; padding-left: 30px; margin: 9px 0; }
+.checks > ul:not(.plain) > li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border: 1.5px solid var(--navy); border-radius: 3px; }
+.checks h2 { padding-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+@media (max-width: 640px) { .dlist > li { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; } .dlist .dlb { flex-direction: row; gap: 18px; } }
+.withside > .checks { min-width: 0; }
+@media (max-width: 640px) { .checks table { min-width: 480px; } .checks td, .checks th { overflow-wrap: break-word; } }
+.dlist h2.rv { opacity: 1; transform: none; }          /* a title does not rise in apart from its row */
