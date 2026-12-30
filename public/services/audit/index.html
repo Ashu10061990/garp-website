@@ -581,7 +581,7 @@ h2 { letter-spacing: -.01em; }
 /* Downloads (2026-12-26): the list of checklists, and a checklist's items with a box to tick */
 .dlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .dlist > li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 20px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; background: #fff; }
-.dlist h2 { font-size: 1.2rem; margin: 0 0 4px; } .dlist h2 a { color: var(--navy2); text-decoration: none; } .dlist h2 a:hover { text-decoration: underline; }
+.dlist h3 { font-size: 1.2rem; margin: 0 0 4px; } .dlist h3 a { color: var(--navy2); text-decoration: none; } .dlist h3 a:hover { text-decoration: underline; }
 .dlist p { margin: 0; font-size: .92rem; color: var(--ink2); }
 .dlist .dlb { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .checks > ul:not(.plain) { list-style: none; padding-left: 0; }
@@ -591,7 +591,32 @@ h2 { letter-spacing: -.01em; }
 @media (max-width: 640px) { .dlist > li { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; } .dlist .dlb { flex-direction: row; gap: 18px; } }
 .withside > .checks { min-width: 0; }
 @media (max-width: 640px) { .checks table { min-width: 480px; } .checks td, .checks th { overflow-wrap: break-word; } }
-.dlist h2.rv { opacity: 1; transform: none; }          /* a title does not rise in apart from its row */
+.dlist h3.rv { opacity: 1; transform: none; }          /* a title does not rise in apart from its row */
+
+/* Downloads: the groups, and a checklist's process flow (```flow in the text) */
+.djump { list-style: none; margin: 0 0 34px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.djump a { display: block; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: .92rem; color: var(--navy); text-decoration: none; background: #fff; }
+.djump a:hover { border-color: var(--navy); } .djump span { color: var(--mute); margin-left: 4px; }
+.dgroup { margin-bottom: 46px; scroll-margin-top: 110px; } .dgroup > h2 { margin: 0 0 4px; } .dintro { margin: 0 0 18px; color: var(--ink2); }
+.prose .flow { --fw: 340px; list-style: none; margin: 18px 0 30px; padding: 0; }
+.prose .flow > li { position: relative; margin: 0; padding: 0 0 30px; display: flex; align-items: center; }
+.prose .flow > li::before { content: none; }
+.flow .fbox { box-sizing: border-box; width: var(--fw); flex: none; text-align: center; border: 1.5px solid var(--navy); border-radius: 8px; background: #fff; padding: 10px 16px; font-size: .95rem; line-height: 1.4; color: var(--ink); }
+.flow .fbox small { display: block; margin-top: 2px; font-size: .8rem; color: var(--mute); }
+.flow .fstart .fbox, .flow .fend .fbox { background: var(--navy); color: #fff; border-radius: 999px; font-weight: 600; }
+.flow .fstart small, .flow .fend small { color: #d5dfea; font-weight: 400; }
+.flow .fcheck .fbox { align-self: stretch; display: grid; align-content: center; border: 0; border-radius: 0; padding: 12px 34px; clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0 50%); background: #f3e8d6; font-weight: 600; }
+.flow .fside { position: relative; text-align: left; flex: 1; margin-left: 46px; border: 1px dashed var(--gold2); border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.4; background: #fff; }
+.flow .fside b { color: var(--gold2); margin-right: 4px; }
+.flow .fside::before { content: ""; position: absolute; left: -46px; top: 50%; width: 45px; border-top: 1.5px solid var(--gold2); }
+.flow > li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--fw) / 2 - 5px); bottom: 3px; border: 5px solid transparent; border-top: 8px solid var(--navy); border-bottom: 0; }
+.flow > li:not(:last-child) { background: linear-gradient(var(--navy), var(--navy)) calc(var(--fw) / 2 - .75px) calc(100% - 8px) / 1.5px 22px no-repeat; }
+.flow .fon { position: absolute; left: calc(var(--fw) / 2 + 12px); bottom: 5px; font-size: .8rem; font-weight: 600; color: var(--navy); }
+@media (max-width: 1000px) { .prose .flow { --fw: 300px; } }
+@media (max-width: 640px) {
+  .prose .flow { --fw: 100%; } .prose .flow > li { flex-direction: column; align-items: stretch; }
+  .flow .fside { margin: 14px 0 0; } .flow .fside::before { left: 24px; top: -15px; width: 0; height: 14px; border-top: 0; border-left: 1.5px solid var(--gold2); }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Audit & Assurance", "description": "Statutory, internal, operational, compliance, bank and forensic audits, and tax audit.", "provider": {"@type": "AccountingService", "name": "G A R P & Associates", "url": "https://www.garp.co.in/"}}</script>
 </head>

@@ -1,6 +1,7 @@
 ---
 title: Company and LLP incorporation checklist
 summary: Documents to keep ready to incorporate a private, public, one person, section 8 or producer company, a subsidiary of a foreign company, or an LLP.
+group: registrations
 order: 2
 icon: corporate
 checked: 2026-12-26

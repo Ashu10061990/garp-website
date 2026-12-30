@@ -1,6 +1,7 @@
 ---
 title: LEI certificate checklist
 summary: Who needs a Legal Entity Identifier, the documents by type of entity, fees and yearly renewal.
+group: registrations
 order: 9
 icon: bank
 checked: 2026-12-26

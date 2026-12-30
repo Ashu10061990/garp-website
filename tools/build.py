@@ -109,8 +109,38 @@ def inline(t):
 LIST_ITEM = re.compile(r"\s*(?:[-*]|\d+[.)])\s+(.*)")
 
 
+def flow_steps(lines):
+    """The lines of a ```flow block, one per box: `start: text`, `step: text | who`, `check: question | No: what to do`,
+    `end: text`. Gives (kind, text, second part); a check's second part is (answer that leaves the line, what to do)."""
+    out = []
+    for x in lines:
+        kind, _, rest = x.strip().partition(":")
+        a, _, b = (c.strip() for c in rest.partition("|"))
+        if kind not in ("start", "step", "check", "end") or not a:
+            raise SystemExit(f"flow: a line must begin with start:, step:, check: or end: - {x!r}")
+        if kind == "check":
+            ans, _, do = (c.strip() for c in b.partition(":"))
+            if ans not in ("Yes", "No") or not do:
+                raise SystemExit(f"flow: a check needs '| No: what to do' or '| Yes: what to do' - {x!r}")
+            b = (ans, do)
+        out.append((kind, a, b))
+    return out
+
+
+def flow_html(lines):
+    """A process flow as an ordered list, so it reads in order without its drawing too."""
+    out = []
+    for kind, a, b in flow_steps(lines):
+        if kind == "check":
+            on = "Yes" if b[0] == "No" else "No"
+            out.append(f'<li class="fcheck"><div class="fbox">{inline(a)}</div><div class="fside"><b>{b[0]}</b> {inline(b[1])}</div><span class="fon">{on}</span></li>')
+        else:
+            out.append(f'<li class="f{kind}"><div class="fbox">{inline(a)}{f"<small>{inline(b)}</small>" if b else ""}</div></li>')
+    return '<ol class="flow">' + "".join(out) + "</ol>"
+
+
 def md(text):
-    """## to #### headings, paragraphs, - and 1. lists, > quotes, | tables |, --- rules, **bold**, *italic*, [links](url)."""
+    """## to #### headings, ```flow drawings (flow_steps), paragraphs, - and 1. lists, > quotes, | tables |, --- rules, **bold**, *italic*, [links](url)."""
     out, para, lines, i = [], [], text.splitlines(), 0
 
     def flush():
@@ -121,6 +151,11 @@ def md(text):
         s = lines[i].strip()
         if not s:
             flush(); i += 1; continue
+        if s == "```flow":
+            flush(); q = []; i += 1
+            while lines[i].strip() != "```":
+                q += [lines[i]] if lines[i].strip() else []; i += 1
+            out.append(flow_html(q)); i += 1; continue
         h = re.match(r"(#{2,4})\s+(.*)", s)
         if h:
             flush()
@@ -169,7 +204,8 @@ def sections(body):
 
 
 def plain(text, n=None):
-    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    t = re.sub(r"^(```flow|```|(start|step|check|end): )", "", text, flags=re.M)
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
     t = re.sub(r"[*`#>|]", "", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t if not n or len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
@@ -191,7 +227,15 @@ CALENDAR = parse(CONTENT / "compliance-calendar.md")
 LINKS = parse(CONTENT / "useful-links.md")
 EVENTS = [m for m in load("events", ("title", "date", "place", "basis", "summary")) if date_of(m) <= TODAY]
 EVENTS.sort(key=lambda m: (m["date"], m["title"]), reverse=True)
-DOWNLOADS = sorted(load("downloads", ("title", "summary", "order", "icon", "checked")), key=lambda m: int(m["order"]))
+# The groups of the Downloads page, in its order: a checklist's `group:` names one, and `order:` is its place in it.
+DGROUPS = {"registrations": ("Registrations", "What to register for, and the documents to keep ready for each."),
+           "accounts": ("Accounts and audit", "Working procedures (SOPs) step by step, each with a process flow and a list to tick."),
+           "returns": ("GST and TDS returns", "Working procedures (SOPs) for each return, from collecting the data to keeping the proof of filing.")}
+DOWNLOADS = load("downloads", ("title", "summary", "group", "order", "icon", "checked"))
+for _m in DOWNLOADS:
+    if _m["group"] not in DGROUPS:
+        raise SystemExit(f"{_m['file']}: group must be one of {', '.join(DGROUPS)}")
+DOWNLOADS.sort(key=lambda m: (list(DGROUPS).index(m["group"]), int(m["order"])))
 SVC = {m["slug"]: m for m in SERVICES}
 SEC = {m["slug"]: m for m in SECTORS}
 PPL = {m["slug"]: m for m in PEOPLE}
@@ -1021,14 +1065,27 @@ def checklist_pdf(m):
     return f"/files/{f.name}", max(1, round(f.stat().st_size / 1024))
 
 
+def checklist_note(m):
+    """The closing note of a checklist: a registration is applied for, a procedure is worked to."""
+    if m["group"] == "registrations":
+        return "The officer or portal may ask for more. Confirm the current form, fee and limit on the official portal before applying."
+    return "A general working procedure: add or leave out steps to suit the entity. Confirm the current form, due date and limit on the official portal before filing."
+
+
 def downloads_index():
-    rows = "".join(f'''<li><span class="sico">{icon(m["icon"], 22)}</span>
-  <div><h2><a href="/downloads/{m["slug"]}/">{e(m["title"])}</a></h2><p>{e(m["summary"])}</p></div>
-  <p class="dlb"><a class="btn" href="{checklist_pdf(m)[0]}" download aria-label="Download PDF: {e(m["title"])}">Download PDF</a><a class="textlink" href="/downloads/{m["slug"]}/" aria-label="Read on this page: {e(m["title"])}">Read online</a></p></li>''' for m in DOWNLOADS)
-    desc = "Checklists of the registrations a business needs and the documents to keep ready for each, by type of entity."
+    def row(m):
+        return f'''<li><span class="sico">{icon(m["icon"], 22)}</span>
+  <div><h3><a href="/downloads/{m["slug"]}/">{e(m["title"])}</a></h3><p>{e(m["summary"])}</p></div>
+  <p class="dlb"><a class="btn" href="{checklist_pdf(m)[0]}" download aria-label="Download PDF: {e(m["title"])}">Download PDF</a><a class="textlink" href="/downloads/{m["slug"]}/" aria-label="Read on this page: {e(m["title"])}">Read online</a></p></li>'''
+    jump, groups = "", ""
+    for g, (name, intro) in DGROUPS.items():
+        ms = [m for m in DOWNLOADS if m["group"] == g]
+        jump += f'<li><a href="#{g}">{e(name)} <span>{len(ms)}</span></a></li>'
+        groups += f'<section class="dgroup" id="{g}" aria-labelledby="{g}-h"><h2 id="{g}-h">{e(name)}</h2><p class="dintro">{e(intro)}</p><ul class="dlist">{"".join(map(row, ms))}</ul></section>'
+    desc = "Checklists for business registrations, and step-by-step procedures with process flows for closing the accounts, audits, GST and TDS returns."
     body = phero("Downloads", "Checklists to download", desc, tone="corporate") + f'''
-<section class="sec"><div class="wrap"><ul class="dlist">{rows}</ul>
-  <p class="small lnote">General information, not advice on any particular case. Rules, forms, fees and limits change; each checklist carries the date it was last checked. Confirm on the official portal, in the <a href="/useful-links/">useful links</a>, before applying.</p></div></section>'''
+<section class="sec"><div class="wrap"><ul class="djump" aria-label="Groups">{jump}</ul>{groups}
+  <p class="small lnote">General information, not advice on any particular case. Rules, forms, fees and limits change; each checklist carries the date it was last checked. Confirm on the official portal, in the <a href="/useful-links/">useful links</a>, before applying or filing.</p></div></section>'''
     return page("/downloads/", "Downloads", desc, body, active="/downloads/", trail=[("Downloads", None)])
 
 
@@ -1039,13 +1096,15 @@ def download_page(m):
     text = "".join(f'<h2 id="{slugify(h)}">{e(h)}</h2>\n{md(b)}\n' for h, b in secs)
     btn = f'<a class="btn{{}}" href="{url}" download>Download PDF ({kb} KB)</a>'
     checked = nice(date_of(m, "checked"))
-    body = phero('<a href="/downloads/">Downloads</a> · Checklist', e(m["title"]), e(m["summary"]),
+    gname = DGROUPS[m["group"]][0]
+    others = "".join(f'<li><a href="/downloads/{x["slug"]}/">{e(x["title"])}</a></li>' for x in DOWNLOADS if x is not m and x["group"] == m["group"])
+    body = phero(f'<a href="/downloads/">Downloads</a> · <a href="/downloads/#{m["group"]}">{e(gname)}</a>', e(m["title"]), e(m["summary"]),
                  f'<p class="ameta">Checked on {checked}</p><p class="btns">{btn.format(" light")}</p>', tone=m["icon"]) + f'''
 <section class="sec"><div class="wrap withside">
   <div class="prose checks">{md(intro)}
-{text}<p class="small lnote">General information as on {checked}, not advice on any particular case. The officer or portal may ask for more. Confirm the current form, fee and limit on the official portal before applying.</p></div>
+{text}<p class="small lnote">General information as on {checked}, not advice on any particular case. {checklist_note(m)}</p></div>
   <aside class="side"><div class="panel"><h3>On this page</h3><ul class="toc">{toc}</ul>{btn.format(" full")}</div>
-    <div class="panel"><h3>Other checklists</h3><ul class="toc">{"".join(f'<li><a href="/downloads/{x["slug"]}/">{e(x["title"])}</a></li>' for x in DOWNLOADS if x is not m)}</ul></div></aside>
+    <div class="panel"><h3>{e(gname)}</h3><ul class="toc">{others}<li><a href="/downloads/">All downloads</a></li></ul></div></aside>
 </div></section>'''
     return page(f"/downloads/{m['slug']}/", m["title"], m["summary"], body, active="/downloads/",
                 trail=[("Downloads", "/downloads/"), (m["title"], None)])

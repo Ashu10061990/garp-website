@@ -1,6 +1,7 @@
 ---
 title: PAN application checklist
 summary: The form and documents for a PAN, for an individual, HUF, firm, company, LLP, trust, association or foreign applicant.
+group: registrations
 order: 4
 icon: tax
 checked: 2026-12-26
