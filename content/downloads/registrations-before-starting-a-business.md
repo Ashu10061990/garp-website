@@ -1,6 +1,7 @@
 ---
 title: Registrations required before starting a business
 summary: Which registrations a proprietorship, partnership, LLP, company, trust, society or HUF needs, and when.
+group: registrations
 order: 1
 icon: building
 checked: 2026-12-26

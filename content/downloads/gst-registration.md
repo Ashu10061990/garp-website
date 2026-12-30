@@ -1,6 +1,7 @@
 ---
 title: GST registration checklist
 summary: Who must register, and the documents by nature of entity and type of premises, as per the registration form in use from November 2026.
+group: registrations
 order: 3
 icon: accounting
 checked: 2026-12-26

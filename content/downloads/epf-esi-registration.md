@@ -1,6 +1,7 @@
 ---
 title: EPF and ESI registration checklist
 summary: When an employer must register for provident fund and Employees' State Insurance, the documents by type of entity, and the steps after registration.
+group: registrations
 order: 6
 icon: factory
 checked: 2026-12-26

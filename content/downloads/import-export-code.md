@@ -1,6 +1,7 @@
 ---
 title: Import Export Code (IEC) checklist
 summary: Who needs an IEC, the documents by type of entity, the yearly update, and the steps that follow.
+group: registrations
 order: 8
 icon: cart
 checked: 2026-12-26

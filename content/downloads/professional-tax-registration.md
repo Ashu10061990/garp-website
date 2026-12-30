@@ -1,6 +1,7 @@
 ---
 title: Professional tax registration checklist (PTRC and PTEC)
 summary: Which States levy professional tax, the difference between PTRC and PTEC, and the documents by type of entity.
+group: registrations
 order: 7
 icon: mis
 checked: 2026-12-26

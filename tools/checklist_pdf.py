@@ -37,6 +37,59 @@ class Box(Flowable):
         self.canv.setStrokeColor(NAVY); self.canv.setLineWidth(.9); self.canv.roundRect(0, 1.2, 8, 8, 1.2)
 
 
+class FlowRow(Flowable):
+    """One box of a process flow, with the arrow to the next below it. A check has its other answer in a box at the side."""
+    W, GAP = 250, 14
+
+    def __init__(self, kind, a, b, last):
+        super().__init__()
+        self.kind, self.last, self.on = kind, last, None
+        white = kind in ("start", "end")
+        st = ParagraphStyle("f", parent=CELL, fontSize=9.2, leading=12, alignment=1, textColor=HexColor("#ffffff") if white else INK,
+                            fontName="Helvetica" if kind == "step" else "Helvetica-Bold")
+        self.side = None
+        t = text(a)
+        if kind == "check":
+            self.on = "Yes" if b[0] == "No" else "No"
+            self.side = Paragraph(f'<font color="#9c7a45"><b>{b[0]}</b></font>&nbsp; {text(b[1])}', CELL)
+        elif b:
+            t += f'<br/><font size="7.8" color="{"#d5dfea" if white else "#5b6875"}">{text(b)}</font>'
+        self.p = Paragraph(t, st)
+
+    def wrap(self, aw, ah):
+        self.ph = self.p.wrap(self.W - (52 if self.kind == "check" else 24), 999)[1]
+        self.bh = self.ph + (14 if self.kind == "check" else 11)
+        self.sw = WIDTH - self.W - 34
+        if self.side:
+            self.sh = self.side.wrap(self.sw - 14, 999)[1]
+            self.bh = max(self.bh, self.sh + 9)
+        self.height = self.bh + (0 if self.last else self.GAP)
+        return WIDTH, self.height
+
+    def draw(self):
+        c, w, gold = self.canv, self.W, HexColor("#9c7a45")
+        y = self.height - self.bh
+        c.setLineWidth(1); c.setStrokeColor(NAVY)
+        if self.kind == "check":
+            c.setFillColor(HexColor("#f3e8d6")); c.setStrokeColor(gold)
+            q = c.beginPath(); m = y + self.bh / 2
+            q.moveTo(14, y); q.lineTo(w - 14, y); q.lineTo(w, m); q.lineTo(w - 14, y + self.bh); q.lineTo(14, y + self.bh); q.lineTo(0, m); q.close()
+            c.drawPath(q, fill=1)
+            c.line(w, m, w + 34, m)
+            c.setDash(2, 2); c.setFillColor(HexColor("#ffffff")); c.roundRect(w + 34, m - self.sh / 2 - 4.5, self.sw, self.sh + 9, 4, fill=1); c.setDash()
+            self.side.drawOn(c, w + 41, m - self.sh / 2)
+        else:
+            solid = self.kind != "step"
+            c.setFillColor(NAVY if solid else HexColor("#ffffff"))
+            c.roundRect(0, y, w, self.bh, min(self.bh / 2, 14) if solid else 4, fill=1)
+        self.p.drawOn(c, (w - self.p.width) / 2, y + (self.bh - self.ph) / 2)
+        if not self.last:
+            c.setStrokeColor(NAVY); c.setFillColor(NAVY); c.line(w / 2, y, w / 2, 4)
+            q = c.beginPath(); q.moveTo(w / 2 - 3.4, 6); q.lineTo(w / 2 + 3.4, 6); q.lineTo(w / 2, 0); q.close(); c.drawPath(q, fill=1, stroke=0)
+            if self.on:
+                c.setFont("Helvetica-Bold", 8); c.drawString(w / 2 + 8, 4, self.on)
+
+
 def text(t):
     """Markdown inside a line, as reportlab's own tags."""
     t = B.e(t, quote=False)
@@ -53,6 +106,12 @@ def flow(body):
         s = lines[i].strip()
         if not s:
             i += 1; continue
+        if s == "```flow":
+            q = []; i += 1
+            while lines[i].strip() != "```":
+                q += [lines[i]] if lines[i].strip() else []; i += 1
+            steps = B.flow_steps(q)
+            out += [FlowRow(*x, k == len(steps) - 1) for k, x in enumerate(steps)] + [Spacer(1, 12)]; i += 1; continue
         h = re.match(r"(#{2,4})\s+(.*)", s)
         if h:
             out += [CondPageBreak(32 * mm), Paragraph(text(h.group(2)), H2 if len(h.group(1)) == 2 else H3)]; i += 1; continue
@@ -104,7 +163,7 @@ def write(m):
     doc = SimpleDocTemplate(str(f), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=26 * mm, bottomMargin=18 * mm,
                             title=m["title"], author=B.FIRM_TEXT, subject=m["summary"], keywords=B.checklist_stamp(m), invariant=1, lang="en-IN")
     doc.build([Paragraph(text(m["title"]), TITLE), Paragraph(text(m["summary"]), SMALL), Spacer(1, 4)] + flow(m["body"])
-              + [Spacer(1, 10), Paragraph("The officer or portal may ask for more. Confirm the current form, fee and limit on the official portal before applying.", SMALL)],
+              + [Spacer(1, 10), Paragraph(B.checklist_note(m), SMALL)],
               onFirstPage=frame, onLaterPages=frame)
     if B.checklist_stamp(m).encode() not in f.read_bytes():
         raise SystemExit(f"{f.name}: the stamp is not readable in the PDF")

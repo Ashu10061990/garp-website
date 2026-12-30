@@ -1,6 +1,7 @@
 ---
 title: Trademark registration checklist
 summary: Documents for a trademark application in Form TM-A, by nature of applicant and by kind of mark, with the official fees and stages.
+group: registrations
 order: 5
 icon: audit
 checked: 2026-12-26
